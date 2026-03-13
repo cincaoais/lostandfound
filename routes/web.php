@@ -29,9 +29,7 @@ use App\Http\Controllers\Admin\LiveChatReportsController;
 
 
 
-Route::get('/', function () {
-    return view('homepage');
-});
+Route::get('/', [App\Http\Controllers\HomepageController::class, 'index']);
 
 // UPDATED: ItemController routes for separate lost and found pages
 Route::get('/items/lost', [ItemController::class, 'lostItems'])->name('items.lost');

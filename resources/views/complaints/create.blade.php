@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Auth;
 @section('content')
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
+        <x-breadcrumb :items="[['label' => 'Submit a Complaint', 'url' => '']]" />
+
         <!-- Header -->
         <div class="text-center mb-8">
             <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">

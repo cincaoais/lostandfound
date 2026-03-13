@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="">
     <head>
         <meta charset="UTF-8">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>@yield('title', 'Secure Lost & Found System')</title>
+        <!-- Dark mode: apply before render to prevent flash -->
+        <script>
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+        </script>
         <!-- Tailwind CSS -->
         <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = { darkMode: 'class' }
+        </script>
         <!-- Font Awesome -->
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
         <!-- Leaflet.js for interactive maps (free, no API key) -->
@@ -14,7 +23,7 @@
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     </head>
 
-    <body class="bg-gray-100 text-gray-800">
+    <body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200 transition-colors duration-200">
 
 
 
@@ -57,22 +66,28 @@
         }
         @endphp
         <!-- Header -->
-        <header class="bg-white shadow-md py-4 px-6 flex justify-between items-center relative">
+        <header class="bg-white shadow-md py-4 px-6 flex justify-between items-center relative dark:bg-gray-800 dark:shadow-gray-700/30">
             <div class="text-2xl font-bold text-blue-700">
                 <a href="{{ url('/') }}">Secure Lost & Found</a>
             </div>
 
-            <!-- Center Navigation -->
-<div class="flex items-center space-x-6">
+            <!-- Mobile Hamburger Button -->
+            <button id="mobileMenuBtn" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"
+                    class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <!-- Center Navigation (Desktop) -->
+<div class="hidden md:flex items-center space-x-6">
     <!-- Report Lost Item -->
     @auth
-    <a href="{{ route('items.create', ['type' => 'lost']) }}" 
+    <a href="{{ route('items.create', ['type' => 'lost']) }}"
        class="flex items-center space-x-1 text-red-600 hover:text-red-800 font-medium transition-colors">
         <i class="fas fa-search"></i>
         <span>Report Lost</span>
     </a>
     @else
-    <button onclick="showLoginPrompt('Report Lost Item')" 
+    <button onclick="showLoginPrompt('Report Lost Item')"
             class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-red-600 font-medium transition-colors">
         <i class="fas fa-search"></i>
         <span>Report Lost</span>
@@ -81,13 +96,13 @@
 
     <!-- Report Found Item -->
     @auth
-    <a href="{{ route('items.create', ['type' => 'found']) }}" 
+    <a href="{{ route('items.create', ['type' => 'found']) }}"
        class="flex items-center space-x-1 text-green-600 hover:text-green-800 font-medium transition-colors">
         <i class="fas fa-box-open"></i>
         <span>Report Found</span>
     </a>
     @else
-    <button onclick="showLoginPrompt('Report Found Item')" 
+    <button onclick="showLoginPrompt('Report Found Item')"
             class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-green-600 font-medium transition-colors">
         <i class="fas fa-box-open"></i>
         <span>Report Found</span>
@@ -95,14 +110,14 @@
     @endauth
 
     <!-- Browse Lost Items - NOW PUBLIC -->
-    <a href="{{ route('items.lost') }}" 
+    <a href="{{ route('items.lost') }}"
        class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-list"></i>
         <span>Lost Items</span>
     </a>
 
     <!-- Browse Found Items - NOW PUBLIC -->
-    <a href="{{ route('items.found') }}" 
+    <a href="{{ route('items.found') }}"
        class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-check-circle"></i>
         <span>Found Items</span>
@@ -110,13 +125,13 @@
 
     <!-- Rewards - REQUIRES LOGIN -->
     @auth
-    <a href="{{ route('rewards') }}" 
+    <a href="{{ route('rewards') }}"
        class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-gift"></i>
         <span>Rewards</span>
     </a>
     @else
-    <button onclick="showLoginPrompt('access Rewards')" 
+    <button onclick="showLoginPrompt('access Rewards')"
             class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-gift"></i>
         <span>Rewards</span>
@@ -125,13 +140,13 @@
 
     <!-- Complaints - REQUIRES LOGIN -->
     @auth
-    <a href="{{ route('complaints') }}" 
+    <a href="{{ route('complaints') }}"
        class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-exclamation-triangle"></i>
         <span>Complaints</span>
     </a>
     @else
-    <button onclick="showLoginPrompt('submit Complaints')" 
+    <button onclick="showLoginPrompt('submit Complaints')"
             class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-exclamation-triangle"></i>
         <span>Complaints</span>
@@ -156,6 +171,13 @@
 
             <div class="flex items-center space-x-4">
 
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" id="darkModeToggle"
+                        class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-300"
+                        title="Toggle dark mode">
+                    <i class="fas fa-moon text-lg dark:hidden"></i>
+                    <i class="fas fa-sun text-lg hidden dark:inline text-yellow-400"></i>
+                </button>
 
                 <!-- Dynamic Notification Bell -->
                 @if(Auth::check() && !Auth::guard('admin')->check())
@@ -369,6 +391,60 @@
                 </div>
             </div>
         </header>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-gray-200 shadow-lg dark:bg-gray-800 dark:border-gray-700">
+            <nav class="flex flex-col px-4 py-3 space-y-1">
+                @auth
+                <a href="{{ route('items.create', ['type' => 'lost']) }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-red-600 hover:bg-red-50 font-medium transition-colors">
+                    <i class="fas fa-search w-5 text-center"></i><span>Report Lost</span>
+                </a>
+                <a href="{{ route('items.create', ['type' => 'found']) }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-green-600 hover:bg-green-50 font-medium transition-colors">
+                    <i class="fas fa-box-open w-5 text-center"></i><span>Report Found</span>
+                </a>
+                @else
+                <button onclick="showLoginPrompt('Report Lost Item')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                    <i class="fas fa-search w-5 text-center"></i><span>Report Lost</span>
+                </button>
+                <button onclick="showLoginPrompt('Report Found Item')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                    <i class="fas fa-box-open w-5 text-center"></i><span>Report Found</span>
+                </button>
+                @endauth
+
+                <div class="border-t border-gray-100 my-1"></div>
+
+                <a href="{{ route('items.lost') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fas fa-list w-5 text-center"></i><span>Lost Items</span>
+                </a>
+                <a href="{{ route('items.found') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fas fa-check-circle w-5 text-center"></i><span>Found Items</span>
+                </a>
+
+                <div class="border-t border-gray-100 my-1"></div>
+
+                @auth
+                <a href="{{ route('rewards') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fas fa-gift w-5 text-center"></i><span>Rewards</span>
+                </a>
+                <a href="{{ route('complaints') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fas fa-exclamation-triangle w-5 text-center"></i><span>Complaints</span>
+                </a>
+                <a href="{{ route('chatbot') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                    <i class="fas fa-robot w-5 text-center"></i><span>AI Assistant</span>
+                </a>
+                @else
+                <button onclick="showLoginPrompt('access Rewards')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                    <i class="fas fa-gift w-5 text-center"></i><span>Rewards</span>
+                </button>
+                <button onclick="showLoginPrompt('submit Complaints')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                    <i class="fas fa-exclamation-triangle w-5 text-center"></i><span>Complaints</span>
+                </button>
+                <button onclick="showLoginPrompt('use AI Assistant')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                    <i class="fas fa-robot w-5 text-center"></i><span>AI Assistant</span>
+                </button>
+                @endauth
+            </nav>
+        </div>
 
         <!-- Login Prompt Modal -->
         <div id="loginPromptModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
@@ -1413,5 +1489,13 @@ document.addEventListener('keydown', function (event) {
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
         </style>
+
+        <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('darkMode', isDark);
+        }
+        </script>
     </body>
 </html>

@@ -160,8 +160,25 @@ class ItemController extends Controller {
         $query->where('location', 'LIKE', "%{$location}%");
     }
 
+    // Sort options
+    $sort = $request->get('sort', 'newest');
+    switch ($sort) {
+        case 'oldest':
+            $query->orderBy('created_at', 'asc');
+            break;
+        case 'date_desc':
+            $query->orderBy('date', 'desc');
+            break;
+        case 'date_asc':
+            $query->orderBy('date', 'asc');
+            break;
+        default:
+            $query->orderBy('created_at', 'desc');
+            break;
+    }
+
     // Get results with user relationship and linked item
-    $items = $query->with(['user', 'linkedItem'])->orderBy('created_at', 'desc')->paginate(12);
+    $items = $query->with(['user', 'linkedItem'])->paginate(12);
 
     // Get filter options based on what we're showing
     $filterItemTypes = $showResolved ? 'resolved' : 'lost';
@@ -191,7 +208,8 @@ class ItemController extends Controller {
                     'location',
                     'userBookmarks',
                     'loadedBookmark',
-                    'showResolved'
+                    'showResolved',
+                    'sort'
     ));
 }
 
@@ -261,13 +279,30 @@ class ItemController extends Controller {
         $query->where('location', 'LIKE', "%{$location}%");
     }
     
+    // Sort options
+    $sort = $request->get('sort', 'newest');
+    switch ($sort) {
+        case 'oldest':
+            $query->orderBy('created_at', 'asc');
+            break;
+        case 'date_desc':
+            $query->orderBy('date', 'desc');
+            break;
+        case 'date_asc':
+            $query->orderBy('date', 'asc');
+            break;
+        default:
+            $query->orderBy('created_at', 'desc');
+            break;
+    }
+
     // Get results with user relationship
-    $items = $query->with('user')->orderBy('created_at', 'desc')->paginate(12);
-    
+    $items = $query->with('user')->paginate(12);
+
     // Get filter options based on what we're showing
     $filterItemTypes = $showClaimed ? ['claimed'] : ['found'];
     $filterOptions = $this->getFilterOptions($filterItemTypes);
-    
+
     // Get user's bookmarks for found items
     $userBookmarks = [];
     if (Auth::check()) {
@@ -278,7 +313,7 @@ class ItemController extends Controller {
                 ->limit(10)
                 ->get();
     }
-    
+
     // UPDATED: Pass date range parameters to view instead of single date
     return view('items.found-items', compact(
                     'items',
@@ -292,7 +327,8 @@ class ItemController extends Controller {
                     'location',
                     'userBookmarks',
                     'loadedBookmark',
-                    'showClaimed'
+                    'showClaimed',
+                    'sort'
     ));
 }
 
@@ -416,6 +452,17 @@ class ItemController extends Controller {
             $this->createItemNotifications($item, auth()->user());
         } catch (\Exception $e) {
             \Log::error('Failed to create item notifications: ' . $e->getMessage());
+        }
+
+        // Auto-match: find potential matches and notify both parties
+        try {
+            $matchingService = new \App\Services\ItemMatchingService();
+            $matches = $matchingService->findMatches($item);
+            if ($matches->isNotEmpty()) {
+                $matchingService->notifyMatches($item, $matches);
+            }
+        } catch (\Exception $e) {
+            \Log::error('Failed to run item matching: ' . $e->getMessage());
         }
 
         // Redirect with success
@@ -954,7 +1001,16 @@ class ItemController extends Controller {
             Log::error('Failed to log item view: ' . $e->getMessage());
         }
         
-        return view('items.show', compact('item', 'userClaim', 'existingClaim', 'pendingClaim', 'userRejectedClaim', 'isItemClaimed', 'isOwnItem'));
+        // Find potential matches
+        $potentialMatches = collect();
+        try {
+            $matchingService = new \App\Services\ItemMatchingService();
+            $potentialMatches = $matchingService->findMatches($item);
+        } catch (\Exception $e) {
+            Log::error('Failed to find matches: ' . $e->getMessage());
+        }
+
+        return view('items.show', compact('item', 'userClaim', 'existingClaim', 'pendingClaim', 'userRejectedClaim', 'isItemClaimed', 'isOwnItem', 'potentialMatches'));
     }
 
     /**

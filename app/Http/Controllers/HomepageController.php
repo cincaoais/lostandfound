@@ -3,6 +3,8 @@
 namespace app\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Item;
+use App\Models\User;
 
 class HomepageController extends Controller
 {
@@ -13,7 +15,12 @@ class HomepageController extends Controller
      */
     public function index()
     {
-        return view('homepage');
+        $itemsRecovered = Item::where('itemType', 'resolved')->count();
+        $totalItems = Item::count();
+        $successRate = $totalItems > 0 ? round(($itemsRecovered / $totalItems) * 100) : 0;
+        $activeUsers = User::count();
+
+        return view('homepage', compact('itemsRecovered', 'successRate', 'activeUsers'));
     }
 
     /**

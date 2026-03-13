@@ -70,19 +70,19 @@
         <div class="bg-white rounded-2xl shadow-2xl p-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
                 <div>
-                    <div class="stats-number text-blue-600">247</div>
+                    <div class="stats-number text-blue-600" data-target="{{ $itemsRecovered }}">{{ $itemsRecovered }}</div>
                     <p class="text-gray-600 font-medium">Items Recovered</p>
                 </div>
                 <div>
-                    <div class="stats-number text-green-600">98%</div>
+                    <div class="stats-number text-green-600" data-target="{{ $successRate }}">{{ $successRate }}%</div>
                     <p class="text-gray-600 font-medium">Success Rate</p>
                 </div>
                 <div>
-                    <div class="stats-number text-purple-600">1,200+</div>
+                    <div class="stats-number text-purple-600" data-target="{{ $activeUsers }}">{{ number_format($activeUsers) }}+</div>
                     <p class="text-gray-600 font-medium">Active Users</p>
                 </div>
                 <div>
-                    <div class="stats-number text-orange-600">24/7</div>
+                    <div class="stats-number text-orange-600" data-target="24">24/7</div>
                     <p class="text-gray-600 font-medium">System Monitoring</p>
                 </div>
             </div>
@@ -310,7 +310,7 @@
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const counters = entry.target.querySelectorAll('.stats-number');
-                const targets = [247, 98, 1200, 24];
+                const targets = [{{ $itemsRecovered }}, {{ $successRate }}, {{ $activeUsers }}, 24];
                 counters.forEach((counter, index) => {
                     animateCounter(counter, targets[index]);
                 });

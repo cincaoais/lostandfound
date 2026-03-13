@@ -225,10 +225,29 @@
                         </div>
                         
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <!-- Sort Dropdown -->
+                            <div class="flex items-center space-x-2">
+                                <label class="text-sm text-gray-500 whitespace-nowrap"><i class="fas fa-sort mr-1"></i>Sort:</label>
+                                <select onchange="window.location.href=this.value" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                    @php
+                                        $currentParams = request()->except('sort', 'page');
+                                        $sortOptions = [
+                                            'newest' => 'Newest First',
+                                            'oldest' => 'Oldest First',
+                                            'date_desc' => 'Date Lost (Latest)',
+                                            'date_asc' => 'Date Lost (Earliest)',
+                                        ];
+                                    @endphp
+                                    @foreach($sortOptions as $value => $label)
+                                        <option value="{{ route('items.lost', array_merge($currentParams, ['sort' => $value])) }}" {{ $sort == $value ? 'selected' : '' }}>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
                             <div class="text-sm text-gray-500">
                                 Showing {{ $items->firstItem() }}-{{ $items->lastItem() }} of {{ $items->total() }}
                             </div>
-                            
+
                             <!-- ADDED: Show Resolved Items Toggle -->
                             <div class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg border">
                                 <label class="text-sm font-medium text-gray-700">Show Resolved:</label>
@@ -275,6 +294,36 @@
                     </div>
                     @endif
                 </div>
+
+                <!-- Recently Viewed Items -->
+                <div id="recentlyViewedSection" class="hidden mb-6">
+                    <div class="bg-white rounded-lg shadow-md p-4">
+                        <h3 class="text-sm font-semibold text-gray-700 mb-3"><i class="fas fa-history mr-2 text-gray-400"></i>Recently Viewed</h3>
+                        <div id="recentlyViewedItems" class="flex space-x-3 overflow-x-auto pb-2"></div>
+                    </div>
+                </div>
+                <script>
+                (function() {
+                    const recent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+                    if (recent.length === 0) return;
+                    const section = document.getElementById('recentlyViewedSection');
+                    const container = document.getElementById('recentlyViewedItems');
+                    if (!section || !container) return;
+                    section.classList.remove('hidden');
+                    recent.slice(0, 6).forEach(item => {
+                        const card = document.createElement('a');
+                        card.href = item.url;
+                        card.className = 'flex-shrink-0 w-40 bg-gray-50 rounded-lg p-3 hover:bg-blue-50 transition-colors border border-gray-100';
+                        const typeColor = item.type === 'found' ? 'text-green-600' : 'text-red-600';
+                        card.innerHTML = `
+                            <p class="text-xs font-medium ${typeColor} mb-1">${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</p>
+                            <p class="text-sm text-gray-800 font-medium truncate">${item.description}</p>
+                            <p class="text-xs text-gray-400 mt-1">${item.category}</p>
+                        `;
+                        container.appendChild(card);
+                    });
+                })();
+                </script>
 
                 <!-- Items Grid -->
                 @if($items->count() > 0)

@@ -5,14 +5,11 @@
 @section('content')
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="container mx-auto px-4">
-        <!-- Back Button -->
-        <div class="mb-6">
-            <button onclick="history.back()" 
-                    class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-200">
-                <i class="fas fa-arrow-left mr-2"></i>
-                Back to {{ ucfirst($item->itemType) }} Items
-            </button>
-        </div>
+        <!-- Breadcrumb -->
+        <x-breadcrumb :items="[
+            ['label' => ucfirst($item->itemType) . ' Items', 'url' => $item->itemType === 'found' ? route('items.found') : route('items.lost')],
+            ['label' => Str::limit($item->description, 40), 'url' => '']
+        ]" />
 
         <!-- Item Details Card -->
         <div class="bg-white rounded-lg shadow-xl overflow-hidden max-w-4xl mx-auto">
@@ -101,6 +98,25 @@
                             <i class="fas fa-user w-6 text-gray-500"></i>
                             <span class="text-gray-700 ml-3"><strong>Posted by:</strong> {{ $item->user->username ?? 'Anonymous' }}</span>
                         </div>
+                    </div>
+
+                    <!-- Share Buttons -->
+                    <div class="flex items-center space-x-3 mb-6 pb-6 border-b border-gray-200">
+                        <span class="text-sm text-gray-500"><i class="fas fa-share-alt mr-1"></i>Share:</span>
+                        <button onclick="copyItemLink()" title="Copy link"
+                                class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 hover:text-gray-800 transition-colors">
+                            <i class="fas fa-link text-sm"></i>
+                        </button>
+                        <a href="https://wa.me/?text={{ urlencode(ucfirst($item->itemType) . ' item: ' . $item->description . ' at ' . $item->location . ' - ') }}{{ urlencode(url()->current()) }}"
+                           target="_blank" title="Share on WhatsApp"
+                           class="w-9 h-9 rounded-full bg-green-100 hover:bg-green-200 flex items-center justify-center text-green-600 hover:text-green-700 transition-colors">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                        </a>
+                        <a href="https://t.me/share/url?url={{ urlencode(url()->current()) }}&text={{ urlencode(ucfirst($item->itemType) . ' item: ' . $item->description . ' at ' . $item->location) }}"
+                           target="_blank" title="Share on Telegram"
+                           class="w-9 h-9 rounded-full bg-blue-100 hover:bg-blue-200 flex items-center justify-center text-blue-500 hover:text-blue-600 transition-colors">
+                            <i class="fab fa-telegram-plane text-sm"></i>
+                        </a>
                     </div>
 
                     <!-- Action Buttons -->
@@ -385,6 +401,40 @@
     </button>
 </div>
 
+<!-- Potential Matches Section -->
+@if(isset($potentialMatches) && $potentialMatches->count() > 0)
+<div class="max-w-4xl mx-auto mt-6">
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">
+            <i class="fas fa-magic text-purple-500 mr-2"></i>Potential Matches
+            <span class="text-sm font-normal text-gray-500 ml-2">({{ $potentialMatches->count() }} found)</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach($potentialMatches as $match)
+            <a href="{{ route('items.show', $match->itemID) }}" class="block border border-gray-200 rounded-lg p-4 hover:border-purple-300 hover:shadow-md transition-all">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-semibold px-2 py-1 rounded-full {{ $match->itemType === 'found' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
+                        {{ ucfirst($match->itemType) }}
+                    </span>
+                    <span class="text-xs font-medium px-2 py-1 rounded-full {{ $match->match_score >= 80 ? 'bg-green-100 text-green-700' : ($match->match_score >= 60 ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600') }}">
+                        {{ $match->match_score >= 80 ? 'High' : ($match->match_score >= 60 ? 'Medium' : 'Possible') }} Match
+                    </span>
+                </div>
+                <p class="font-medium text-gray-800 text-sm truncate">{{ $match->description }}</p>
+                <p class="text-xs text-gray-500 mt-1">
+                    <i class="fas fa-tag mr-1"></i>{{ $match->category }}
+                    @if($match->color) <span class="mx-1">·</span> {{ $match->color }} @endif
+                </p>
+                <p class="text-xs text-gray-400 mt-1">
+                    <i class="fas fa-map-marker-alt mr-1"></i>{{ Str::limit($match->location, 30) }}
+                </p>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</div>
+@endif
+
 <!-- Claim Modal -->
 @auth
 @if($item->itemType === 'found' && !$isItemClaimed && !$existingClaim && !$userClaim && !(isset($isOwnItem) && $isOwnItem))
@@ -557,6 +607,22 @@
 @endauth
 
 <script>
+// Copy item link to clipboard
+function copyItemLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        showNotification('Link copied to clipboard!', 'success');
+    }).catch(() => {
+        // Fallback for older browsers
+        const input = document.createElement('input');
+        input.value = window.location.href;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showNotification('Link copied to clipboard!', 'success');
+    });
+}
+
 // Claim modal functionality - ALWAYS AVAILABLE
 function openClaimModal() {
     const modal = document.getElementById('claimModal');
@@ -818,6 +884,23 @@ document.addEventListener('keydown', (e) => {
         closeDeleteItemModal();
     }
 });
+
+// Save to Recently Viewed (localStorage)
+(function saveRecentlyViewed() {
+    const item = {
+        id: {{ $item->itemID }},
+        description: @json($item->description),
+        type: @json($item->itemType),
+        category: @json($item->category),
+        url: window.location.pathname,
+        viewedAt: Date.now()
+    };
+    let recent = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+    recent = recent.filter(r => r.id !== item.id);
+    recent.unshift(item);
+    recent = recent.slice(0, 10);
+    localStorage.setItem('recentlyViewed', JSON.stringify(recent));
+})();
 </script>
 
 @endsection

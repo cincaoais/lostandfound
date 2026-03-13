@@ -5,7 +5,13 @@
 @section('content')
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
+        <!-- Breadcrumb -->
+        <x-breadcrumb :items="[
+            ['label' => $itemType === 'found' ? 'Found Items' : 'Lost Items', 'url' => $itemType === 'found' ? route('items.found') : route('items.lost')],
+            ['label' => 'Report ' . ucfirst($itemType) . ' Item', 'url' => '']
+        ]" />
+
         <!-- Header -->
         <div class="text-center mb-8">
             <div class="mb-4">
@@ -63,11 +69,34 @@
         </div>
         @endif
 
+        <!-- Step Indicator -->
+        <div class="flex items-center justify-center mb-6" id="stepIndicator">
+            <div class="flex items-center">
+                <div class="step-circle active" data-step="1">
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-blue-600 text-white transition-all">1</span>
+                    <span class="text-xs mt-1 text-blue-600 font-medium">What</span>
+                </div>
+                <div class="w-12 h-0.5 bg-gray-300 mx-2 step-line" data-after="1"></div>
+                <div class="step-circle" data-step="2">
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 text-gray-500 transition-all">2</span>
+                    <span class="text-xs mt-1 text-gray-400 font-medium">Where</span>
+                </div>
+                <div class="w-12 h-0.5 bg-gray-300 mx-2 step-line" data-after="2"></div>
+                <div class="step-circle" data-step="3">
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 text-gray-500 transition-all">3</span>
+                    <span class="text-xs mt-1 text-gray-400 font-medium">Upload</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Form Card -->
         <div class="bg-white rounded-lg shadow-md p-6 mb-6">
             <form action="{{ route('items.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6" id="itemForm">
                 @csrf
                 <input type="hidden" name="itemType" value="{{ $itemType }}">
+
+                <!-- ===== STEP 1: What ===== -->
+                <div id="step1" class="wizard-step">
 
                 <!-- Item Category -->
                 <div>
@@ -154,6 +183,17 @@
                     </div>
                 </div>
 
+                <!-- Step 1 Navigation -->
+                <div class="flex justify-end pt-4">
+                    <button type="button" onclick="goToStep(2)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded-lg transition-colors">
+                        Next: Location <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                </div><!-- end step1 -->
+
+                <!-- ===== STEP 2: Where & When ===== -->
+                <div id="step2" class="wizard-step hidden">
+
                 <!-- Location with Interactive Campus Map -->
                 <div>
                     <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
@@ -191,6 +231,20 @@
                     <p class="text-xs text-gray-400 mt-1"><i class="fas fa-info-circle mr-1"></i>Click any marker to select a campus location. Use + / - to zoom.</p>
                 </div>
 
+                <!-- Step 2 Navigation -->
+                <div class="flex justify-between pt-4">
+                    <button type="button" onclick="goToStep(1)" class="bg-gray-400 hover:bg-gray-500 text-white font-medium py-2.5 px-6 rounded-lg transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i> Back
+                    </button>
+                    <button type="button" onclick="goToStep(3)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded-lg transition-colors">
+                        Next: Upload <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                </div><!-- end step2 -->
+
+                <!-- ===== STEP 3: Upload & Submit ===== -->
+                <div id="step3" class="wizard-step hidden">
+
                 <!-- Image Upload -->
                 <div>
                     <label for="image" class="block text-sm font-medium text-gray-700 mb-2">
@@ -217,24 +271,93 @@
 
                 <!-- Submit Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="goToStep(2)"
+                            class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back
+                    </button>
                     <button type="submit" id="submitBtn"
                             class="flex-1 bg-{{ $itemType === 'lost' ? 'red' : 'green' }}-600 hover:bg-{{ $itemType === 'lost' ? 'red' : 'green' }}-700 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center">
                         <i class="fas fa-{{ $itemType === 'lost' ? 'search' : 'box-open' }} mr-2"></i>
                         Submit {{ ucfirst($itemType) }} Item
                     </button>
-                    
-                    <a href="{{ route('items.' . $itemType) }}" 
-                       class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center">
-                        <i class="fas fa-times mr-2"></i>
-                        Cancel
-                    </a>
                 </div>
+                </div><!-- end step3 -->
             </form>
         </div>
     </div>
 </div>
 
 <script>
+// Wizard Step Navigation
+let currentStep = 1;
+function goToStep(step) {
+    // Validate current step before moving forward
+    if (step > currentStep) {
+        if (!validateStep(currentStep)) return;
+    }
+
+    // Hide all steps
+    document.querySelectorAll('.wizard-step').forEach(s => s.classList.add('hidden'));
+    // Show target step
+    document.getElementById('step' + step).classList.remove('hidden');
+
+    // Update step indicator
+    document.querySelectorAll('.step-circle').forEach(circle => {
+        const s = parseInt(circle.dataset.step);
+        const dot = circle.querySelector('span:first-child');
+        const label = circle.querySelector('span:last-child');
+        if (s <= step) {
+            dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-blue-600 text-white transition-all';
+            label.className = 'text-xs mt-1 text-blue-600 font-medium';
+        } else {
+            dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 text-gray-500 transition-all';
+            label.className = 'text-xs mt-1 text-gray-400 font-medium';
+        }
+    });
+    document.querySelectorAll('.step-line').forEach(line => {
+        const after = parseInt(line.dataset.after);
+        line.className = after < step ? 'w-12 h-0.5 bg-blue-600 mx-2 step-line transition-all' : 'w-12 h-0.5 bg-gray-300 mx-2 step-line transition-all';
+    });
+
+    currentStep = step;
+
+    // Re-invalidate map size when showing step 2
+    if (step === 2) {
+        setTimeout(() => {
+            const mapEl = document.getElementById('campusMap');
+            if (mapEl && mapEl._leaflet_id) {
+                // Trigger Leaflet resize
+                window.dispatchEvent(new Event('resize'));
+            }
+        }, 200);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function validateStep(step) {
+    if (step === 1) {
+        const cat = document.getElementById('category').value;
+        const desc = document.getElementById('description').value.trim();
+        const color = document.getElementById('color').value;
+        const size = document.getElementById('size').value;
+        if (!cat) { alert('Please select a category.'); return false; }
+        if (!desc || desc.length < 3) { alert('Please enter a description (at least 3 characters).'); return false; }
+        if (!color) { alert('Please select a color.'); return false; }
+        if (!size) { alert('Please select a size.'); return false; }
+        return true;
+    }
+    if (step === 2) {
+        const loc = document.getElementById('location').value.trim();
+        const date = document.getElementById('date').value;
+        if (!loc) { alert('Please enter or select a location.'); return false; }
+        if (!date) { alert('Please select a date.'); return false; }
+        return true;
+    }
+    return true;
+}
+
 // Category-specific size options
 const sizeOptions = {
     'Electronics': [
@@ -764,6 +887,13 @@ button:disabled:hover {
 select:disabled {
     background-color: #f3f4f6;
     cursor: not-allowed;
+}
+
+/* Step indicator styles */
+.step-circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Campus map marker styles */

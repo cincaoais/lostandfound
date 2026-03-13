@@ -109,6 +109,121 @@ use Illuminate\Support\Str;
         </div>
     </div>
 
+    <!-- Analytics Charts Section -->
+    <div class="charts-section" style="margin-bottom: 2rem;">
+        <h2 class="section-title">
+            <i class="fas fa-chart-line"></i>
+            Analytics Overview
+        </h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+            <!-- Items Over Time Chart -->
+            <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <h3 style="font-size: 1rem; font-weight: 600; color: #374151; margin-bottom: 1rem;">
+                    <i class="fas fa-chart-bar" style="color: #3b82f6; margin-right: 0.5rem;"></i>Items Reported (Last 8 Weeks)
+                </h3>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="itemsOverTimeChart"></canvas>
+                </div>
+            </div>
+            <!-- Items by Category Chart -->
+            <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                <h3 style="font-size: 1rem; font-weight: 600; color: #374151; margin-bottom: 1rem;">
+                    <i class="fas fa-chart-pie" style="color: #8b5cf6; margin-right: 0.5rem;"></i>Items by Category
+                </h3>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @php
+        // Chart data: items by week for last 8 weeks
+        $chartWeeks = collect();
+        for ($i = 7; $i >= 0; $i--) {
+            $weekStart = now()->subWeeks($i)->startOfWeek();
+            $weekEnd = now()->subWeeks($i)->endOfWeek();
+            $label = $weekStart->format('d M');
+            $lost = \App\Models\Item::where('itemType', 'lost')->whereBetween('created_at', [$weekStart, $weekEnd])->count();
+            $found = \App\Models\Item::where('itemType', 'found')->whereBetween('created_at', [$weekStart, $weekEnd])->count();
+            $chartWeeks->push(['label' => $label, 'lost' => $lost, 'found' => $found]);
+        }
+
+        // Chart data: items by category
+        $categoryData = \App\Models\Item::selectRaw('category, COUNT(*) as count')
+            ->whereIn('itemType', ['lost', 'found'])
+            ->groupBy('category')
+            ->orderByDesc('count')
+            ->limit(8)
+            ->get();
+    @endphp
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Items Over Time - Line Chart
+        const weeksCtx = document.getElementById('itemsOverTimeChart');
+        if (weeksCtx) {
+            new Chart(weeksCtx, {
+                type: 'bar',
+                data: {
+                    labels: {!! json_encode($chartWeeks->pluck('label')) !!},
+                    datasets: [
+                        {
+                            label: 'Lost Items',
+                            data: {!! json_encode($chartWeeks->pluck('lost')) !!},
+                            backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                            borderColor: 'rgb(239, 68, 68)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Found Items',
+                            data: {!! json_encode($chartWeeks->pluck('found')) !!},
+                            backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                            borderColor: 'rgb(34, 197, 94)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        }
+
+        // Category Doughnut Chart
+        const catCtx = document.getElementById('categoryChart');
+        if (catCtx) {
+            const catColors = ['#3b82f6', '#ef4444', '#22c55e', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#f97316'];
+            new Chart(catCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: {!! json_encode($categoryData->pluck('category')) !!},
+                    datasets: [{
+                        data: {!! json_encode($categoryData->pluck('count')) !!},
+                        backgroundColor: catColors.slice(0, {{ $categoryData->count() }}),
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, padding: 12, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+    });
+    </script>
+
     <!-- Navigation Cards -->
     <div class="navigation-grid">
         <h2 class="section-title">
