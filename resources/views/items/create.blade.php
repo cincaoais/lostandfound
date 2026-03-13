@@ -154,33 +154,41 @@
                     </div>
                 </div>
 
-                <!-- Row 2: Location and Date -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-map-marker-alt mr-2"></i>Location *
-                        </label>
+                <!-- Location with Interactive Campus Map -->
+                <div>
+                    <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Location * <span class="text-gray-400 font-normal">(Click a building on the map or type manually)</span>
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                         <input type="text" name="location" id="location" required maxlength="50"
                                placeholder="Where was it {{ $itemType === 'lost' ? 'lost' : 'found' }}?"
                                value="{{ old('location') }}"
                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        @error('location')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
+                        <div>
+                            <label for="date" class="block text-sm font-medium text-gray-700 mb-1 md:hidden">
+                                <i class="fas fa-calendar mr-2"></i>Date *(Date Lost or Found item)
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <span class="hidden md:inline text-sm text-gray-500"><i class="fas fa-calendar mr-1"></i>Date *</span>
+                                <input type="date" name="date" id="date" required
+                                       value="{{ old('date', date('Y-m-d')) }}"
+                                       max="{{ date('Y-m-d') }}"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            @error('date')
+                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
                     </div>
+                    @error('location')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
 
-                    <div>
-                        <label for="date" class="block text-sm font-medium text-gray-700 mb-2">
-                            <i class="fas fa-calendar mr-2"></i>Date *(Date Lost or Found item)
-                        </label>
-                        <input type="date" name="date" id="date" required
-                               value="{{ old('date', date('Y-m-d')) }}"
-                               max="{{ date('Y-m-d') }}"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        @error('date')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-                        @enderror
+                    <!-- Interactive TARUMT Campus Map -->
+                    <div id="campusMapContainer" class="border border-gray-300 rounded-lg overflow-hidden" style="height: 350px;">
+                        <div id="campusMap" style="height: 100%; width: 100%;"></div>
                     </div>
+                    <p class="text-xs text-gray-400 mt-1"><i class="fas fa-info-circle mr-1"></i>Click any marker to select a campus location. Use + / - to zoom.</p>
                 </div>
 
                 <!-- Image Upload -->
@@ -543,6 +551,145 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// 12. INTERACTIVE TARUMT CAMPUS MAP
+(function initCampusMap() {
+    const mapContainer = document.getElementById('campusMap');
+    if (!mapContainer) return;
+
+    // TARUMT KL Main Campus center coordinates
+    const campusCenter = [3.2153, 101.7255];
+    const map = L.map('campusMap', {
+        center: campusCenter,
+        zoom: 17,
+        minZoom: 16,
+        maxZoom: 19,
+        scrollWheelZoom: true
+    });
+
+    // OpenStreetMap tiles (free, no API key)
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+    }).addTo(map);
+
+    // Custom marker icons by area type
+    function createIcon(color, symbol) {
+        return L.divIcon({
+            className: 'campus-marker',
+            html: `<div style="background:${color};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);cursor:pointer;">${symbol}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14],
+            popupAnchor: [0, -16]
+        });
+    }
+
+    const icons = {
+        faculty:  createIcon('#2563eb', '<i class="fas fa-university" style="font-size:12px"></i>'),
+        block:    createIcon('#7c3aed', '<i class="fas fa-building" style="font-size:12px"></i>'),
+        facility: createIcon('#059669', '<i class="fas fa-landmark" style="font-size:12px"></i>'),
+        sports:   createIcon('#d97706', '<i class="fas fa-futbol" style="font-size:12px"></i>'),
+        admin:    createIcon('#dc2626', '<i class="fas fa-id-card" style="font-size:12px"></i>'),
+        food:     createIcon('#ea580c', '<i class="fas fa-utensils" style="font-size:12px"></i>'),
+        other:    createIcon('#6b7280', '<i class="fas fa-map-pin" style="font-size:12px"></i>')
+    };
+
+    // TARUMT Campus Buildings/Locations
+    const locations = [
+        // === West Campus - Faculties ===
+        { name: "FSSH (Faculty of Social Science & Humanities)", lat: 3.2178, lng: 101.7228, icon: icons.faculty },
+        { name: "FCCI (Faculty of Communication & Creative Industries)", lat: 3.2172, lng: 101.7237, icon: icons.faculty },
+        { name: "FOET & FOBE (Engineering & Built Environment)", lat: 3.2155, lng: 101.7245, icon: icons.faculty },
+        { name: "FOCS (Faculty of Computing & IT)", lat: 3.2138, lng: 101.7240, icon: icons.faculty },
+        { name: "CPUS (Centre for Pre-University Studies)", lat: 3.2143, lng: 101.7228, icon: icons.faculty },
+
+        // === West Campus - Blocks ===
+        { name: "Block A", lat: 3.2162, lng: 101.7248, icon: icons.block },
+        { name: "Block B", lat: 3.2165, lng: 101.7252, icon: icons.block },
+        { name: "Block C", lat: 3.2158, lng: 101.7253, icon: icons.block },
+        { name: "Block D", lat: 3.2168, lng: 101.7243, icon: icons.block },
+        { name: "Block E", lat: 3.2147, lng: 101.7237, icon: icons.block },
+        { name: "Block H", lat: 3.2173, lng: 101.7248, icon: icons.block },
+        { name: "Block I", lat: 3.2168, lng: 101.7222, icon: icons.block },
+        { name: "Block J", lat: 3.2163, lng: 101.7218, icon: icons.block },
+        { name: "Block K", lat: 3.2157, lng: 101.7222, icon: icons.block },
+        { name: "Block L", lat: 3.2152, lng: 101.7232, icon: icons.block },
+        { name: "Block M", lat: 3.2150, lng: 101.7248, icon: icons.block },
+        { name: "Block Q", lat: 3.2175, lng: 101.7233, icon: icons.block },
+        { name: "Block QA", lat: 3.2180, lng: 101.7225, icon: icons.block },
+
+        // === East Campus ===
+        { name: "Block V", lat: 3.2152, lng: 101.7270, icon: icons.block },
+        { name: "Block W", lat: 3.2162, lng: 101.7272, icon: icons.block },
+        { name: "Block X", lat: 3.2167, lng: 101.7280, icon: icons.block },
+        { name: "CPSR (Postgraduate Studies & Research)", lat: 3.2168, lng: 101.7290, icon: icons.faculty },
+        { name: "FAFB (Accountancy, Finance & Business)", lat: 3.2160, lng: 101.7295, icon: icons.faculty },
+        { name: "East Campus - CPE", lat: 3.2155, lng: 101.7293, icon: icons.faculty },
+        { name: "East Campus - CBIEV", lat: 3.2150, lng: 101.7292, icon: icons.faculty },
+
+        // === Facilities ===
+        { name: "Library", lat: 3.2168, lng: 101.7255, icon: icons.facility },
+        { name: "Lecture Theatres", lat: 3.2165, lng: 101.7283, icon: icons.facility },
+        { name: "Dewan Tunku Abdul Rahman (DTAR)", lat: 3.2148, lng: 101.7265, icon: icons.facility },
+        { name: "Bangunan Tan Sri Khaw Kai Boh", lat: 3.2135, lng: 101.7237, icon: icons.facility },
+        { name: "Cyber Centre (CITC)", lat: 3.2128, lng: 101.7230, icon: icons.facility },
+
+        // === Sports & Student Life ===
+        { name: "Sports Complex", lat: 3.2182, lng: 101.7268, icon: icons.sports },
+        { name: "Student Dorms", lat: 3.2185, lng: 101.7285, icon: icons.other },
+
+        // === Admin & Services ===
+        { name: "DSA (Dept of Student Affairs)", lat: 3.2140, lng: 101.7242, icon: icons.admin },
+        { name: "DOS (Dept of Security)", lat: 3.2137, lng: 101.7244, icon: icons.admin },
+        { name: "Main Entrance", lat: 3.2130, lng: 101.7258, icon: icons.other },
+
+        // === Food ===
+        { name: "Block CC (Cafeteria)", lat: 3.2130, lng: 101.7225, icon: icons.food },
+        { name: "Lily's Cafe & Training Restaurant", lat: 3.2182, lng: 101.7292, icon: icons.food },
+        { name: "Student Cafeteria (East)", lat: 3.2172, lng: 101.7298, icon: icons.food },
+    ];
+
+    const locationInput = document.getElementById('location');
+    let selectedMarker = null;
+
+    // Add markers to map
+    locations.forEach(loc => {
+        const marker = L.marker([loc.lat, loc.lng], { icon: loc.icon })
+            .addTo(map)
+            .bindPopup(`<b>${loc.name}</b><br><small class="text-blue-600 cursor-pointer">Click to select this location</small>`, {
+                closeButton: false,
+                className: 'campus-popup'
+            });
+
+        marker.on('click', function() {
+            // Set location input value
+            locationInput.value = loc.name;
+            locationInput.dispatchEvent(new Event('input', { bubbles: true }));
+            locationInput.dispatchEvent(new Event('change', { bubbles: true }));
+
+            // Highlight selected marker
+            if (selectedMarker) {
+                selectedMarker.closePopup();
+            }
+            selectedMarker = marker;
+            marker.openPopup();
+
+            // Flash the input to show it was updated
+            locationInput.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50');
+            setTimeout(() => {
+                locationInput.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50');
+            }, 1500);
+        });
+    });
+
+    // Also allow clicking anywhere on the map for custom location
+    map.on('click', function(e) {
+        // Only if not clicking a marker - let user type a custom spot
+    });
+
+    // Fix Leaflet rendering issue when map is in a hidden/dynamic container
+    setTimeout(() => { map.invalidateSize(); }, 200);
+})();
+
 // Image preview function
 function previewImage(input) {
     if (input.files && input.files[0]) {
@@ -617,6 +764,31 @@ button:disabled:hover {
 select:disabled {
     background-color: #f3f4f6;
     cursor: not-allowed;
+}
+
+/* Campus map marker styles */
+.campus-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.campus-popup .leaflet-popup-content-wrapper {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.campus-popup .leaflet-popup-content {
+    margin: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#campusMapContainer {
+    transition: box-shadow 0.3s ease;
+}
+
+#campusMapContainer:hover {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
 }
 </style>
 @endsection

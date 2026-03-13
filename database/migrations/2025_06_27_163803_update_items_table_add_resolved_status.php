@@ -9,21 +9,20 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::table('items', function (Blueprint $table) {
-            // Modify the enum to include 'resolved'
-            $table->enum('itemType', ['lost', 'found', 'claimed', 'resolved'])->change();
-            
-            // Add fields to track resolution
-            $table->unsignedBigInteger('linked_item_id')->nullable()->after('itemType');
-            $table->timestamp('resolved_at')->nullable()->after('linked_item_id');
-            $table->text('resolution_notes')->nullable()->after('resolved_at');
-            
-            // Add index
-            $table->index('linked_item_id');
-        });
-    }
+ public function up(): void
+{
+    Schema::table('items', function (Blueprint $table) {
+
+        // Change enum to string
+        $table->string('itemType')->change();
+
+        $table->unsignedBigInteger('linked_item_id')->nullable();
+        $table->timestamp('resolved_at')->nullable();
+        $table->text('resolution_notes')->nullable();
+
+        $table->index('linked_item_id');
+    });
+}
 
     /**
      * Reverse the migrations.
