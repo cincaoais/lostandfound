@@ -31,6 +31,19 @@ use App\Http\Controllers\Admin\LiveChatReportsController;
 
 Route::get('/', [App\Http\Controllers\HomepageController::class, 'index']);
 
+// Dev Mode: Quick login (bypasses OTP) - only available in local environment
+if (app()->environment('local')) {
+    Route::post('/dev-login', function (Illuminate\Http\Request $request) {
+        $user = \App\Models\User::where('userEmail', $request->email)->first();
+        if ($user && $user->userStatus === 'Active') {
+            Auth::login($user);
+            $request->session()->regenerate();
+            return redirect()->intended('/');
+        }
+        return redirect('/login')->withErrors(['email' => 'Dev login failed.']);
+    })->name('dev.login');
+}
+
 // UPDATED: ItemController routes for separate lost and found pages
 Route::get('/items/lost', [ItemController::class, 'lostItems'])->name('items.lost');
 Route::get('/items/found', [ItemController::class, 'foundItems'])->name('items.found');

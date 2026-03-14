@@ -176,6 +176,40 @@
                     </div>
                 </div>
             </div>
+
+            {{-- Dev Mode Quick Login --}}
+            @if(app()->environment('local'))
+            <div class="dev-login-section">
+                <div class="dev-header">
+                    <i class="fas fa-code"></i> Dev Mode - Quick Login
+                </div>
+                <div class="dev-users">
+                    <form method="POST" action="{{ route('dev.login') }}" id="devLoginForm">
+                        @csrf
+                        <input type="hidden" name="email" id="devEmail">
+                    </form>
+                    <div class="dev-user-grid">
+                        <div class="dev-user" onclick="devLogin('john@example.com')">
+                            <div class="dev-avatar" style="background: #667eea;">JD</div>
+                            <span>John</span>
+                        </div>
+                        <div class="dev-user" onclick="devLogin('jane@example.com')">
+                            <div class="dev-avatar" style="background: #e84393;">JS</div>
+                            <span>Jane</span>
+                        </div>
+                        <div class="dev-user" onclick="devLogin('ahmad@example.com')">
+                            <div class="dev-avatar" style="background: #00b894;">AR</div>
+                            <span>Ahmad</span>
+                        </div>
+                        <div class="dev-user" onclick="devLogin('siti@example.com')">
+                            <div class="dev-avatar" style="background: #fdcb6e;">SA</div>
+                            <span>Siti</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
+
         </div>
     </div>
 </div>
@@ -724,31 +758,98 @@ body {
     .container {
         padding: 10px;
     }
-    
+
     .login-card {
         margin: 0.5rem;
         border-radius: 16px;
     }
-    
+
     .card-header-custom {
         padding: 1.25rem;
     }
-    
+
     .card-body-custom {
         padding: 1.25rem;
     }
-    
+
     .lockout-warning, .alert {
         padding: 1rem;
         flex-direction: column;
         text-align: center;
     }
-    
+
     .warning-icon {
         font-size: 1.5rem;
     }
-    
-    
+}
+
+/* Dev Mode Quick Login */
+.dev-login-section {
+    max-width: 420px;
+    margin: 1.5rem auto 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border: 2px dashed #667eea;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.dev-header {
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: #667eea;
+    font-size: 0.85rem;
+    text-align: center;
+    border-bottom: 1px solid #667eea33;
+}
+
+.dev-users {
+    padding: 1rem;
+}
+
+.dev-user-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.dev-user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.dev-user:hover {
+    transform: translateY(-3px);
+}
+
+.dev-user:hover .dev-avatar {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.dev-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.2s;
+}
+
+.dev-user span {
+    font-size: 0.8rem;
+    color: #374151;
+    font-weight: 500;
 }
 </style>
 
@@ -789,6 +890,10 @@ document.addEventListener('DOMContentLoaded', function() {
         button.setAttribute('aria-label', 'Toggle password visibility');
     });
 });
+function devLogin(email) {
+    document.getElementById('devEmail').value = email;
+    document.getElementById('devLoginForm').submit();
+}
 </script>
 
 </body>
