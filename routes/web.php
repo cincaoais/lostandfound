@@ -122,6 +122,19 @@ Route::prefix('admin')->name('admin.')->middleware('guest:admin')->group(functio
     Route::post('/login', [AdminLoginController::class, 'login'])->name('login.submit');
 });
 
+// Dev Mode: Quick admin login (bypasses password) - only available in local environment
+if (app()->environment('local')) {
+    Route::post('/admin/dev-login', function (Illuminate\Http\Request $request) {
+        $admin = \App\Models\Admin::where('adminEmail', $request->email)->first();
+        if ($admin) {
+            Auth::guard('admin')->login($admin);
+            $request->session()->regenerate();
+            return redirect()->route('admin.homepage');
+        }
+        return redirect()->route('admin.login')->withErrors(['email' => 'Dev login failed.']);
+    })->name('admin.dev.login');
+}
+
 // Admin routes (authenticated) - CORRECTED
 Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
     Route::post('/logout', [AdminLoginController::class, 'logout'])->name('logout');

@@ -288,6 +288,75 @@
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
         }
+
+        /* Dev Mode Quick Login */
+        .dev-login-section {
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px dashed #3498db;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .dev-header {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(44, 62, 80, 0.1));
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            color: #3498db;
+            font-size: 0.85rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(52, 152, 219, 0.2);
+        }
+
+        .dev-users {
+            padding: 1rem;
+        }
+
+        .dev-user-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .dev-user {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .dev-user:hover {
+            transform: translateY(-3px);
+        }
+
+        .dev-user:hover .dev-avatar {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .dev-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .dev-user span {
+            font-size: 0.8rem;
+            color: #2c3e50;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body>
@@ -391,6 +460,35 @@
                 </div>
             </div>
         </div>
+
+        {{-- Dev Mode Quick Login --}}
+        @if(app()->environment('local'))
+        <div class="dev-login-section">
+            <div class="dev-header">
+                <i class="fas fa-code"></i> Dev Mode - Quick Admin Login
+            </div>
+            <div class="dev-users">
+                <form method="POST" action="{{ route('admin.dev.login') }}" id="adminDevLoginForm">
+                    @csrf
+                    <input type="hidden" name="email" id="adminDevEmail">
+                </form>
+                <div class="dev-user-grid">
+                    <div class="dev-user" onclick="adminDevLogin('admin@gmail.com')">
+                        <div class="dev-avatar" style="background: linear-gradient(135deg, #2c3e50, #3498db);">
+                            <i class="fas fa-user-shield" style="font-size: 18px;"></i>
+                        </div>
+                        <span>Super Admin</span>
+                    </div>
+                    <div class="dev-user" onclick="adminDevLogin('system@gmail.com')">
+                        <div class="dev-avatar" style="background: linear-gradient(135deg, #8e44ad, #3498db);">
+                            <i class="fas fa-cogs" style="font-size: 18px;"></i>
+                        </div>
+                        <span>System Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @endif
     </div>
 
     <!-- Bootstrap JS -->
@@ -486,5 +584,14 @@
             });
         });
     </script>
+
+    @if(app()->environment('local'))
+    <script>
+        function adminDevLogin(email) {
+            document.getElementById('adminDevEmail').value = email;
+            document.getElementById('adminDevLoginForm').submit();
+        }
+    </script>
+    @endif
 </body>
 </html>
