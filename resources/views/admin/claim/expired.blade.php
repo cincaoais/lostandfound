@@ -131,7 +131,7 @@
             <!-- Contact Information -->
             <div class="text-center text-xs text-gray-500">
                 <p>Need immediate assistance?</p>
-                <p>Contact IT Support: <a href="mailto:support@tarumt.edu.my" class="text-blue-600">support@tarumt.edu.my</a></p>
+                <p>Contact IT Support: <a href="mailto:support@lostandfound.com" class="text-blue-600">support@lostandfound.com</a></p>
             </div>
         </div>
     </div>
@@ -153,7 +153,7 @@ Please assist with generating a new verification code or arranging alternative c
 
 Thank you.`);
             
-            window.location.href = `mailto:support@tarumt.edu.my?subject=${subject}&body=${body}`;
+            window.location.href = `mailto:support@lostandfound.com?subject=${subject}&body=${body}`;
         }
 
         // Auto-redirect to admin dashboard after 30 seconds

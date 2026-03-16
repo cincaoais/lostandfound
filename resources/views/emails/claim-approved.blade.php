@@ -276,7 +276,7 @@
                         View Claim Status
                     </a>
                     <br>
-                    <a href="mailto:support@tarumt.edu.my?subject=Claim%20Collection%20Inquiry%20-%20{{ str_pad($claim->id, 6, '0', STR_PAD_LEFT) }}" 
+                    <a href="mailto:support@lostandfound.com?subject=Claim%20Collection%20Inquiry%20-%20{{ str_pad($claim->id, 6, '0', STR_PAD_LEFT) }}" 
                        style="display: inline-block; margin-top: 10px; color: #6b7280; text-decoration: underline;">
                         Contact Support for Collection
                     </a>
@@ -287,14 +287,14 @@
                 <div style="font-size: 14px; color: #6c757d;">
                     <p><strong>Need help?</strong></p>
                     <p>If you have any questions about collecting your item, please contact our support team:</p>
-                    <p>📧 Email: <a href="mailto:support@tarumt.edu.my">support@tarumt.edu.my</a></p>
-                    <p>📍 Location: Lost & Found Office, TAR UMT</p>
+                    <p>📧 Email: <a href="mailto:support@lostandfound.com">support@lostandfound.com</a></p>
+                    <p>📍 Location: Lost & Found Office</p>
                     <p>🕒 Office Hours: Monday - Friday, 9:00 AM - 5:00 PM</p>
                 </div>
             </div>
 
             <div class="footer">
-                <p><strong>Lost and Found System - TAR UMT</strong></p>
+                <p><strong>Secure Lost and Found System</strong></p>
                 <p>This is an automated email. Please do not reply to this message.</p>
                 <p>Generated on {{ now()->format('F d, Y \a\t g:i A') }}</p>
             </div>

@@ -224,7 +224,7 @@
                         <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                     @enderror
 
-                    <!-- Interactive TARUMT Campus Map -->
+                    <!-- Interactive Campus Map -->
                     <div id="campusMapContainer" class="border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden" style="height: 350px;">
                         <div id="campusMap" style="height: 100%; width: 100%;"></div>
                     </div>
@@ -674,12 +674,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// 12. INTERACTIVE TARUMT CAMPUS MAP
+// 12. INTERACTIVE CAMPUS MAP
 (function initCampusMap() {
     const mapContainer = document.getElementById('campusMap');
     if (!mapContainer) return;
 
-    // TARUMT KL Main Campus center coordinates
+    // Campus center coordinates
     const campusCenter = [3.2153, 101.7255];
     const map = L.map('campusMap', {
         center: campusCenter,
@@ -716,7 +716,7 @@ document.addEventListener('DOMContentLoaded', function() {
         other:    createIcon('#6b7280', '<i class="fas fa-map-pin" style="font-size:12px"></i>')
     };
 
-    // TARUMT Campus Buildings/Locations
+    // Campus Buildings/Locations
     const locations = [
         // === West Campus - Faculties ===
         { name: "FSSH (Faculty of Social Science & Humanities)", lat: 3.2178, lng: 101.7228, icon: icons.faculty },
@@ -752,7 +752,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // === Facilities ===
         { name: "Library", lat: 3.2168, lng: 101.7255, icon: icons.facility },
         { name: "Lecture Theatres", lat: 3.2165, lng: 101.7283, icon: icons.facility },
-        { name: "Dewan Tunku Abdul Rahman (DTAR)", lat: 3.2148, lng: 101.7265, icon: icons.facility },
+        { name: "Main Hall (DTAR)", lat: 3.2148, lng: 101.7265, icon: icons.facility },
         { name: "Bangunan Tan Sri Khaw Kai Boh", lat: 3.2135, lng: 101.7237, icon: icons.facility },
         { name: "Cyber Centre (CITC)", lat: 3.2128, lng: 101.7230, icon: icons.facility },
 

@@ -851,7 +851,7 @@
 
         <!-- Footer -->
         <footer class="text-center py-6 text-gray-500 dark:text-gray-400 text-sm bg-white dark:bg-gray-800 mt-8 border-t dark:border-gray-700">
-            &copy; {{ date('Y') }} Secure Lost & Found System - TAR UMT
+            &copy; {{ date('Y') }} Secure Lost & Found System
         </footer>
 
 

@@ -2535,13 +2535,28 @@ handleQuickButtonClick(buttonText) {
 
     // Helper methods
     formatMessage(message) {
-        return message
-             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Bold text
-        .replace(/\*(.*?)\*/g, '<em>$1</em>') // Italic text
-        .replace(/(\d+\.)\s/g, '<br><strong>$1</strong> ') // Numbered lists
-        .replace(/\n\n/g, '<br><br>') // Double line breaks
-        .replace(/\n/g, '<br>') // Single line breaks
-        .replace(/- (.*?)(?=\n|<br>|$)/g, '• $1'); // Bullet points
+        let text = message;
+
+        // 1. Bold: **text**
+        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        // 2. Line breaks first (so bullet regex can use them)
+        text = text.replace(/\n\n/g, '<br><br>');
+        text = text.replace(/\n/g, '<br>');
+
+        // 3. Bullet points: lines starting with * or -
+        text = text.replace(/(?:^|<br>)\s*[\*\-]\s+(.*?)(?=<br>|$)/g, '<br>&nbsp;&nbsp;&#8226;&nbsp;$1');
+
+        // 4. Numbered lists: 1. text
+        text = text.replace(/(?:^|<br>)\s*(\d+\.)\s+(.*?)(?=<br>|$)/g, '<br>&nbsp;&nbsp;<strong>$1</strong> $2');
+
+        // 5. Italic: *text* (single word/phrase, not bullet lines)
+        text = text.replace(/(?<!\w)\*([^\*\n]+?)\*(?!\w)/g, '<em>$1</em>');
+
+        // 6. Clean up any leading <br>
+        text = text.replace(/^(<br>)+/, '');
+
+        return text;
     }
 
     escapeHtml(text) {

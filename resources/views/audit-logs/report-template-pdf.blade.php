@@ -540,14 +540,14 @@
     @endphp
 
     @if($logoBase64)
-        <img src="{{ $logoBase64 }}" alt="TAR UMT Logo" 
+        <img src="{{ $logoBase64 }}" alt="System Logo"
              style="height: 75px; width: auto; max-width: 270px; object-fit: contain;"/>
     @else
-        <div style="font-size: 16px; font-weight: bold; color: #666; font-style: italic;">TAR UMT LOGO</div>
+        <div style="font-size: 16px; font-weight: bold; color: #666; font-style: italic;">L&F SYSTEM</div>
     @endif
 </div>
 
-    <div class="company-name">TAR University of Management and Technology</div>
+    <div class="company-name">Secure Lost & Found System</div>
     <div class="company-subtitle">Information Technology Department</div>
 </div>
             <!-- Report Header -->

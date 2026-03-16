@@ -3,893 +3,828 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Secure Lost & Found System</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <title>Login - Lost & Found System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="login-container">
-    <div class="login-background">
-        <div class="floating-elements">
-            <div class="floating-item item-1">
-                <i class="fas fa-search"></i>
+<div class="page-wrapper">
+    <!-- Left Branding Panel -->
+    <div class="branding-panel">
+        <div class="branding-overlay"></div>
+        <div class="branding-content">
+            <div class="brand-logo">
+                <div class="logo-circle">
+                    <i class="fas fa-search-location"></i>
+                </div>
             </div>
-            <div class="floating-item item-2">
-                <i class="fas fa-eye"></i>
+            <h1 class="brand-title">Lost & Found</h1>
+            <p class="brand-tagline">Reuniting people with what matters most</p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="feature-text">
+                        <strong>Report & Track</strong>
+                        <span>Easily report lost or found items</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <div class="feature-text">
+                        <strong>Smart Matching</strong>
+                        <span>Get notified when matches are found</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="feature-text">
+                        <strong>Secure Claims</strong>
+                        <span>Verified process to reclaim items</span>
+                    </div>
+                </div>
             </div>
-            <div class="floating-item item-3">
-                <i class="fas fa-shield-alt"></i>
-            </div>
-            <div class="floating-item item-4">
-                <i class="fas fa-lock"></i>
-            </div>
-            <div class="floating-item item-5">
-                <i class="fas fa-key"></i>
+
+            <div class="brand-decoration">
+                <div class="deco-circle deco-1"></div>
+                <div class="deco-circle deco-2"></div>
+                <div class="deco-circle deco-3"></div>
             </div>
         </div>
     </div>
-    
-    <div class="container">
-        <div class="row justify-content-center align-items-center login-row">
-            <div class="col-11 col-sm-9 col-md-7 col-lg-5 col-xl-4">
-                <div class="login-card">
-                    <div class="card-header-custom">
-                        <div class="logo-section">
-                            <div class="logo-icon">
-                                <i class="fas fa-search"></i>
-                            </div>
-                            <h2 class="logo-text">Lost & Found</h2>
-                            <p class="logo-subtitle">Secure Lost and Found System</p>
-                        </div>
-                        <div class="welcome-section">
-                            <h3 class="welcome-title">{{ __('Welcome Back') }}</h3>
-                            <p class="welcome-subtitle">Sign in to access your secure account</p>
+
+    <!-- Right Form Panel -->
+    <div class="form-panel">
+        <div class="form-scroll-area">
+            <div class="form-container">
+                <!-- Mobile Logo (only shows on small screens) -->
+                <div class="mobile-logo">
+                    <div class="mobile-logo-icon"><i class="fas fa-search-location"></i></div>
+                    <span>Lost & Found</span>
+                </div>
+
+                <div class="form-header">
+                    <h2>Welcome back</h2>
+                    <p>Sign in to your account to continue</p>
+                </div>
+
+                {{-- Lockout Warning --}}
+                @if ($errors->has('email') && str_contains($errors->first('email'), 'Too many failed login attempts'))
+                    <div class="alert alert-lockout">
+                        <div class="alert-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="alert-body">
+                            <strong>Account Temporarily Secured</strong>
+                            <p>{{ $errors->first('email') }}</p>
                         </div>
                     </div>
-                    
-                    <div class="card-body-custom">
-                        {{-- ✅ FIXED: Only show lockout warning for actual lockouts, not just failed attempts --}}
-                        @if ($errors->has('email') && str_contains($errors->first('email'), 'Too many failed login attempts'))
-                            <div class="lockout-warning">
-                                <div class="warning-icon">
-                                    <i class="fas fa-shield-alt"></i>
-                                </div>
-                                <div class="warning-content">
-                                    <h5 class="warning-title">Account Temporarily Secured</h5>
-                                    <p class="warning-message">{{ $errors->first('email') }}</p>
-                                </div>
-                            </div>
-                        @endif
+                @endif
 
-                        {{-- ✅ FIXED: Show regular error message for failed credentials --}}
-                        @if ($errors->has('email') && !str_contains($errors->first('email'), 'Too many failed login attempts'))
-                            <div class="alert alert-danger">
-                                <i class="fas fa-exclamation-triangle"></i>
-                                {{ $errors->first('email') }}
-                            </div>
-                        @endif
-
-                        <form method="POST" action="{{ route('user.login.submit') }}" class="login-form">
-                            @csrf
-                            
-                            <!-- Email Field -->
-                            <div class="form-group-custom">
-                                <label for="email" class="form-label-custom">{{ __('Email Address') }}</label>
-                                <div class="input-wrapper">
-                                    <div class="input-icon">
-                                        <i class="fas fa-envelope"></i>
-                                    </div>
-                                    <input id="email" type="email" 
-                                           class="form-control-custom @error('email') is-invalid @enderror" 
-                                           name="email" 
-                                           value="{{ old('email') }}" 
-                                           required 
-                                           autocomplete="email" 
-                                           autofocus
-                                           placeholder="Enter your email address">
-                                </div>
-                            </div>
-
-                            <!-- Password Field -->
-                            <div class="form-group-custom">
-                                <label for="password" class="form-label-custom">{{ __('Password') }}</label>
-                                <div class="input-wrapper">
-                                    <div class="input-icon">
-                                        <i class="fas fa-lock"></i>
-                                    </div>
-                                    <input id="password" type="password" 
-                                           class="form-control-custom @error('password') is-invalid @enderror" 
-                                           name="password" 
-                                           required 
-                                           autocomplete="current-password"
-                                           placeholder="Enter your password">
-                                    <div class="password-toggle" onclick="togglePassword('password')">
-                                        <i class="fas fa-eye" id="password-toggle-icon"></i>
-                                    </div>
-                                    @error('password')
-                                        <div class="error-message">
-                                            <i class="fas fa-exclamation-circle"></i>
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <!-- Remember Me -->
-                            <div class="form-group-custom">
-                                <div class="custom-checkbox">
-                                    <input class="checkbox-input" type="checkbox" name="remember" id="remember" 
-                                           {{ old('remember') ? 'checked' : '' }}>
-                                    <label class="checkbox-label" for="remember">
-                                        <span class="checkbox-custom"></span>
-                                        {{ __('Remember me for future visits') }}
-                                    </label>
-                                </div>
-                            </div>
-
-                            <!-- Login Button -->
-                            <div class="form-group-custom">
-                                {{-- ✅ FIXED: Only disable button when actually locked --}}
-                                <button type="submit" class="btn-primary-custom" 
-                                        @if($errors->has('email') && str_contains($errors->first('email'), 'Too many failed login attempts')) disabled @endif>
-                                    <span class="btn-text">
-                                        <i class="fas fa-sign-in-alt"></i>
-                                        {{-- ✅ FIXED: Only show "Account Locked" when actually locked --}}
-                                        @if($errors->has('email') && str_contains($errors->first('email'), 'Too many failed login attempts'))
-                                            {{ __('Account Secured') }}
-                                        @else
-                                            {{ __('Sign In to Continue') }}
-                                        @endif
-                                    </span>
-                                    <div class="btn-shine"></div>
-                                </button>
-                            </div>
-
-                            <!-- Forgot Password Link -->
-                            <div class="form-group-custom text-center">
-                                <a class="forgot-password-link" href="{{ route('password.request') }}">
-                                    <i class="fas fa-key"></i>
-                                    {{ __('Forgot your password?') }}
-                                </a>
-                            </div>
-
-                            <!-- Divider -->
-                            <div class="divider">
-                                <span class="divider-text">New to our community?</span>
-                            </div>
-
-                            <!-- Register Button -->
-                            <div class="form-group-custom text-center">
-                                <a href="{{ route('register.form') }}" class="btn-outline-custom">
-                                    <i class="fas fa-user-plus"></i>
-                                    {{ __('Create Your Account') }}
-                                </a>
-                            </div>
-                            <div class="back-to-main">
-                    <a href="{{ url('/') }}">
-                        <i class="fas fa-arrow-left me-1"></i>
-                        Back to Lost & Found
-                    </a>
-                </div>
-                        </form>
+                {{-- Credential Error --}}
+                @if ($errors->has('email') && !str_contains($errors->first('email'), 'Too many failed login attempts'))
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>{{ $errors->first('email') }}</span>
                     </div>
-                </div>
-            </div>
+                @endif
 
-            {{-- Dev Mode Quick Login --}}
-            @if(app()->environment('local'))
-            <div class="dev-login-section">
-                <div class="dev-header">
-                    <i class="fas fa-code"></i> Dev Mode - Quick Login
+                <form method="POST" action="{{ route('user.login.submit') }}" class="auth-form">
+                    @csrf
+
+                    <!-- Email -->
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-prefix"><i class="fas fa-envelope"></i></span>
+                            <input id="email" type="email"
+                                   class="input @error('email') input-error @enderror"
+                                   name="email"
+                                   value="{{ old('email') }}"
+                                   required autocomplete="email" autofocus
+                                   placeholder="you@example.com">
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-field">
+                        <div class="label-row">
+                            <label for="password">Password</label>
+                            <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-prefix"><i class="fas fa-lock"></i></span>
+                            <input id="password" type="password"
+                                   class="input @error('password') input-error @enderror"
+                                   name="password"
+                                   required autocomplete="current-password"
+                                   placeholder="Enter your password">
+                            <button type="button" class="input-suffix toggle-pw" data-target="password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        @error('password')
+                            <span class="field-error"><i class="fas fa-exclamation-circle"></i> {{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="form-field">
+                        <label class="checkbox-wrap">
+                            <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-primary"
+                            @if($errors->has('email') && str_contains($errors->first('email'), 'Too many failed login attempts')) disabled @endif>
+                        @if($errors->has('email') && str_contains($errors->first('email'), 'Too many failed login attempts'))
+                            <i class="fas fa-lock"></i> Account Secured
+                        @else
+                            Sign In <i class="fas fa-arrow-right"></i>
+                        @endif
+                    </button>
+                </form>
+
+                <div class="divider"><span>New here?</span></div>
+
+                <a href="{{ route('register.form') }}" class="btn-outline">
+                    <i class="fas fa-user-plus"></i> Create an Account
+                </a>
+
+                <div class="back-link">
+                    <a href="{{ url('/') }}"><i class="fas fa-arrow-left"></i> Back to Homepage</a>
                 </div>
-                <div class="dev-users">
+
+                {{-- Dev Mode Quick Login --}}
+                @if(app()->environment('local'))
+                <div class="dev-section">
+                    <div class="dev-label"><i class="fas fa-code"></i> Dev Mode &mdash; Quick Login</div>
                     <form method="POST" action="{{ route('dev.login') }}" id="devLoginForm">
                         @csrf
                         <input type="hidden" name="email" id="devEmail">
                     </form>
-                    <div class="dev-user-grid">
-                        <div class="dev-user" onclick="devLogin('john@example.com')">
-                            <div class="dev-avatar" style="background: #667eea;">JD</div>
+                    <div class="dev-grid">
+                        <button type="button" class="dev-btn" onclick="devLogin('john@example.com')">
+                            <span class="dev-avatar" style="background:#667eea;">JD</span>
                             <span>John</span>
-                        </div>
-                        <div class="dev-user" onclick="devLogin('jane@example.com')">
-                            <div class="dev-avatar" style="background: #e84393;">JS</div>
+                        </button>
+                        <button type="button" class="dev-btn" onclick="devLogin('jane@example.com')">
+                            <span class="dev-avatar" style="background:#e84393;">JS</span>
                             <span>Jane</span>
-                        </div>
-                        <div class="dev-user" onclick="devLogin('ahmad@example.com')">
-                            <div class="dev-avatar" style="background: #00b894;">AR</div>
+                        </button>
+                        <button type="button" class="dev-btn" onclick="devLogin('ahmad@example.com')">
+                            <span class="dev-avatar" style="background:#00b894;">AR</span>
                             <span>Ahmad</span>
-                        </div>
-                        <div class="dev-user" onclick="devLogin('siti@example.com')">
-                            <div class="dev-avatar" style="background: #fdcb6e;">SA</div>
+                        </button>
+                        <button type="button" class="dev-btn" onclick="devLogin('siti@example.com')">
+                            <span class="dev-avatar" style="background:#fdcb6e;color:#333;">SA</span>
                             <span>Siti</span>
-                        </div>
+                        </button>
                     </div>
                 </div>
-            </div>
-            @endif
+                @endif
 
+            </div>
         </div>
     </div>
 </div>
 
 <style>
-/* Reset and base styles */
-* {
-    box-sizing: border-box;
-}
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 0;
-    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-.login-container {
+/* ========== LAYOUT: SPLIT SCREEN ========== */
+.page-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- LEFT: BRANDING --- */
+.branding-panel {
     position: relative;
-    min-height: 100vh;
-    overflow: hidden;
+    flex: 0 0 480px;
+    background: linear-gradient(160deg, #4f46e5 0%, #7c3aed 40%, #a855f7 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-/* Background with Lost & Found theme */
-.login-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-    z-index: -1;
-}
-
-.floating-elements {
-    position: absolute;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
 }
 
-.floating-item {
+.branding-overlay {
     position: absolute;
-    color: rgba(255, 255, 255, 0.1);
-    font-size: 2rem;
-    animation: float 20s infinite linear;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
 }
 
-.floating-item.item-1 {
-    top: 10%;
-    left: 15%;
-    animation-delay: 0s;
-}
-
-.floating-item.item-2 {
-    top: 20%;
-    right: 20%;
-    animation-delay: -4s;
-}
-
-.floating-item.item-3 {
-    bottom: 25%;
-    left: 10%;
-    animation-delay: -8s;
-}
-
-.floating-item.item-4 {
-    bottom: 15%;
-    right: 15%;
-    animation-delay: -12s;
-}
-
-.floating-item.item-5 {
-    top: 50%;
-    left: 5%;
-    animation-delay: -16s;
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0px) rotate(0deg);
-        opacity: 0.1;
-    }
-    50% {
-        transform: translateY(-30px) rotate(180deg);
-        opacity: 0.3;
-    }
-    100% {
-        transform: translateY(0px) rotate(360deg);
-        opacity: 0.1;
-    }
-}
-
-/* Container adjustments for standalone */
-.container {
-    max-width: 100%;
-    padding: 20px;
-    width: 100%;
-}
-
-.login-row {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Card design */
-.login-card {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 20px;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
-    transition: all 0.3s ease;
-    max-width: 420px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-.login-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
-}
-
-/* Header with Lost & Found branding */
-.card-header-custom {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.branding-content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem 2.5rem;
     color: white;
     text-align: center;
-    padding: 1.5rem;
-    position: relative;
-    overflow: hidden;
 }
 
-.logo-section {
-    margin-bottom: 1rem;
+.brand-logo .logo-circle {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: rgba(255,255,255,0.15);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
 }
 
-.logo-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.logo-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.logo-subtitle {
-    font-size: 0.85rem;
-    opacity: 0.8;
-    margin-bottom: 0;
-    font-weight: 300;
-}
-
-.welcome-section {
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 1rem;
-}
-
-.welcome-title {
-    font-size: 1.3rem;
-    font-weight: 600;
+.brand-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
     margin-bottom: 0.5rem;
 }
 
-.welcome-subtitle {
-    font-size: 0.9rem;
-    opacity: 0.9;
-    margin: 0;
-}
-
-/* Body styles */
-.card-body-custom {
-    padding: 1.5rem;
-}
-
-.form-group-custom {
-    margin-bottom: 1.5rem;
-}
-
-.form-label-custom {
-    display: block;
-    font-weight: 600;
-    color: #374151;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-}
-
-.input-wrapper {
-    position: relative;
-}
-
-.input-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #667eea;
-    z-index: 2;
-    transition: color 0.3s ease;
-}
-
-.form-control-custom {
-    width: 100%;
-    padding: 1rem 3.5rem 1rem 3rem; /* Adjusted padding for eye icon */
-    border: 2px solid #e5e7eb;
-    border-radius: 12px;
+.brand-tagline {
     font-size: 1rem;
-    background: #f9fafb;
-    transition: all 0.3s ease;
-    outline: none;
+    opacity: 0.85;
+    font-weight: 300;
+    margin-bottom: 3rem;
 }
 
-.form-control-custom:focus {
-    border-color: #667eea;
-    background: white;
-    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
-}
-
-.form-control-custom:focus + .input-icon {
-    color: #667eea;
-}
-
-.form-control-custom.is-invalid {
-    border-color: #ef4444;
-}
-
-/* Password toggle eye icon */
-.password-toggle {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #6b7280;
-    cursor: pointer;
-    z-index: 3;
-    transition: color 0.3s ease;
-    font-size: 1.1rem;
-}
-
-.password-toggle:hover {
-    color: #667eea;
-}
-
-.password-toggle.active {
-    color: #667eea;
-}
-
-.error-message {
-    color: #ef4444;
-    font-size: 0.85rem;
-    margin-top: 0.5rem;
+.feature-list {
+    text-align: left;
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-/* Alerts */
-.alert {
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.9rem;
-}
-
-.alert-danger {
-    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-    border: 1px solid #f87171;
-    color: #7f1d1d;
-}
-
-.lockout-warning {
-    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-    border: 1px solid #f59e0b;
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+.feature-item {
     display: flex;
     align-items: center;
     gap: 1rem;
-    animation: gentleShake 0.5s ease-in-out;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s;
 }
 
-@keyframes gentleShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-3px); }
-    75% { transform: translateX(3px); }
+.feature-item:hover {
+    background: rgba(255,255,255,0.14);
 }
 
-.warning-icon {
-    font-size: 2rem;
-    color: #d97706;
+.feature-icon {
     flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
 }
 
-.warning-content {
-    flex: 1;
-}
-
-.warning-title {
-    color: #d97706;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    font-size: 1.1rem;
-}
-
-.warning-message {
-    color: #92400e;
-    margin: 0;
+.feature-text strong {
+    display: block;
     font-size: 0.9rem;
+    font-weight: 600;
 }
 
-/* Custom checkbox */
-.custom-checkbox {
+.feature-text span {
+    font-size: 0.8rem;
+    opacity: 0.75;
+}
+
+/* Decorative circles */
+.brand-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.deco-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.deco-1 { width: 300px; height: 300px; top: -100px; right: -80px; }
+.deco-2 { width: 200px; height: 200px; bottom: -60px; left: -40px; }
+.deco-3 { width: 150px; height: 150px; bottom: 20%; right: -30px; }
+
+/* --- RIGHT: FORM --- */
+.form-panel {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    background: #f8fafc;
+}
+
+.form-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* Mobile logo hidden on desktop */
+.mobile-logo {
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.mobile-logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.mobile-logo span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* Form header */
+.form-header {
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.375rem;
+}
+
+.form-header p {
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+/* ========== ALERTS ========== */
+.alert {
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.alert-lockout {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.alert-lockout .alert-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    color: #d97706;
+}
+
+.alert-lockout .alert-body strong {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.alert-lockout .alert-body p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* ========== FORM FIELDS ========== */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.5rem;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.label-row label {
+    margin-bottom: 0;
+}
+
+.forgot-link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6366f1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover { color: #4338ca; }
+
+.input-group {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.checkbox-input {
+.input-prefix {
     position: absolute;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.checkbox-label {
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 48px;
     display: flex;
     align-items: center;
-    cursor: pointer;
-    color: #6b7280;
-    font-size: 0.9rem;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    pointer-events: none;
+    transition: color 0.2s;
 }
 
-.checkbox-custom {
+.input {
+    width: 100%;
+    padding: 0.8rem 0.8rem 0.8rem 3rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: white;
+    color: #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.input::placeholder { color: #cbd5e1; }
+
+.input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+
+.input:focus ~ .input-prefix,
+.input:focus + .input-prefix { color: #6366f1; }
+
+.input-error { border-color: #f87171; }
+
+.input-suffix {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.input-suffix:hover { color: #6366f1; }
+
+/* Adjust input padding when suffix exists */
+.input-group:has(.input-suffix) .input {
+    padding-right: 3rem;
+}
+
+.field-error {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.375rem;
+    font-size: 0.8rem;
+    color: #ef4444;
+}
+
+/* ========== CHECKBOX ========== */
+.checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #475569;
+    user-select: none;
+}
+
+.checkbox-wrap input { display: none; }
+
+.checkmark {
     width: 20px;
     height: 20px;
-    border: 2px solid #d1d5db;
+    border: 2px solid #cbd5e1;
     border-radius: 6px;
-    margin-right: 0.75rem;
+    flex-shrink: 0;
     position: relative;
-    background: white;
-    transition: all 0.3s ease;
+    transition: all 0.2s;
 }
 
-.checkbox-custom::after {
+.checkmark::after {
     content: '';
     position: absolute;
     top: 2px;
     left: 6px;
-    width: 6px;
+    width: 5px;
     height: 10px;
     border: solid white;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.15s;
 }
 
-.checkbox-input:checked + .checkbox-label .checkbox-custom {
-    background: #667eea;
-    border-color: #667eea;
+.checkbox-wrap input:checked + .checkmark {
+    background: #6366f1;
+    border-color: #6366f1;
 }
 
-.checkbox-input:checked + .checkbox-label .checkbox-custom::after {
-    opacity: 1;
-}
+.checkbox-wrap input:checked + .checkmark::after { opacity: 1; }
 
-/* Primary button */
-.btn-primary-custom {
+/* ========== BUTTONS ========== */
+.btn-primary {
     width: 100%;
-    padding: 1rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 0.85rem 1.5rem;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     color: white;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
+    font-family: inherit;
     cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-}
-
-.btn-primary-custom:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
-}
-
-.btn-primary-custom:disabled {
-    background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
-.btn-primary-custom:active:not(:disabled) {
-    transform: translateY(0);
-}
-
-.btn-text {
-    position: relative;
-    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    transition: all 0.2s;
+    margin-top: 0.25rem;
 }
 
-.btn-shine {
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s;
-}
-
-.btn-primary-custom:hover:not(:disabled) .btn-shine {
-    left: 100%;
-}
-
-/* Links */
-.forgot-password-link {
-    color: #667eea;
-    text-decoration: none;
-    font-size: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-}
-
-.forgot-password-link:hover {
-    color: #764ba2;
+.btn-primary:hover:not(:disabled) {
     transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(79,70,229,0.35);
 }
 
-/* Divider */
-.divider {
-    position: relative;
-    text-align: center;
-    margin: 2rem 0;
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+.btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
 }
 
-.divider::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, #e5e7eb, transparent);
-}
-
-.divider-text {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 0 1rem;
-    color: #6b7280;
-    font-size: 0.9rem;
-    position: relative;
-    z-index: 1;
-}
-
-/* Outline button */
-.btn-outline-custom {
-    width: 100%;
-    padding: 1rem;
-    border: 2px solid #667eea;
-    border-radius: 12px;
-    background: transparent;
-    color: #667eea;
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
+.btn-outline {
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    transition: all 0.3s ease;
-}
-
-.btn-outline-custom:hover {
-    background: #667eea;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
-}
-
-.back-to-main {
-            text-align: center;
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #e9ecef;
-        }
-
-        .back-to-main a {
-            color: #6c757d;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s ease;
-        }
-
-        .back-to-main a:hover {
-            color: #3498db;
-        }
-
-/* Responsive design */
-@media (max-width: 768px) {
-    .container {
-        padding: 15px;
-    }
-    
-    .card-header-custom {
-        padding: 1.5rem;
-    }
-    
-    .card-body-custom {
-        padding: 1.5rem;
-    }
-    
-    .logo-text {
-        font-size: 1.5rem;
-    }
-    
-    .welcome-title {
-        font-size: 1.3rem;
-    }
-    
-    .logo-icon {
-        font-size: 2.5rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .container {
-        padding: 10px;
-    }
-
-    .login-card {
-        margin: 0.5rem;
-        border-radius: 16px;
-    }
-
-    .card-header-custom {
-        padding: 1.25rem;
-    }
-
-    .card-body-custom {
-        padding: 1.25rem;
-    }
-
-    .lockout-warning, .alert {
-        padding: 1rem;
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .warning-icon {
-        font-size: 1.5rem;
-    }
-}
-
-/* Dev Mode Quick Login */
-.dev-login-section {
-    max-width: 420px;
-    margin: 1.5rem auto 0;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(20px);
-    border: 2px dashed #667eea;
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.dev-header {
-    background: linear-gradient(135deg, #667eea22, #764ba222);
-    padding: 0.75rem 1rem;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+    font-size: 0.95rem;
     font-weight: 600;
-    color: #667eea;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-outline:hover {
+    border-color: #6366f1;
+    color: #6366f1;
+    background: #f5f3ff;
+}
+
+/* ========== DIVIDER ========== */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    color: #94a3b8;
     font-size: 0.85rem;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+/* ========== BACK LINK ========== */
+.back-link {
     text-align: center;
-    border-bottom: 1px solid #667eea33;
+    margin-top: 1.5rem;
 }
 
-.dev-users {
-    padding: 1rem;
+.back-link a {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: color 0.2s;
 }
 
-.dev-user-grid {
+.back-link a:hover { color: #6366f1; }
+
+/* ========== DEV MODE ========== */
+.dev-section {
+    margin-top: 2rem;
+    border: 2px dashed #c7d2fe;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f3ff;
+}
+
+.dev-label {
+    padding: 0.625rem 1rem;
+    background: #ede9fe;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6366f1;
+    text-align: center;
+}
+
+.dev-grid {
     display: flex;
     justify-content: center;
-    gap: 1.25rem;
+    gap: 1rem;
+    padding: 1rem;
     flex-wrap: wrap;
 }
 
-.dev-user {
+.dev-btn {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.375rem;
+    background: none;
+    border: none;
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.15s;
+    font-family: inherit;
 }
 
-.dev-user:hover {
-    transform: translateY(-3px);
-}
-
-.dev-user:hover .dev-avatar {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-}
+.dev-btn:hover { transform: translateY(-2px); }
 
 .dev-avatar {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
     font-weight: 700;
-    font-size: 0.9rem;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-    transition: box-shadow 0.2s;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: box-shadow 0.15s;
 }
 
-.dev-user span {
-    font-size: 0.8rem;
-    color: #374151;
+.dev-btn:hover .dev-avatar {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.dev-btn span:last-child {
+    font-size: 0.75rem;
+    color: #475569;
     font-weight: 500;
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Tablet: narrower branding panel */
+@media (max-width: 1024px) {
+    .branding-panel { flex: 0 0 380px; }
+    .branding-content { padding: 2.5rem 2rem; }
+    .brand-title { font-size: 1.75rem; }
+}
+
+/* Mobile: single column */
+@media (max-width: 768px) {
+    .page-wrapper { flex-direction: column; }
+
+    .branding-panel { display: none; }
+
+    .mobile-logo { display: flex; }
+
+    .form-panel { min-height: 100vh; }
+
+    .form-scroll-area {
+        padding: 1.5rem;
+        align-items: flex-start;
+        padding-top: 2rem;
+    }
+
+    .form-container { max-width: 100%; }
+
+    .form-header h2 { font-size: 1.5rem; }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .form-scroll-area { padding: 1.25rem; }
+
+    .form-header h2 { font-size: 1.35rem; }
+
+    .dev-grid { gap: 0.75rem; }
 }
 </style>
 
 <script>
-function togglePassword(fieldId) {
-    const passwordField = document.getElementById(fieldId);
-    const toggleIcon = document.getElementById(fieldId + '-toggle-icon');
-    const toggleButton = toggleIcon.parentElement;
-    
-    if (passwordField.type === 'password') {
-        passwordField.type = 'text';
-        toggleIcon.classList.remove('fa-eye');
-        toggleIcon.classList.add('fa-eye-slash');
-        toggleButton.classList.add('active');
-    } else {
-        passwordField.type = 'password';
-        toggleIcon.classList.remove('fa-eye-slash');
-        toggleIcon.classList.add('fa-eye');
-        toggleButton.classList.remove('active');
-    }
-}
-
-// Optional: Add keyboard support for accessibility
 document.addEventListener('DOMContentLoaded', function() {
-    const toggleButtons = document.querySelectorAll('.password-toggle');
-    
-    toggleButtons.forEach(button => {
-        button.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                button.click();
+    // Password toggle
+    document.querySelectorAll('.toggle-pw').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var target = document.getElementById(this.dataset.target);
+            var icon = this.querySelector('i');
+            if (target.type === 'password') {
+                target.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                target.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
             }
         });
-        
-        // Make it focusable
-        button.setAttribute('tabindex', '0');
-        button.setAttribute('role', 'button');
-        button.setAttribute('aria-label', 'Toggle password visibility');
+    });
+
+    // Focus visual: color the prefix icon on focus
+    document.querySelectorAll('.input').forEach(function(input) {
+        input.addEventListener('focus', function() {
+            var prefix = this.parentElement.querySelector('.input-prefix');
+            if (prefix) prefix.style.color = '#6366f1';
+        });
+        input.addEventListener('blur', function() {
+            var prefix = this.parentElement.querySelector('.input-prefix');
+            if (prefix) prefix.style.color = '#94a3b8';
+        });
     });
 });
+
 function devLogin(email) {
     document.getElementById('devEmail').value = email;
     document.getElementById('devLoginForm').submit();

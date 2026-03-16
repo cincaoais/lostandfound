@@ -16,9 +16,9 @@ class DatabaseSeeder extends Seeder
          $this->call([
             AdminSeeder::class,
             UserSeeder::class,
+            ItemSeeder::class,
             RewardItemSeeder::class,
-             //LiveChatSeeder::class,
-
+            //LiveChatSeeder::class,
         ]);
 
         

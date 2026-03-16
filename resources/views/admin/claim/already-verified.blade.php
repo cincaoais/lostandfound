@@ -167,7 +167,7 @@
             <!-- Help Information -->
             <div class="text-center text-xs text-gray-500">
                 <p>If you believe this is an error, please contact the system administrator.</p>
-                <p>Support: <a href="mailto:support@tarumt.edu.my" class="text-blue-600">support@tarumt.edu.my</a></p>
+                <p>Support: <a href="mailto:support@lostandfound.com" class="text-blue-600">support@lostandfound.com</a></p>
             </div>
         </div>
     </div>

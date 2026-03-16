@@ -8,7 +8,7 @@
         <!-- Breadcrumb -->
         <x-breadcrumb :items="[
             ['label' => ucfirst($item->itemType) . ' Items', 'url' => $item->itemType === 'found' ? route('items.found') : route('items.lost')],
-            ['label' => Str::limit($item->description, 40), 'url' => '']
+            ['label' => \Illuminate\Support\Str::limit($item->description, 40), 'url' => '']
         ]" />
 
         <!-- Item Details Card -->
@@ -18,14 +18,16 @@
                 <div class="md:w-1/2">
                     <div class="h-96 bg-gray-200 dark:bg-gray-700 relative">
                         @if($item->imageUrl)
-                            <img src="{{ $item->imageUrl }}" 
-                                 alt="{{ $item->description }}" 
+                            <img src="{{ $item->imageUrl }}"
+                                 alt="{{ $item->description }}"
                                  class="w-full h-full object-cover">
                         @else
-                            <div class="w-full h-full flex items-center justify-center text-gray-400 dark:text-gray-500">
+                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800">
                                 <div class="text-center">
-                                    <i class="fas fa-image text-6xl mb-4"></i>
-                                    <div class="text-xl">No image available</div>
+                                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-white dark:bg-gray-600 flex items-center justify-center shadow-inner">
+                                        <i class="fas fa-camera text-3xl text-gray-300 dark:text-gray-500"></i>
+                                    </div>
+                                    <p class="text-sm font-medium text-gray-400 dark:text-gray-500">No photo uploaded</p>
                                 </div>
                             </div>
                         @endif
@@ -405,29 +407,43 @@
 @if(isset($potentialMatches) && $potentialMatches->count() > 0)
 <div class="max-w-4xl mx-auto mt-6">
     <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 p-6">
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4 flex items-center">
             <i class="fas fa-magic text-purple-500 mr-2"></i>Potential Matches
             <span class="text-sm font-normal text-gray-500 dark:text-gray-400 ml-2">({{ $potentialMatches->count() }} found)</span>
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="space-y-3">
             @foreach($potentialMatches as $match)
-            <a href="{{ route('items.show', $match->itemID) }}" class="block border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:border-purple-300 dark:hover:border-purple-600 hover:shadow-md dark:hover:shadow-gray-900/20 transition-all">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-semibold px-2 py-1 rounded-full {{ $match->itemType === 'found' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300' }}">
-                        {{ ucfirst($match->itemType) }}
-                    </span>
-                    <span class="text-xs font-medium px-2 py-1 rounded-full {{ $match->match_score >= 80 ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' : ($match->match_score >= 60 ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300') }}">
-                        {{ $match->match_score >= 80 ? 'High' : ($match->match_score >= 60 ? 'Medium' : 'Possible') }} Match
-                    </span>
+            <a href="{{ route('items.show', $match->itemID) }}" class="flex items-center gap-4 border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:border-purple-300 dark:hover:border-purple-600 hover:shadow-md dark:hover:shadow-gray-900/20 transition-all group">
+                <!-- Thumbnail -->
+                <div class="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700">
+                    @if($match->imageUrl)
+                        <img src="{{ $match->imageUrl }}" alt="{{ $match->description }}" class="w-full h-full object-cover">
+                    @else
+                        <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-image text-xl text-gray-300 dark:text-gray-500"></i>
+                        </div>
+                    @endif
                 </div>
-                <p class="font-medium text-gray-800 dark:text-gray-100 text-sm truncate">{{ $match->description }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    <i class="fas fa-tag mr-1"></i>{{ $match->category }}
-                    @if($match->color) <span class="mx-1">·</span> {{ $match->color }} @endif
-                </p>
-                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">
-                    <i class="fas fa-map-marker-alt mr-1"></i>{{ Str::limit($match->location, 30) }}
-                </p>
+                <!-- Details -->
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2 mb-1 flex-wrap">
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $match->itemType === 'found' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300' }}">
+                            {{ ucfirst($match->itemType) }}
+                        </span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full {{ $match->match_score >= 80 ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300' : ($match->match_score >= 60 ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300') }}">
+                            {{ $match->match_score >= 80 ? 'High' : ($match->match_score >= 60 ? 'Medium' : 'Possible') }} Match
+                        </span>
+                    </div>
+                    <p class="font-medium text-gray-800 dark:text-gray-100 text-sm truncate group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">{{ $match->description }}</p>
+                    <div class="flex items-center gap-3 mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        <span><i class="fas fa-tag mr-1"></i>{{ $match->category }}@if($match->color) · {{ $match->color }}@endif</span>
+                        <span><i class="fas fa-map-marker-alt mr-1"></i>{{ \Illuminate\Support\Str::limit($match->location, 30) }}</span>
+                    </div>
+                </div>
+                <!-- Arrow -->
+                <div class="flex-shrink-0 text-gray-300 dark:text-gray-600 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
             </a>
             @endforeach
         </div>

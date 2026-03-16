@@ -217,8 +217,8 @@
                 <h3 style="color: #374151; margin: 0 0 15px 0;">💬 Need Help?</h3>
                 <p style="margin: 0 0 10px 0; color: #4b5563;">If you believe this decision was made in error or if you have additional evidence, please don't hesitate to contact us:</p>
                 <ul style="margin: 10px 0; color: #4b5563;">
-                    <li>📧 Email: <a href="mailto:support@tarumt.edu.my" style="color: #3b82f6;">support@tarumt.edu.my</a></li>
-                    <li>📍 Visit: Lost & Found Office, TAR UMT</li>
+                    <li>📧 Email: <a href="mailto:support@lostandfound.com" style="color: #3b82f6;">support@lostandfound.com</a></li>
+                    <li>📍 Visit: Lost & Found Office</li>
                     <li>📞 Phone: +603-4145-0123 (Office Hours)</li>
                     <li>🕒 Office Hours: Monday - Friday, 9:00 AM - 5:00 PM</li>
                 </ul>
@@ -238,9 +238,9 @@
         </div>
         
         <div class="footer">
-            <p><strong>Lost and Found System - TAR UMT</strong></p>
+            <p><strong>Secure Lost and Found System</strong></p>
             <p>This is an automated email. Please do not reply to this message.</p>
-            <p>For assistance, contact: <a href="mailto:support@tarumt.edu.my">support@tarumt.edu.my</a></p>
+            <p>For assistance, contact: <a href="mailto:support@lostandfound.com">support@lostandfound.com</a></p>
             <p>Generated on {{ now()->format('F d, Y \a\t g:i A') }}</p>
         </div>
     </div>

@@ -53,7 +53,7 @@
                 <span class="block text-blue-200">Recovery System</span>
             </h1>
             <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto mb-8 leading-relaxed">
-                Advanced security protocols meet intuitive design. Help TAR UMT community members recover their belongings with confidence and ease.
+                Advanced security protocols meet intuitive design. Help community members recover their belongings with confidence and ease.
             </p>
             <div class="flex justify-center">
                 <a href="{{ route('user.login') }}" class="bg-white text-blue-600 px-10 py-4 rounded-xl font-semibold text-lg hover:bg-blue-50 transition-all duration-300 shadow-lg hover:shadow-xl inline-flex items-center">
@@ -259,7 +259,7 @@
     <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
         <p class="text-lg mb-8 text-blue-100">
-            Join the TAR UMT community in creating a more secure lost & found system.
+            Join the community in creating a more secure lost & found system.
         </p>
         <a href="{{ route('register.form') }}" class="bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 inline-flex items-center">
             <i class="fas fa-user-plus mr-2"></i>Create Account

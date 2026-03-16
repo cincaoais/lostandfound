@@ -45,74 +45,20 @@ class GeminiService
     }
     
      /**
-     * ENHANCED: Complete TAR UMT location database
+     * Get organization location data
      */
-    private function getTarUmtLocationData()
+    private function getOrganizationLocationData()
     {
         return [
-            'main_campus' => [
-                'name' => 'TAR UMT Main Campus (Setapak)',
-                'full_name' => 'Tunku Abdul Rahman University of Management and Technology',
-                'address' => 'Jalan Genting Klang, Setapak, 53300 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur, Malaysia',
-                'coordinates' => [
-                    'latitude' => 3.2096,
-                    'longitude' => 101.7284
-                ],
-                'postcode' => '53300',
-                'state' => 'Kuala Lumpur',
-                'city' => 'Kuala Lumpur',
-                'area' => 'Setapak',
-                'phone' => '+603-4145 0123',
-                'email' => 'enquiry@tarumt.edu.my',
-                'website' => 'https://www.tarumt.edu.my',
-                'transport' => [
-                    'nearest_lrt' => 'Wangsa Maju LRT Station (10-15 minutes walk)',
-                    'nearest_mrt' => 'Kepong Baru MRT Station (20 minutes by bus)',
-                    'bus_routes' => ['Rapidkl Bus T101', 'Rapidkl Bus T102', 'Metrobus 11', 'Metrobus 15'],
-                    'parking' => 'Available on campus',
-                    'accessibility' => 'Wheelchair accessible'
-                ],
+            'main_location' => [
+                'name' => 'Main Office',
+                'description' => 'Lost & Found Main Office',
                 'operating_hours' => [
                     'weekdays' => '8:00 AM - 10:00 PM',
                     'saturday' => '8:00 AM - 6:00 PM',
                     'sunday' => 'Closed',
                     'office_hours' => '8:30 AM - 5:30 PM (Mon-Fri)'
                 ]
-            ],
-            'penang_campus' => [
-                'name' => 'TAR UMT Penang Campus',
-                'address' => 'Jalan Genting Klang, Setapak, 53300 Kuala Lumpur (Please verify - this might be incorrect for Penang)',
-                'note' => 'Specific Penang campus address needs verification',
-                'phone' => '+604-xxx-xxxx (To be updated)',
-                'state' => 'Penang'
-            ],
-            'johor_campus' => [
-                'name' => 'TAR UMT Johor Campus',
-                'address' => 'Johor Campus Address (To be updated)',
-                'note' => 'Specific Johor campus address needs verification',
-                'phone' => '+607-xxx-xxxx (To be updated)',
-                'state' => 'Johor'
-            ],
-            'perak_campus' => [
-                'name' => 'TAR UMT Perak Campus',
-                'address' => 'Perak Campus Address (To be updated)',
-                'note' => 'Specific Perak campus address needs verification',
-                'phone' => '+605-xxx-xxxx (To be updated)',
-                'state' => 'Perak'
-            ],
-            'pahang_campus' => [
-                'name' => 'TAR UMT Pahang Campus',
-                'address' => 'Pahang Campus Address (To be updated)',
-                'note' => 'Specific Pahang campus address needs verification',
-                'phone' => '+609-xxx-xxxx (To be updated)',
-                'state' => 'Pahang'
-            ],
-            'sabah_campus' => [
-                'name' => 'TAR UMT Sabah Campus',
-                'address' => 'Sabah Campus Address (To be updated)',
-                'note' => 'Specific Sabah campus address needs verification',
-                'phone' => '+6088-xxx-xxxx (To be updated)',
-                'state' => 'Sabah'
             ]
         ];
     }
@@ -124,37 +70,23 @@ class GeminiService
     {
         return [
             'blocks' => [
-                'Block A' => 'Administrative Block - Main Office, Registrar, Finance Department',
+                'Block A' => 'Administrative Block - Main Office',
                 'Block B' => 'Academic Block - Lecture Halls, Classrooms',
-                'Block C' => 'Faculty Block - Faculty Offices, Meeting Rooms',
-                'Block D' => 'Student Services Block - Student Affairs, Career Center',
-                'Block E' => 'IT Block - Computer Labs, IT Support Center',
-                'Block F' => 'Engineering Block - Engineering Labs, Workshops',
-                'Block G' => 'Business Block - Business Faculty, Case Study Rooms',
-                'Block H' => 'Science Block - Science Labs, Research Facilities',
-                'Block I' => 'Library Block - Main Library, Study Areas',
-                'Block J' => 'Hostel Block - Student Accommodation',
-                'Block K' => 'Sports Block - Gymnasium, Sports Facilities',
-                'Block L' => 'Cafeteria Block - Food Court, Dining Areas',
-                'Block M' => 'Multipurpose Block - Event Halls, Auditoriums'
+                'Block C' => 'Faculty Block - Faculty Offices',
+                'Block D' => 'Student Services Block',
+                'Block E' => 'IT Block - Computer Labs',
             ],
             'key_locations' => [
-                'Main Library' => 'Block I - Central library with study areas and computer access',
-                'Student Cafeteria' => 'Block L - Main dining area with multiple food vendors',
-                'Computer Labs' => 'Block E - Multiple computer labs for student use',
-                'Gymnasium' => 'Block K - Sports and recreational facilities',
-                'Main Auditorium' => 'Block M - Large event space for ceremonies and conferences',
-                'Parking Areas' => 'Multiple levels - Basement, Ground floor, and Upper levels',
-                'DSA Office' => 'Block A - Discipline and Student Affairs Office (Lost & Found collection point)',
-                'Security Office' => 'Main Entrance - 24/7 campus security',
-                'Medical Center' => 'Block D - Campus health services',
-                'Bookstore' => 'Block B - University bookstore and supplies'
+                'Library' => 'Central library with study areas',
+                'Cafeteria' => 'Main dining area',
+                'Gymnasium' => 'Sports and recreational facilities',
+                'Parking Lot' => 'Parking areas around campus',
+                'DSA Office' => 'Lost & Found collection point',
             ],
             'outdoor_areas' => [
-                'Central Courtyard' => 'Main gathering area between academic blocks',
-                'Garden Areas' => 'Landscaped areas throughout campus',
-                'Sports Fields' => 'Football field, basketball courts, tennis courts',
-                'Parking Lots' => 'Multiple parking areas around campus perimeter'
+                'Central Courtyard' => 'Main gathering area',
+                'Sports Fields' => 'Football field, basketball courts',
+                'Parking Lots' => 'Multiple parking areas'
             ]
         ];
     }
@@ -169,7 +101,7 @@ class GeminiService
                 'query_type' => $this->detectQueryType($userMessage)
             ]);
 
-            // Get database information based on user query (for TAR UMT system)
+            // Get database information based on user query
             $databaseInfo = $this->getDatabaseInfo($userMessage, $context);
             
             // Enhanced context with database data and general knowledge
@@ -219,7 +151,7 @@ class GeminiService
 
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
-                'User-Agent' => 'TAR UMT Lost&Found System/2.0'
+                'User-Agent' => 'Secure Lost&Found System/2.0'
             ])
             ->timeout($this->timeout)
             ->connectTimeout(10)
@@ -273,17 +205,17 @@ class GeminiService
     {
         $message = strtolower($message);
         
-        // HIGHEST PRIORITY: TAR UMT location queries
-        if ($this->isTarUmtLocationQuery($message)) {
+        // HIGHEST PRIORITY: Location queries
+        if ($this->isOrganizationLocationQuery($message)) {
             return 'tar_umt_location';
         }
-        
+
         // SECOND PRIORITY: Complaint system queries
         if ($this->isComplaintQuery($message)) {
             return 'complaint_system';
         }
         
-        // TAR UMT System queries (high priority)
+        // System queries (high priority)
         if ($this->isUserItemQuery($message) || $this->isClaimQuery($message)) {
             return 'user_data';
         }
@@ -318,7 +250,7 @@ class GeminiService
         }
         
         // Distance/Location keywords
-        $distanceKeywords = ['distance', 'how far', 'location', 'where is', 'directions', 'route', 'travel', 'km', 'miles', 'meter', 'coordinates', 'tar umt', 'tarumt', 'tunku abdul rahman'];
+        $distanceKeywords = ['distance', 'how far', 'location', 'where is', 'directions', 'route', 'travel', 'km', 'miles', 'meter', 'coordinates'];
         foreach ($distanceKeywords as $keyword) {
             if (strpos($message, $keyword) !== false) return 'distance';
         }
@@ -351,38 +283,23 @@ class GeminiService
     }
 
     /**
-     * NEW: Detect TAR UMT location-specific queries
+     * Detect location-specific queries
      */
-     private function isTarUmtLocationQuery($message)
+    private function isOrganizationLocationQuery($message)
     {
-        $tarUmtLocationKeywords = [
-            // University name variations
-            'tar umt', 'tarumt', 'tunku abdul rahman', 'where is tar', 'tar location',
-            'tar address', 'how to get to tar', 'tar campus', 'tar university location',
-            'tar umt address', 'tar umt location', 'tar umt campus',
-            
-            // Address-specific queries
-            'address of tar', 'physical address', 'university address', 'campus address',
-            'jalan genting klang', 'setapak', 'kuala lumpur campus',
-            
-            // Direction queries
-            'directions to tar', 'how to go to tar', 'route to tar', 'way to tar',
-            'transport to tar', 'bus to tar', 'lrt to tar',
-            
-            // Campus facility queries
+        $locationKeywords = [
+            // Facility queries
             'where is block', 'location of block', 'building location', 'facility location',
             'library location', 'cafeteria location', 'parking location',
-            
-            // Postcode and area queries
-            'postcode', 'postal code', 'zip code', '53300', 'setapak area'
+            'physical address', 'campus address',
         ];
 
-        foreach ($tarUmtLocationKeywords as $keyword) {
+        foreach ($locationKeywords as $keyword) {
             if (strpos($message, $keyword) !== false) {
                 return true;
             }
         }
-        
+
         return false;
     }
 
@@ -467,74 +384,44 @@ Before responding about item counts:
 
 
     /**
-     * Build comprehensive system prompt that handles both TAR UMT system and general knowledge
+     * Build comprehensive system prompt that handles both system and general knowledge
      */
     private function buildComprehensiveSystemPrompt($userMessage, $databaseInfo)
     {
         $queryType = $this->detectQueryType($userMessage);
-        
-        $basePrompt = "You are an advanced AI assistant for TAR UMT's Lost & Found System with comprehensive knowledge spanning multiple domains. You can help with both TAR UMT system operations and general knowledge questions.";
 
-        // ENHANCED TAR UMT Location Knowledge
-        $locationData = $this->getTarUmtLocationData();
+        $basePrompt = "You are an advanced AI assistant for the Secure Lost & Found System with comprehensive knowledge spanning multiple domains. You can help with both system operations and general knowledge questions.";
+
+        // Location & Facility Knowledge
+        $locationData = $this->getOrganizationLocationData();
         $facilityData = $this->getCampusFacilities();
-        
-        $tarUmtKnowledge = "\n\n**TAR UMT LOST & FOUND SYSTEM & LOCATION EXPERTISE:**
 
-**🏢 COMPLETE TAR UMT LOCATION INFORMATION:**
-
-**MAIN CAMPUS (Setapak, Kuala Lumpur):**
-- **Full Name:** {$locationData['main_campus']['full_name']}
-- **Complete Address:** {$locationData['main_campus']['address']}
-- **Postcode:** {$locationData['main_campus']['postcode']}
-- **Area:** {$locationData['main_campus']['area']}
-- **City/State:** {$locationData['main_campus']['city']}, {$locationData['main_campus']['state']}
-- **Phone:** {$locationData['main_campus']['phone']}
-- **Email:** {$locationData['main_campus']['email']}
-- **Website:** {$locationData['main_campus']['website']}
-
-**🚌 TRANSPORTATION TO TAR UMT:**
-- **Nearest LRT:** {$locationData['main_campus']['transport']['nearest_lrt']}
-- **Nearest MRT:** {$locationData['main_campus']['transport']['nearest_mrt']}
-- **Bus Routes:** " . implode(', ', $locationData['main_campus']['transport']['bus_routes']) . "
-- **Parking:** {$locationData['main_campus']['transport']['parking']}
-- **Accessibility:** {$locationData['main_campus']['transport']['accessibility']}
+        $systemKnowledge = "\n\n**SECURE LOST & FOUND SYSTEM & LOCATION EXPERTISE:**
 
 **🕐 OPERATING HOURS:**
-- **Weekdays:** {$locationData['main_campus']['operating_hours']['weekdays']}
-- **Saturday:** {$locationData['main_campus']['operating_hours']['saturday']}
-- **Sunday:** {$locationData['main_campus']['operating_hours']['sunday']}
-- **Office Hours:** {$locationData['main_campus']['operating_hours']['office_hours']}
+- **Weekdays:** {$locationData['main_location']['operating_hours']['weekdays']}
+- **Saturday:** {$locationData['main_location']['operating_hours']['saturday']}
+- **Sunday:** {$locationData['main_location']['operating_hours']['sunday']}
+- **Office Hours:** {$locationData['main_location']['operating_hours']['office_hours']}
 
-**🏗️ CAMPUS BUILDINGS & FACILITIES:**";
+**🏗️ BUILDINGS & FACILITIES:**";
 
         // Add building information
         foreach ($facilityData['blocks'] as $block => $description) {
-            $tarUmtKnowledge .= "\n- **{$block}:** {$description}";
+            $systemKnowledge .= "\n- **{$block}:** {$description}";
         }
 
-        $tarUmtKnowledge .= "\n\n**📍 KEY CAMPUS LOCATIONS:**";
+        $systemKnowledge .= "\n\n**📍 KEY LOCATIONS:**";
         foreach ($facilityData['key_locations'] as $location => $description) {
-            $tarUmtKnowledge .= "\n- **{$location}:** {$description}";
+            $systemKnowledge .= "\n- **{$location}:** {$description}";
         }
 
-        $tarUmtKnowledge .= "\n\n**🌳 OUTDOOR AREAS:**";
+        $systemKnowledge .= "\n\n**🌳 OUTDOOR AREAS:**";
         foreach ($facilityData['outdoor_areas'] as $area => $description) {
-            $tarUmtKnowledge .= "\n- **{$area}:** {$description}";
+            $systemKnowledge .= "\n- **{$area}:** {$description}";
         }
 
-        // Add other campus information
-        $tarUmtKnowledge .= "\n\n**🏫 OTHER TAR UMT CAMPUSES:**";
-        foreach ($locationData as $campusKey => $campusInfo) {
-            if ($campusKey !== 'main_campus') {
-                $tarUmtKnowledge .= "\n- **{$campusInfo['name']}:** {$campusInfo['state']}";
-                if (isset($campusInfo['note'])) {
-                    $tarUmtKnowledge .= " ({$campusInfo['note']})";
-                }
-            }
-        }
-
-        $tarUmtKnowledge .= "\n\n**🚨 CRITICAL DATE HANDLING RULES (HIGHEST PRIORITY):**
+        $systemKnowledge .= "\n\n**🚨 CRITICAL DATE HANDLING RULES (HIGHEST PRIORITY):**
 - ONLY use dates that are explicitly provided in the database information below
 - NEVER make up, guess, estimate, or hallucinate ANY dates
 - If database information shows 'July 20, 2025' - use EXACTLY that
@@ -550,7 +437,7 @@ Before responding about item counts:
 - Always provide specific, personalized information from their account
 
 **COMPLAINT SYSTEM (CRITICAL - SYSTEM EXISTS!):**
-- TAR UMT Lost & Found system HAS a complaint feature accessible via the Complaints link in the header navigation
+- The Lost & Found system HAS a complaint feature accessible via the Complaints link in the header navigation
 - Users can click the Complaints button in the top navigation bar to access the complaint form
 - **One Complaint Policy**: Users can only have ONE active complaint at a time
 - Once a complaint is resolved or closed, users can submit new complaints
@@ -585,14 +472,14 @@ Before responding about item counts:
 
     // Add database context if available
 if (!empty($databaseInfo)) {
-    $tarUmtKnowledge .= $this->buildDatabaseContext($databaseInfo);
+    $systemKnowledge .= $this->buildDatabaseContext($databaseInfo);
     
     // ADD THIS NEW LINE - Critical accuracy rules
-    $tarUmtKnowledge .= $this->addCriticalAccuracyRules();
+    $systemKnowledge .= $this->addCriticalAccuracyRules();
     
     // Add extra emphasis if we have user data
     if (isset($databaseInfo['user_items'])) {
-        $tarUmtKnowledge .= "\n\n**🔥 MANDATORY: The database information above contains the user's REAL DATA with EXACT DATES. Use ONLY these dates in your response. Do not create or guess any other dates.**";
+        $systemKnowledge .= "\n\n**🔥 MANDATORY: The database information above contains the user's REAL DATA with EXACT DATES. Use ONLY these dates in your response. Do not create or guess any other dates.**";
     }
 }
     
@@ -601,7 +488,7 @@ if (!empty($databaseInfo)) {
     // Specific expertise prompts with date emphasis
     $specificPrompts = [
         'complaint_system' => "\n\n**🔥 COMPLAINT SYSTEM EXPERTISE (CRITICAL):**
-- CONFIRM that TAR UMT Lost & Found system HAS a complaint submission feature
+- CONFIRM that the Lost & Found system HAS a complaint submission feature
 - Guide users to access the complaint form by clicking the Complaints link in the header navigation
 - Explain the One Complaint Policy clearly
 - List all available complaint categories (Poor Service, Lost Item Related, Found Item Related, System/Technical Issues, Other)
@@ -674,14 +561,8 @@ if (!empty($databaseInfo)) {
 - Information about cuisines from different cultures",
 
         'distance' => "\n\n**LOCATION & DISTANCE EXPERTISE:**
-- **TAR UMT (Tunku Abdul Rahman University of Management and Technology)** is located in multiple campuses across Malaysia
-- **Main Campus Location:** Setapak, Kuala Lumpur, Malaysia
-- **Address:** Jalan Genting Klang, Setapak, 53300 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur
-- **Other Major Campuses:** Penang, Johor, Perak, Pahang, and Sabah
-- The university is easily accessible by public transport including LRT, buses, and KTM
-- **Nearby LRT Station:** Wangsa Maju LRT Station (about 10-15 minutes walk)
 - For precise directions and real-time navigation, recommend using Google Maps or Waze
-- Help with basic geographical questions about TAR UMT and surrounding areas"
+- Help with basic geographical questions"
     ];
 
     $specificPrompt = $specificPrompts[$queryType] ?? $specificPrompts['lost_found'];
@@ -690,14 +571,11 @@ if (!empty($databaseInfo)) {
         
 
 **FOR LOCATION QUERIES:**
-- ALWAYS provide the complete TAR UMT address: {$locationData['main_campus']['address']}
-- Include postcode {$locationData['main_campus']['postcode']} and contact details
-- Provide comprehensive transportation information
-- Give specific building locations when asked about campus facilities
+- Give specific building locations when asked about facilities
 - NEVER say you don't have location information - you have complete details
 
 **FOR COMPLAINT QUERIES:**
-- ALWAYS confirm that the TAR UMT Lost & Found system HAS a complaint feature
+- ALWAYS confirm that the Lost & Found system HAS a complaint feature
 - NEVER say the system doesn't have complaint functionality
 - Provide clear instructions on how to access and use the complaint system
 - Explain the One Complaint Policy and available categories
@@ -719,13 +597,13 @@ if (!empty($databaseInfo)) {
 
 **FOR ALL QUERIES:**
 - Be helpful, accurate, and engaging
-- Use numbered steps for TAR UMT processes
+- Use numbered steps for system processes
 - Include real data when available with exact dates
 - Always offer additional assistance
 - Double-check that any dates you mention match the database information exactly";
 
-    return $basePrompt . $tarUmtKnowledge . $specificPrompt . $responseGuidelines;
-}
+    return $basePrompt . $systemKnowledge . $specificPrompt . $responseGuidelines;
+    }
 
     /**
      * Enhanced generation config for different query types
@@ -790,7 +668,7 @@ if (!empty($databaseInfo)) {
             case 'location_data':
             case 'points_system':
                 return array_merge($baseConfig, [
-                    'temperature' => 0.3, // Low for consistent TAR UMT instructions
+                    'temperature' => 0.3, // Low for consistent system instructions
                     'maxOutputTokens' => 800,
                 ]);
                 
@@ -818,7 +696,7 @@ if (!empty($databaseInfo)) {
         // Add helpful suggestions based on query type
         $response = $this->addContextualSuggestions($response, $queryType);
         
-        // Add database-specific context for TAR UMT queries
+        // Add database-specific context for system queries
         if (!empty($databaseInfo) && in_array($queryType, ['user_data', 'location_data', 'points_system'])) {
             if (isset($databaseInfo['user_items']) && $databaseInfo['user_items']['total_items'] == 0) {
                 $response .= "\n\n💡 **Tip:** You haven't posted any items yet. You can report lost items (red button) or found items (green button) to help the community!";
@@ -839,7 +717,7 @@ if (!empty($databaseInfo)) {
         }
         
         $suggestions = [
-            'tar_umt_location' => "\n\nNeed directions to other TAR UMT campuses or information about public transport options? I can help with that too!",
+            'tar_umt_location' => "\n\nNeed help with location information or directions? I can help with that too!",
             'complaint_system' => "\n\nNeed help with submitting your complaint or have questions about the complaint process? I'm here to guide you through it!",
             'math' => "\n\nNeed help with more calculations or math problems? I can solve various mathematical equations!",
             'people' => "\n\nWant to know about other famous people or celebrities? Just ask!",
@@ -847,16 +725,16 @@ if (!empty($databaseInfo)) {
             'food' => "\n\nWant more recipes or cooking tips? I can help with various cuisines and dishes!",
             'science' => "\n\nCurious about other scientific topics or need help with science concepts? Feel free to ask!",
             'technology' => "\n\nHave more tech questions or need help with digital topics? I'm here to assist!",
-            'distance' => "\n\nFor specific directions to TAR UMT or real-time navigation, I recommend using Google Maps or Waze for the most accurate route information.",
+            'distance' => "\n\nFor specific directions or real-time navigation, I recommend using Google Maps or Waze for the most accurate route information.",
         ];
         
         if (isset($suggestions[$queryType])) {
             $response .= $suggestions[$queryType];
         }
         
-        // Always offer TAR UMT help for non-system queries
+        // Always offer system help for non-system queries
         if (!in_array($queryType, ['lost_found', 'user_data', 'location_data', 'points_system', 'complaint_system', 'tar_umt_location'])) {
-            $response .= "\n\nDo you also need help with any lost or found items at TAR UMT? I can help you with our Lost & Found system!";
+            $response .= "\n\nDo you also need help with any lost or found items? I can help you with our Lost & Found system!";
         }
         
         return $response;
@@ -931,7 +809,7 @@ if (!empty($databaseInfo)) {
         return 'low';
     }
 
-    // === DATABASE METHODS (for TAR UMT system) ===
+    // === DATABASE METHODS ===
     
     /**
      * Get database information based on user query
@@ -1010,7 +888,7 @@ if (!empty($databaseInfo)) {
             }
         }
 
-        // ALWAYS include system stats for TAR UMT related queries
+        // ALWAYS include system stats for system-related queries
         if (in_array($queryType, ['user_data', 'location_data', 'points_system', 'lost_found', 'complaint_system', 'tar_umt_location'])) {
             $databaseInfo['system_stats'] = $this->getEnhancedSystemStats();
             $databaseInfo['recent_activity'] = $this->getRecentActivity();

@@ -291,7 +291,7 @@
                 <h3 style="color: #374151; margin: 0 0 15px 0;">💭 Help Us Improve</h3>
                 <p style="margin: 0 0 15px 0; color: #4b5563;">Your experience matters to us. Please consider providing feedback about your experience with our Lost & Found System.</p>
                 <div style="text-align: center;">
-                    <a href="mailto:feedback@tarumt.edu.my?subject=Lost%20&%20Found%20Feedback%20-%20Claim%20{{ str_pad($claim->id, 6, '0', STR_PAD_LEFT) }}" class="button">
+                    <a href="mailto:feedback@lostandfound.com?subject=Lost%20&%20Found%20Feedback%20-%20Claim%20{{ str_pad($claim->id, 6, '0', STR_PAD_LEFT) }}" class="button">
                         📝 Share Feedback
                     </a>
                     <a href="{{ route('items.found') }}" class="button">
@@ -317,9 +317,9 @@
         </div>
         
         <div class="footer">
-            <p><strong>Lost and Found System - TAR UMT</strong></p>
+            <p><strong>Secure Lost and Found System</strong></p>
             <p>Building a caring community, one found item at a time.</p>
-            <p>📧 Contact us: <a href="mailto:support@tarumt.edu.my">support@tarumt.edu.my</a></p>
+            <p>📧 Contact us: <a href="mailto:support@lostandfound.com">support@lostandfound.com</a></p>
             <p>Generated on {{ now()->format('F d, Y \a\t g:i A') }}</p>
             <hr style="margin: 15px 0; border: none; border-top: 1px solid #d1d5db;">
             <p style="font-size: 12px; opacity: 0.8;">This is an automated confirmation email. Please do not reply to this message.</p>

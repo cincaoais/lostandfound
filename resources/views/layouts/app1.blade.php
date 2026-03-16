@@ -1368,7 +1368,7 @@
 
     <!-- Footer -->
     <footer class="text-center py-6 text-sm mt-8 border-t" style="color: var(--text-secondary); background: var(--bg-secondary); border-color: var(--border-color);">
-        &copy; {{ date('Y') }} Secure Lost & Found System - TAR UMT
+        &copy; {{ date('Y') }} Secure Lost & Found System
     </footer>
 
     <!-- Settings Manager JavaScript -->
