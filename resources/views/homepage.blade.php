@@ -65,25 +65,25 @@
 </section>
 
 <!-- Quick Stats -->
-<section class="bg-white py-12 -mt-8 relative z-10">
+<section class="bg-white dark:bg-gray-800 py-12 -mt-8 relative z-10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-2xl shadow-2xl p-8">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl dark:shadow-gray-900/50 p-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
                 <div>
                     <div class="stats-number text-blue-600" data-target="{{ $itemsRecovered }}">{{ $itemsRecovered }}</div>
-                    <p class="text-gray-600 font-medium">Items Recovered</p>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium">Items Recovered</p>
                 </div>
                 <div>
                     <div class="stats-number text-green-600" data-target="{{ $successRate }}">{{ $successRate }}%</div>
-                    <p class="text-gray-600 font-medium">Success Rate</p>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium">Success Rate</p>
                 </div>
                 <div>
                     <div class="stats-number text-purple-600" data-target="{{ $activeUsers }}">{{ number_format($activeUsers) }}+</div>
-                    <p class="text-gray-600 font-medium">Active Users</p>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium">Active Users</p>
                 </div>
                 <div>
                     <div class="stats-number text-orange-600" data-target="24">24/7</div>
-                    <p class="text-gray-600 font-medium">System Monitoring</p>
+                    <p class="text-gray-600 dark:text-gray-300 font-medium">System Monitoring</p>
                 </div>
             </div>
         </div>
@@ -91,26 +91,26 @@
 </section>
 
 <!-- Enhanced Features Section -->
-<section class="py-20 bg-gray-50">
+<section class="py-20 bg-gray-50 dark:bg-gray-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-gray-800 mb-4">Advanced Security Features</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            <h2 class="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">Advanced Security Features</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
                 Our platform combines cutting-edge technology with user-friendly design to ensure maximum security and efficiency.
             </p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Enhanced Search Feature -->
-            <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg dark:shadow-gray-900/30 card-hover">
                 <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fas fa-search text-2xl text-white"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Smart Search Engine</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Smart Search Engine</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
                     AI-powered search with image recognition, category filtering, and location-based results for faster item discovery.
                 </p>
-                <ul class="text-sm text-gray-500 space-y-1 mb-4">
+                <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                     <li>• Visual similarity matching</li>
                     <li>• Advanced filtering options</li>
                     <li>• Campus location mapping</li>
@@ -119,15 +119,15 @@
             </div>
 
             <!-- QR Code Verification -->
-            <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg dark:shadow-gray-900/30 card-hover">
                 <div class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fas fa-qrcode text-2xl text-white"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">QR Code Verification</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">QR Code Verification</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
                     Secure ownership verification through encrypted QR codes, preventing fraudulent claims and ensuring rightful recovery.
                 </p>
-                <ul class="text-sm text-gray-500 space-y-1 mb-4">
+                <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                     <li>• Encrypted ownership proof</li>
                     <li>• Time-stamped verification</li>
                     <li>• Anti-fraud protection</li>
@@ -136,15 +136,15 @@
             </div>
 
             <!-- Real-time Notifications -->
-            <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg dark:shadow-gray-900/30 card-hover">
                 <div class="bg-gradient-to-br from-yellow-500 to-yellow-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fas fa-bell text-2xl text-white"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Real-time Alerts</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Real-time Alerts</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
                     Instant notifications when matching items are found, with customizable alert preferences and push notifications.
                 </p>
-                <ul class="text-sm text-gray-500 space-y-1 mb-4">
+                <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                     <li>• Instant match alerts</li>
                     <li>• Customizable preferences</li>
                     <li>• Multi-channel notifications</li>
@@ -153,15 +153,15 @@
             </div>
 
             <!-- Data Security -->
-            <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg dark:shadow-gray-900/30 card-hover">
                 <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fas fa-shield-alt text-2xl text-white"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Data Encryption</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Data Encryption</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
                     End-to-end encryption protects all personal information and item details with bank-level security standards.
                 </p>
-                <ul class="text-sm text-gray-500 space-y-1 mb-4">
+                <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                     <li>• AES-256 encryption</li>
                     <li>• Secure data transmission</li>
                     <li>• Privacy compliance</li>
@@ -170,15 +170,15 @@
             </div>
 
             <!-- Identity Verification -->
-            <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg dark:shadow-gray-900/30 card-hover">
                 <div class="bg-gradient-to-br from-red-500 to-red-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fas fa-user-check text-2xl text-white"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Identity Verification</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Identity Verification</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
                     Multi-factor authentication with student ID integration ensures only authorized users can access the system.
                 </p>
-                <ul class="text-sm text-gray-500 space-y-1 mb-4">
+                <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                     <li>• Student ID integration</li>
                     <li>• Multi-factor authentication</li>
                     <li>• Role-based access control</li>
@@ -187,15 +187,15 @@
             </div>
 
             <!-- Analytics Dashboard -->
-            <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+            <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg dark:shadow-gray-900/30 card-hover">
                 <div class="bg-gradient-to-br from-indigo-500 to-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fas fa-chart-line text-2xl text-white"></i>
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Analytics Dashboard</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Analytics Dashboard</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">
                     Comprehensive reporting and analytics for campus administrators to track recovery rates and system performance.
                 </p>
-                <ul class="text-sm text-gray-500 space-y-1 mb-4">
+                <ul class="text-sm text-gray-500 dark:text-gray-400 space-y-1 mb-4">
                     <li>• Recovery rate tracking</li>
                     <li>• Performance metrics</li>
                     <li>• Custom reporting</li>
@@ -207,11 +207,11 @@
 </section>
 
 <!-- How It Works -->
-<section class="py-20 bg-white">
+<section class="py-20 bg-white dark:bg-gray-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
-            <p class="text-xl text-gray-600">Simple steps to recover your lost items securely</p>
+            <h2 class="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">How It Works</h2>
+            <p class="text-xl text-gray-600 dark:text-gray-300">Simple steps to recover your lost items securely</p>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -221,10 +221,10 @@
                     1
                 </div>
                 <!-- Connection Line -->
-                <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-gray-200 -translate-x-1/2" style="width: calc(100% - 2.5rem);"></div>
+                <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-gray-200 dark:bg-gray-700 -translate-x-1/2" style="width: calc(100% - 2.5rem);"></div>
                 
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Report or Search</h3>
-                <p class="text-gray-600 leading-relaxed">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Report or Search</h3>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
                     Report your lost item with detailed descriptions and photos, or search our secure database for found items using our intelligent matching system.
                 </p>
             </div>
@@ -233,10 +233,10 @@
                 <div class="bg-gradient-to-br from-green-500 to-green-600 text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold shadow-lg">
                     2
                 </div>
-                <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-gray-200 -translate-x-1/2" style="width: calc(100% - 2.5rem);"></div>
+                <div class="hidden md:block absolute top-10 left-full w-full h-0.5 bg-gray-200 dark:bg-gray-700 -translate-x-1/2" style="width: calc(100% - 2.5rem);"></div>
                 
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Get Matched</h3>
-                <p class="text-gray-600 leading-relaxed">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Get Matched</h3>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
                     Our AI system analyzes item characteristics and sends you instant notifications when potential matches are discovered in our database.
                 </p>
             </div>
@@ -245,8 +245,8 @@
                 <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold shadow-lg">
                     3
                 </div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-4">Verify & Claim</h3>
-                <p class="text-gray-600 leading-relaxed">
+                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Verify & Claim</h3>
+                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
                     Verify ownership through our secure QR code system and coordinate with campus security to safely claim your belongings.
                 </p>
             </div>
@@ -261,7 +261,7 @@
         <p class="text-lg mb-8 text-blue-100">
             Join the TAR UMT community in creating a more secure lost & found system.
         </p>
-        <a href="{{ route('register.form') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 inline-flex items-center">
+        <a href="{{ route('register.form') }}" class="bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 inline-flex items-center">
             <i class="fas fa-user-plus mr-2"></i>Create Account
         </a>
     </div>

@@ -3,31 +3,31 @@
 @section('title', 'Rewards - Secure Lost & Found System')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <x-breadcrumb :items="[['label' => 'Rewards', 'url' => '']]" />
 
         <!-- Success Messages -->
         @if(session('success'))
-            <div class="mb-6 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+            <div class="mb-6 bg-green-100 dark:bg-green-900/30 border border-green-400 text-green-700 dark:text-green-400 px-4 py-3 rounded relative" role="alert">
                 <span class="block sm:inline">{{ session('success') }}</span>
             </div>
         @endif
 
         @if(session('points_awarded'))
-            <div class="mb-6 bg-blue-100 border border-blue-400 text-blue-700 px-4 py-3 rounded relative" role="alert">
+            <div class="mb-6 bg-blue-100 dark:bg-blue-900/30 border border-blue-400 text-blue-700 dark:text-blue-400 px-4 py-3 rounded relative" role="alert">
                 <span class="block sm:inline">{{ session('points_awarded') }}</span>
             </div>
         @endif
 
         <!-- Header Section -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-8">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 mb-8">
             <div class="px-6 py-8">
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center">
                     <div>
-                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Rewards Center</h1>
-                        <p class="text-gray-600">Earn points by helping others find their lost items!</p>
+                        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Rewards Center</h1>
+                        <p class="text-gray-600 dark:text-gray-300">Earn points by helping others find their lost items!</p>
                     </div>
                     
                     <!-- User Points Display -->
@@ -54,22 +54,22 @@
                 </div>
                 
                 <!-- Updated Points Earning Info -->
-                <div class="mt-6 bg-gray-50 rounded-lg p-4">
-                    <h3 class="font-semibold text-gray-800 mb-2">How to Earn Points:</h3>
+                <div class="mt-6 bg-gray-50 dark:bg-gray-900 rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-800 dark:text-gray-100 mb-2">How to Earn Points:</h3>
                     <div class="grid grid-cols-1 gap-4">
                         <div class="flex items-start space-x-3">
-                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mt-1">
+                            <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mt-1">
                                 <i class="fas fa-award text-green-600 text-sm"></i>
                             </div>
                             <div>
-                                <div class="text-gray-700 font-medium">Report a found item that gets claimed: <strong class="text-green-600">15 points</strong></div>
-                                <div class="text-sm text-gray-600 mt-1">You only earn points when someone successfully claims your found item and it's verified by an admin. This ensures genuine reunions!</div>
+                                <div class="text-gray-700 dark:text-gray-200 font-medium">Report a found item that gets claimed: <strong class="text-green-600">15 points</strong></div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300 mt-1">You only earn points when someone successfully claims your found item and it's verified by an admin. This ensures genuine reunions!</div>
                             </div>
                         </div>
-                        <div class="bg-blue-50 rounded-lg p-3 border-l-4 border-blue-400">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3 border-l-4 border-blue-400">
                             <div class="flex items-start space-x-2">
                                 <i class="fas fa-info-circle text-blue-500 mt-1"></i>
-                                <div class="text-blue-700 text-sm">
+                                <div class="text-blue-700 dark:text-blue-400 text-sm">
                                     <strong>New Policy:</strong> Points are now only awarded when your found items are successfully reunited with their owners. This encourages quality posts and genuine help to the community.
                                 </div>
                             </div>
@@ -84,34 +84,34 @@
             
             <!-- Available Rewards -->
             <div class="lg:col-span-2">
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                    <div class="px-6 py-4 border-b border-gray-200">
-                        <h2 class="text-xl font-semibold text-gray-900">Available Rewards</h2>
-                        <p class="text-gray-600 text-sm mt-1">Redeem your points for amazing rewards</p>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Available Rewards</h2>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mt-1">Redeem your points for amazing rewards</p>
                     </div>
                     
                     <div class="p-6">
                         @if($rewardItems->count() > 0)
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 @foreach($rewardItems as $item)
-                                <div class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow">
+                                <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden hover:shadow-md dark:shadow-gray-900/20 transition-shadow">
                                     @if($item->imageUrl)
                                         <img src="{{ $item->imageUrl }}" alt="{{ $item->name }}" 
                                              class="w-full h-48 object-cover">
                                     @else
-                                        <div class="w-full h-48 bg-gray-100 flex items-center justify-center">
-                                            <i class="fas fa-gift text-gray-400 text-4xl"></i>
+                                        <div class="w-full h-48 bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+                                            <i class="fas fa-gift text-gray-400 dark:text-gray-500 text-4xl"></i>
                                         </div>
                                     @endif
                                     
                                     <div class="p-4">
-                                        <h3 class="font-semibold text-gray-900 mb-2">{{ $item->name }}</h3>
-                                        <p class="text-gray-600 text-sm mb-3">{{ $item->description }}</p>
+                                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">{{ $item->name }}</h3>
+                                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-3">{{ $item->description }}</p>
                                         
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center space-x-1">
                                                 <i class="fas fa-coins text-yellow-500"></i>
-                                                <span class="font-semibold text-gray-900">{{ number_format($item->pointcost) }} points</span>
+                                                <span class="font-semibold text-gray-900 dark:text-white">{{ number_format($item->pointcost) }} points</span>
                                             </div>
                                             
                                             @if($userPoints >= $item->pointcost)
@@ -120,8 +120,8 @@
                                                     Claim
                                                 </button>
                                             @else
-                                                <button disabled 
-                                                        class="bg-gray-300 text-gray-500 px-4 py-2 rounded-md text-sm font-medium cursor-not-allowed">
+                                                <button disabled
+                                                        class="bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 px-4 py-2 rounded-md text-sm font-medium cursor-not-allowed">
                                                     Insufficient Points
                                                 </button>
                                             @endif
@@ -132,9 +132,9 @@
                             </div>
                         @else
                             <div class="text-center py-12">
-                                <i class="fas fa-gift text-gray-300 text-6xl mb-4"></i>
-                                <h3 class="text-lg font-medium text-gray-900 mb-2">No Rewards Available</h3>
-                                <p class="text-gray-600">Check back later for exciting rewards!</p>
+                                <i class="fas fa-gift text-gray-300 dark:text-gray-600 text-6xl mb-4"></i>
+                                <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">No Rewards Available</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Check back later for exciting rewards!</p>
                             </div>
                         @endif
                     </div>
@@ -143,9 +143,9 @@
 
             <!-- Claim History Sidebar -->
             <div class="lg:col-span-1">
-                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-                    <div class="px-6 py-4 border-b border-gray-200">
-                        <h2 class="text-lg font-semibold text-gray-900">Claim History</h2>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Claim History</h2>
                     </div>
                     
                     <div class="p-6">
@@ -155,13 +155,13 @@
                                 <div class="border-l-4 {{ $claim->statusColor }} pl-4 py-2">
                                     <div class="flex items-start justify-between">
                                         <div class="flex-1">
-                                            <h4 class="font-medium text-gray-900">{{ $claim->rewardItem->name }}</h4>
-                                            <p class="text-sm text-gray-600 mt-1">{{ $claim->rewardItem->description }}</p>
+                                            <h4 class="font-medium text-gray-900 dark:text-white">{{ $claim->rewardItem->name }}</h4>
+                                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $claim->rewardItem->description }}</p>
                                             <div class="flex items-center space-x-3 mt-2">
                                                 <span class="text-xs text-red-600 font-medium">
                                                     -{{ number_format($claim->rewardItem->pointcost) }} points
                                                 </span>
-                                                <span class="text-xs text-gray-500">
+                                                <span class="text-xs text-gray-500 dark:text-gray-400">
                                                     {{ $claim->claimDate->format('M d, Y') }}
                                                 </span>
                                             </div>
@@ -179,18 +179,18 @@
                                                             <i class="fas fa-key mr-1"></i>
                                                             Enter Verification Code
                                                         </button>
-                                                        <div class="text-xs text-blue-600">
+                                                        <div class="text-xs text-blue-600 dark:text-blue-400">
                                                             <i class="fas fa-clock mr-1"></i>
                                                             Expires in {{ $claim->formattedTimeRemaining }}
                                                         </div>
                                                         <button onclick="resendVerificationCode({{ $claim->claimId }})"
-                                                                class="text-xs text-gray-500 hover:text-gray-700 underline">
+                                                                class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 underline">
                                                             Resend code
                                                         </button>
                                                         
                                                     @elseif($claim->verificationStatus === 'locked')
                                                         {{-- Verification is locked but not expired --}}
-                                                        <div class="text-xs text-orange-600 bg-orange-50 p-2 rounded border border-orange-200">
+                                                        <div class="text-xs text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20 p-2 rounded border border-orange-200 dark:border-orange-800">
                                                             <i class="fas fa-lock mr-1"></i>
                                                             <strong>🔒 Verification Locked</strong><br>
                                                             Too many incorrect attempts. 
@@ -207,21 +207,21 @@
                                                                 Try Verification Again
                                                             </button>
                                                             <button onclick="resendVerificationCode({{ $claim->claimId }})"
-                                                                    class="text-xs text-gray-500 hover:text-gray-700 underline">
+                                                                    class="text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 underline">
                                                                 Resend code
                                                             </button>
                                                         @endif
                                                         
                                                     @elseif($claim->verificationStatus === 'expired')
                                                         {{-- Verification code has expired --}}
-                                                        <div class="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-200">
+                                                        <div class="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-2 rounded border border-red-200 dark:border-red-800">
                                                             <i class="fas fa-exclamation-triangle mr-1"></i>
                                                             <strong>Verification expired.</strong> Points will be refunded automatically.
                                                         </div>
                                                         
                                                     @else
                                                         {{-- Fallback for any other status --}}
-                                                        <div class="text-xs text-gray-600">
+                                                        <div class="text-xs text-gray-600 dark:text-gray-300">
                                                             <i class="fas fa-info-circle mr-1"></i>
                                                             Status: {{ $claim->detailedStatus }}
                                                         </div>
@@ -230,7 +230,7 @@
                                             @endif
                                             
                                             @if($claim->status === 'approved')
-                                                <div class="mt-2 p-2 bg-green-50 rounded text-xs text-green-700">
+                                                <div class="mt-2 p-2 bg-green-50 dark:bg-green-900/20 rounded text-xs text-green-700 dark:text-green-400">
                                                     <i class="fas fa-check-circle mr-1"></i>
                                                     <strong>Ready for collection at DSA!</strong><br>
                                                     Show your username: <strong>{{ $user->username }}</strong>
@@ -238,7 +238,7 @@
                                             @endif
                                             
                                             @if($claim->status === 'rejected' && $claim->admin_notes)
-                                            <div class="mt-2 p-2 bg-red-50 rounded text-xs text-red-700">
+                                            <div class="mt-2 p-2 bg-red-50 dark:bg-red-900/20 rounded text-xs text-red-700 dark:text-red-400">
                                                 <strong>Admin Note:</strong> {{ $claim->admin_notes }}
                                             </div>
                                             @endif
@@ -266,18 +266,18 @@
                             @endif
                         @else
                             <div class="text-center py-8">
-                                <i class="fas fa-history text-gray-300 text-4xl mb-3"></i>
-                                <h3 class="font-medium text-gray-900 mb-1">No Claims Yet</h3>
-                                <p class="text-gray-600 text-sm">Start earning points by posting found items!</p>
+                                <i class="fas fa-history text-gray-300 dark:text-gray-600 text-4xl mb-3"></i>
+                                <h3 class="font-medium text-gray-900 dark:text-white mb-1">No Claims Yet</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm">Start earning points by posting found items!</p>
                             </div>
                         @endif
                     </div>
                 </div>
 
                 <!-- Quick Actions -->
-                <div class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200">
-                    <div class="px-6 py-4 border-b border-gray-200">
-                        <h2 class="text-lg font-semibold text-gray-900">Quick Actions</h2>
+                <div class="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Quick Actions</h2>
                     </div>
                     <div class="p-6 space-y-3">
                         <a href="{{ route('items.create', ['type' => 'lost']) }}" 
@@ -298,7 +298,7 @@
                             <span>Print Reward Report (PDF)</span>
                         </button>
                         
-                        <div class="text-xs text-gray-500 text-center mt-2">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 text-center mt-2">
                             Points are awarded only when your found items are successfully claimed by their rightful owners.
                         </div>
                     </div>
@@ -311,22 +311,22 @@
 <!-- Claim Confirmation Modal -->
 <div id="claimModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
     <div class="flex items-center justify-center min-h-screen p-4">
-        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md">
             <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-gift text-green-500 text-2xl"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Confirm Reward Claim</h3>
-                <p class="text-gray-600">Are you sure you want to claim this reward?</p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Confirm Reward Claim</h3>
+                <p class="text-gray-600 dark:text-gray-300">Are you sure you want to claim this reward?</p>
             </div>
 
-            <div id="claimDetails" class="bg-gray-50 rounded-lg p-4 mb-6">
+            <div id="claimDetails" class="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 mb-6">
                 <!-- Populated by JavaScript -->
             </div>
 
             <div class="flex space-x-3">
-                <button onclick="closeClaimModal()" 
-                        class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors">
+                <button onclick="closeClaimModal()"
+                        class="flex-1 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 font-medium py-2 px-4 rounded-lg transition-colors">
                     Cancel
                 </button>
                 <button id="confirmClaimBtn" onclick="confirmClaim()" 
@@ -341,33 +341,33 @@
 <!-- Verification Modal -->
 <div id="verificationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
     <div class="flex items-center justify-center min-h-screen p-4">
-        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md">
             <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-key text-blue-500 text-2xl"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Verify Your Claim</h3>
-                <p id="verificationModalContent" class="text-gray-600"></p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Verify Your Claim</h3>
+                <p id="verificationModalContent" class="text-gray-600 dark:text-gray-300"></p>
             </div>
 
             <form id="verificationForm">
                 <div class="mb-4">
-                    <label for="verificationCode" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="verificationCode" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         Enter 6-digit verification code:
                     </label>
-                    <input type="text" 
-                           id="verificationCode" 
+                    <input type="text"
+                           id="verificationCode"
                            name="verification_code"
                            maxlength="6"
                            placeholder="ABC123"
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-center text-lg font-mono tracking-widest uppercase"
+                           class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-center text-lg font-mono tracking-widest uppercase"
                            style="letter-spacing: 0.5em;">
-                    <p class="text-xs text-gray-500 mt-1">Check your email for the verification code</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Check your email for the verification code</p>
                 </div>
 
                 <div class="flex space-x-3">
-                    <button type="button" onclick="closeVerificationModal()" 
-                            class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors">
+                    <button type="button" onclick="closeVerificationModal()"
+                            class="flex-1 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 font-medium py-2 px-4 rounded-lg transition-colors">
                         Cancel
                     </button>
                     <button type="submit" id="verifyBtn"
@@ -383,13 +383,13 @@
 <!-- Success Modal -->
 <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
     <div class="flex items-center justify-center min-h-screen p-4">
-        <div class="bg-white rounded-lg p-6 w-full max-w-md">
+        <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md">
             <div class="text-center">
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                     <i class="fas fa-check-circle text-green-500 text-2xl"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-2">Success!</h3>
-                <p id="successMessage" class="text-gray-600 mb-6"></p>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Success!</h3>
+                <p id="successMessage" class="text-gray-600 dark:text-gray-300 mb-6"></p>
                 <button onclick="closeSuccessModal()" 
                         class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-6 rounded-lg transition-colors">
                     Great!

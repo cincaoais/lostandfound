@@ -7,19 +7,19 @@ use Illuminate\Support\Str;
 @section('title', 'My Claims - Secure Lost & Found')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
     <div class="container mx-auto px-4">
         <!-- Header -->
         <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-800 mb-2">My Claims</h1>
-            <p class="text-gray-600">Track the status of your item claim requests</p>
+            <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">My Claims</h1>
+            <p class="text-gray-600 dark:text-gray-300">Track the status of your item claim requests</p>
         </div>
 
         @if($claims->count() > 0)
             <!-- Claims List -->
             <div class="space-y-6">
                 @foreach($claims as $claim)
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 overflow-hidden">
                         <div class="p-6">
                             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
                                 <!-- Claim Info -->
@@ -32,28 +32,28 @@ use Illuminate\Support\Str;
                                                      alt="{{ $claim->item->description }}" 
                                                      class="h-20 w-20 rounded-lg object-cover">
                                             @else
-                                                <div class="h-20 w-20 rounded-lg bg-gray-200 flex items-center justify-center">
-                                                    <i class="fas fa-image text-gray-400 text-2xl"></i>
+                                                <div class="h-20 w-20 rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                                    <i class="fas fa-image text-gray-400 dark:text-gray-500 text-2xl"></i>
                                                 </div>
                                             @endif
                                         </div>
 
                                         <!-- Claim Details -->
                                         <div class="flex-1 min-w-0">
-                                            <h3 class="text-lg font-semibold text-gray-800 mb-1">
+                                            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-1">
                                                 {{ $claim->item->description }}
                                             </h3>
-                                            <p class="text-sm text-gray-600 mb-2">
+                                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">
                                                 {{ ucfirst($claim->item->category) }} • Found at {{ $claim->item->location }}
                                             </p>
-                                            <p class="text-sm text-gray-500 mb-3">
+                                            <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">
                                                 <strong>Claim ID:</strong> #{{ str_pad($claim->id, 6, '0', STR_PAD_LEFT) }} • 
                                                 <strong>Submitted:</strong> {{ $claim->created_at->format('M d, Y g:i A') }}
                                             </p>
                                             
                                             <!-- Claim Message Preview -->
-                                            <div class="bg-gray-50 rounded-md p-3 mb-3">
-                                                <p class="text-sm text-gray-700">
+                                            <div class="bg-gray-50 dark:bg-gray-900 rounded-md p-3 mb-3">
+                                                <p class="text-sm text-gray-700 dark:text-gray-200">
                                                     <strong>Your claim:</strong> 
                                                     {{ Str::limit($claim->claim_message, 150) }}
                                                 </p>
@@ -141,12 +141,12 @@ use Illuminate\Support\Str;
             </div>
         @else
             <!-- No Claims -->
-            <div class="bg-white rounded-lg shadow-md p-12 text-center">
-                <div class="text-gray-400 mb-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-12 text-center">
+                <div class="text-gray-400 dark:text-gray-500 mb-4">
                     <i class="fas fa-hand-paper text-6xl"></i>
                 </div>
-                <h3 class="text-xl font-semibold text-gray-600 mb-2">No Claims Yet</h3>
-                <p class="text-gray-500 mb-6">
+                <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No Claims Yet</h3>
+                <p class="text-gray-500 dark:text-gray-400 mb-6">
                     You haven't submitted any item claims. Browse our found items to see if your lost belongings have been turned in.
                 </p>
                 <a href="{{ route('items.found') }}" 
@@ -159,7 +159,7 @@ use Illuminate\Support\Str;
         <!-- Back to Browse -->
         <div class="mt-8 text-center">
             <a href="{{ route('items.found') }}" 
-               class="text-gray-600 hover:text-gray-800 transition-colors duration-200">
+               class="text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 transition-colors duration-200">
                 <i class="fas fa-arrow-left mr-2"></i>Back to Found Items
             </a>
         </div>
@@ -168,11 +168,11 @@ use Illuminate\Support\Str;
 
 <!-- QR Code Modal -->
 <div id="qrModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg shadow-xl max-w-md w-full">
-        <div class="p-6 border-b border-gray-200">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl dark:shadow-gray-900/30 max-w-md w-full">
+        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
             <div class="flex justify-between items-center">
-                <h3 class="text-lg font-semibold text-gray-800">Collection QR Code</h3>
-                <button onclick="closeQRModal()" class="text-gray-400 hover:text-gray-600">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Collection QR Code</h3>
+                <button onclick="closeQRModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
                     <i class="fas fa-times text-xl"></i>
                 </button>
             </div>
@@ -182,7 +182,7 @@ use Illuminate\Support\Str;
             <div id="qrCodeContainer" class="mb-4">
                 <!-- QR code will be generated here -->
             </div>
-            <p class="text-sm text-gray-600 mb-4">
+            <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">
                 Show this QR code to the lost & found administrator to collect your item.
             </p>
             <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">

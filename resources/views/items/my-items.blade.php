@@ -3,29 +3,29 @@
 @section('title', 'My Items - Secure Lost & Found')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
     <div class="container mx-auto px-4">
         <!-- Header -->
         <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-800 mb-2">My Items</h1>
-            <p class="text-gray-600">Manage your posted lost and found items</p>
+            <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">My Items</h1>
+            <p class="text-gray-600 dark:text-gray-300">Manage your posted lost and found items</p>
         </div>
 
         <!-- Filters and Search -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mb-6">
             <form method="GET" action="{{ route('items.my-items') }}" class="flex flex-col md:flex-row gap-4">
                 <!-- Search -->
                 <div class="flex-1">
-                    <input type="text" 
-                           name="search" 
+                    <input type="text"
+                           name="search"
                            value="{{ $search }}"
                            placeholder="Search your items..."
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-400">
                 </div>
                 
                 <!-- Item Type Filter -->
                 <div>
-                    <select name="type" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select name="type" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-100">
                         <option value="all" {{ $itemType === 'all' ? 'selected' : '' }}>All Items</option>
                         <option value="lost" {{ $itemType === 'lost' ? 'selected' : '' }}>Lost Items</option>
                         <option value="found" {{ $itemType === 'found' ? 'selected' : '' }}>Found Items</option>
@@ -51,7 +51,7 @@
         @if($items->count() > 0)
             <div class="space-y-6">
                 @foreach($items as $item)
-                    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 overflow-hidden">
                         <div class="p-6">
                             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
                                 <!-- Item Info -->
@@ -64,8 +64,8 @@
                                                      alt="{{ $item->description }}" 
                                                      class="h-20 w-20 rounded-lg object-cover">
                                             @else
-                                                <div class="h-20 w-20 rounded-lg bg-gray-200 flex items-center justify-center">
-                                                    <i class="fas fa-image text-gray-400 text-2xl"></i>
+                                                <div class="h-20 w-20 rounded-lg bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                                                    <i class="fas fa-image text-gray-400 dark:text-gray-500 text-2xl"></i>
                                                 </div>
                                             @endif
                                         </div>
@@ -73,7 +73,7 @@
                                         <!-- Item Details -->
                                         <div class="flex-1 min-w-0">
                                             <div class="flex items-center gap-3 mb-2">
-                                                <h3 class="text-lg font-semibold text-gray-800">
+                                                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
                                                     {{ $item->description }}
                                                 </h3>
                                                 
@@ -90,11 +90,11 @@
                                                 </span>
                                             </div>
                                             
-                                            <p class="text-sm text-gray-600 mb-2">
+                                            <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">
                                                 {{ ucfirst($item->category) }} • {{ $item->location }}
                                             </p>
-                                            
-                                            <div class="text-xs text-gray-500 space-y-1">
+
+                                            <div class="text-xs text-gray-500 dark:text-gray-400 space-y-1">
                                                 <p><strong>Date {{ $item->itemType }}:</strong> {{ $item->date->format('M d, Y') }}</p>
                                                 <p><strong>Posted:</strong> {{ $item->created_at->format('M d, Y g:i A') }}</p>
                                                 
@@ -130,7 +130,7 @@
                                             Has Claims
                                         </span>
                                     @else
-                                        <span class="px-3 py-1 text-sm font-medium rounded-full bg-gray-100 text-gray-800">
+                                        <span class="px-3 py-1 text-sm font-medium rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">
                                             <i class="fas fa-eye mr-1"></i>
                                             Active
                                         </span>
@@ -160,7 +160,7 @@
                                             @endif
                                         @elseif($item->itemType === 'resolved')
                                             <!-- Show info message for resolved items -->
-                                            <span class="bg-gray-100 text-gray-600 px-4 py-2 rounded-md text-sm font-medium">
+                                            <span class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-4 py-2 rounded-md text-sm font-medium">
                                                 <i class="fas fa-lock mr-1"></i>Completed
                                             </span>
                                         @endif
@@ -178,12 +178,12 @@
             </div>
         @else
             <!-- No Items -->
-            <div class="bg-white rounded-lg shadow-md p-12 text-center">
-                <div class="text-gray-400 mb-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-12 text-center">
+                <div class="text-gray-400 dark:text-gray-500 mb-4">
                     <i class="fas fa-box-open text-6xl"></i>
                 </div>
-                <h3 class="text-xl font-semibold text-gray-600 mb-2">No Items Found</h3>
-                <p class="text-gray-500 mb-6">
+                <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No Items Found</h3>
+                <p class="text-gray-500 dark:text-gray-400 mb-6">
                     You haven't posted any items yet. Start by reporting a lost or found item.
                 </p>
                 <div class="flex justify-center space-x-4">

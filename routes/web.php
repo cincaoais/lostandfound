@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\EscalationTriggerController;
 use App\Http\Controllers\Admin\LiveChatAdminController;
 use App\Http\Controllers\LiveChatController;
 use App\Http\Controllers\Admin\LiveChatReportsController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 
 
 
@@ -165,6 +166,11 @@ Route::prefix('blacklist')->name('blacklist.')->group(function () {
         return response()->file($path, ['Content-Type' => $mimeType]);
     })->name('evidence');
 });
+
+    // Admin System Settings (Email Testing Mode)
+    Route::get('/settings/email', [AdminSettingsController::class, 'getEmailSettings'])->name('settings.email');
+    Route::post('/settings/email', [AdminSettingsController::class, 'updateEmailSettings'])->name('settings.email.update');
+    Route::post('/settings/email/test', [AdminSettingsController::class, 'sendTestEmail'])->name('settings.email.test');
 
     // Real-time updates
     Route::get('/dashboard/updates', [AdminLoginController::class, 'getRealTimeUpdates'])->name('dashboard.updates');

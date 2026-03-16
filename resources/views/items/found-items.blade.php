@@ -3,7 +3,7 @@
 @section('title', 'Found Items - Secure Lost & Found')
 
 @section('content')
-<div class="min-h-screen bg-gray-50">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section with Search -->
     <div class="relative bg-gradient-to-r from-green-600 to-teal-600 text-white py-16">
         <div class="absolute inset-0 bg-black opacity-20"></div>
@@ -49,18 +49,18 @@
                     </button>
                     
                     <!-- Bookmarks Dropdown -->
-                    <div id="bookmarksDropdown" class="hidden absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-xl border z-50 max-h-96 overflow-y-auto">
-                        <div class="p-4 border-b border-gray-200">
-                            <h3 class="text-lg font-semibold text-gray-800">Saved Searches</h3>
+                    <div id="bookmarksDropdown" class="hidden absolute top-full left-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-lg shadow-xl border dark:border-gray-700 z-50 max-h-96 overflow-y-auto">
+                        <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Saved Searches</h3>
                         </div>
-                        <div id="bookmarksList" class="divide-y divide-gray-200">
+                        <div id="bookmarksList" class="divide-y divide-gray-200 dark:divide-gray-700">
                             @foreach($userBookmarks as $bookmark)
-                            <div class="p-4 hover:bg-gray-50 bookmark-item" data-bookmark-id="{{ $bookmark->id }}">
+                            <div class="p-4 hover:bg-gray-50 dark:hover:bg-gray-700 bookmark-item" data-bookmark-id="{{ $bookmark->id }}">
                                 <div class="flex justify-between items-start">
                                     <div class="flex-1">
-                                        <h4 class="font-medium text-gray-800 truncate">{{ $bookmark->name }}</h4>
-                                        <p class="text-sm text-gray-600 mt-1">{{ $bookmark->created_at->diffForHumans() }}</p>
-                                        <p class="text-xs text-gray-500 mt-1">
+                                        <h4 class="font-medium text-gray-800 dark:text-gray-100 truncate">{{ $bookmark->name }}</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">{{ $bookmark->created_at->diffForHumans() }}</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                             @php
                                                 $summary = [];
                                                 if (!empty($bookmark->search_params['search'])) $summary[] = 'Search: ' . $bookmark->search_params['search'];
@@ -96,7 +96,7 @@
     <div class="container mx-auto px-4 py-8">
         <!-- Bookmark Restoration Notice -->
         @if($loadedBookmark)
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4 mb-6">
             <div class="flex items-center justify-between">
                 <div class="flex items-center">
                     <i class="fas fa-bookmark text-blue-600 mr-3"></i>
@@ -115,8 +115,8 @@
         <div class="flex flex-col lg:flex-row gap-8">
             <!-- Filters Sidebar -->
             <div class="lg:w-1/4">
-                <div class="bg-white rounded-lg shadow-md p-6 sticky top-4">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-6 flex items-center">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 p-6 sticky top-4">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-6 flex items-center">
                         <i class="fas fa-filter mr-2 text-green-600"></i>
                         Filters
                     </h3>
@@ -129,8 +129,8 @@
                         
                         <!-- Category Filter -->
                         <div class="mb-6">
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                            <select name="category" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" onchange="document.getElementById('filterForm').submit()">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Category</label>
+                            <select name="category" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200" onchange="document.getElementById('filterForm').submit()">
                                 <option value="all" {{ $category == 'all' || !$category ? 'selected' : '' }}>All Categories</option>
                                 @foreach($filterOptions['categories'] as $cat)
                                     <option value="{{ $cat }}" {{ $category == $cat ? 'selected' : '' }}>{{ ucfirst($cat) }}</option>
@@ -140,8 +140,8 @@
 
                         <!-- Size Filter -->
                         <div class="mb-6">
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Size</label>
-                            <select name="size" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" onchange="document.getElementById('filterForm').submit()">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Size</label>
+                            <select name="size" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200" onchange="document.getElementById('filterForm').submit()">
                                 <option value="all" {{ $size == 'all' || !$size ? 'selected' : '' }}>All Sizes</option>
                                 @foreach($filterOptions['sizes'] as $s)
                                     <option value="{{ $s }}" {{ $size == $s ? 'selected' : '' }}>{{ ucfirst($s) }}</option>
@@ -151,8 +151,8 @@
 
                         <!-- Color Filter -->
                         <div class="mb-6">
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Color</label>
-                            <select name="color" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" onchange="document.getElementById('filterForm').submit()">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Color</label>
+                            <select name="color" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200" onchange="document.getElementById('filterForm').submit()">
                                 <option value="all" {{ $color == 'all' || !$color ? 'selected' : '' }}>All Colors</option>
                                 @foreach($filterOptions['colors'] as $c)
                                     <option value="{{ $c }}" {{ $color == $c ? 'selected' : '' }}>{{ ucfirst($c) }}</option>
@@ -163,25 +163,25 @@
                         <!-- Date Filter -->
                         <!-- Date Filter - UPDATED to use date range -->
 <div class="mb-6">
-    <label class="block text-sm font-medium text-gray-700 mb-2">Date Found</label>
+    <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Date Found</label>
     <div class="space-y-2">
         <!-- From Date -->
         <div>
-            <label class="block text-xs text-gray-500 mb-1">From Date</label>
-            <input type="date" 
-                   name="date_from" 
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">From Date</label>
+            <input type="date"
+                   name="date_from"
                    value="{{ request('date_from') }}"
-                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200"
                    onchange="document.getElementById('filterForm').submit()">
         </div>
         
         <!-- To Date -->
         <div>
-            <label class="block text-xs text-gray-500 mb-1">To Date</label>
-            <input type="date" 
-                   name="date_to" 
+            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1">To Date</label>
+            <input type="date"
+                   name="date_to"
                    value="{{ request('date_to') }}"
-                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                   class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200"
                    onchange="document.getElementById('filterForm').submit()">
         </div>
     </div>
@@ -189,8 +189,8 @@
 
                         <!-- Location Filter -->
                         <div class="mb-6">
-                            <label class="block text-sm font-medium text-gray-700 mb-2">Location Found</label>
-                            <select name="location" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500" onchange="document.getElementById('filterForm').submit()">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Location Found</label>
+                            <select name="location" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200" onchange="document.getElementById('filterForm').submit()">
                                 <option value="all" {{ $location == 'all' || !$location ? 'selected' : '' }}>All Locations</option>
                                 @foreach($filterOptions['locations'] as $loc)
                                     <option value="{{ $loc }}" {{ $location == $loc ? 'selected' : '' }}>{{ $loc }}</option>
@@ -212,11 +212,11 @@
             <!-- Results Section -->
             <div class="lg:w-3/4">
                 <!-- MODIFIED: Results Header with Toggle -->
-                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 p-6 mb-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div class="flex-1">
-                            <h2 class="text-xl font-semibold text-gray-800">Found Items</h2>
-                            <p class="text-gray-600 mt-1">
+                            <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Found Items</h2>
+                            <p class="text-gray-600 dark:text-gray-300 mt-1">
                                 {{ $items->total() }} {{ $items->total() == 1 ? 'item' : 'items' }} found
                                 @if($searchTerm)
                                     for "<span class="font-semibold text-green-600">{{ $searchTerm }}</span>"
@@ -227,8 +227,8 @@
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                             <!-- Sort Dropdown -->
                             <div class="flex items-center space-x-2">
-                                <label class="text-sm text-gray-500 whitespace-nowrap"><i class="fas fa-sort mr-1"></i>Sort:</label>
-                                <select onchange="window.location.href=this.value" class="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white">
+                                <label class="text-sm text-gray-500 dark:text-gray-400 whitespace-nowrap"><i class="fas fa-sort mr-1"></i>Sort:</label>
+                                <select onchange="window.location.href=this.value" class="text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-2 py-1.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-gray-700 dark:text-gray-200">
                                     @php
                                         $currentParams = request()->except('sort', 'page');
                                         $sortOptions = [
@@ -244,13 +244,13 @@
                                 </select>
                             </div>
 
-                            <div class="text-sm text-gray-500">
+                            <div class="text-sm text-gray-500 dark:text-gray-400">
                                 Showing {{ $items->firstItem() }}-{{ $items->lastItem() }} of {{ $items->total() }}
                             </div>
 
                             <!-- ADDED: Show Claimed Items Toggle -->
-                            <div class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg border">
-                                <label class="text-sm font-medium text-gray-700">Show Claimed:</label>
+                            <div class="flex items-center space-x-3 bg-gray-50 dark:bg-gray-700 p-3 rounded-lg border dark:border-gray-600">
+                                <label class="text-sm font-medium text-gray-700 dark:text-gray-200">Show Claimed:</label>
                                 <form method="GET" action="{{ route('items.found') }}" id="claimedToggleForm" class="inline">
     <!-- Preserve all current filters -->
     @if($searchTerm)<input type="hidden" name="search" value="{{ $searchTerm }}">@endif
@@ -268,8 +268,8 @@
                value="true" 
                {{ request('show_claimed') === 'true' ? 'checked' : '' }}
                onchange="document.getElementById('claimedToggleForm').submit()"
-               class="rounded border-gray-300 text-green-600 focus:ring-green-500 focus:ring-2">
-        <span class="ml-2 text-sm text-gray-700">Show claimed items only</span>
+               class="rounded border-gray-300 dark:border-gray-600 text-green-600 focus:ring-green-500 focus:ring-2">
+        <span class="ml-2 text-sm text-gray-700 dark:text-gray-200">Show claimed items only</span>
     </label>
 </form>
                             </div>
@@ -278,15 +278,15 @@
 
                     <!-- ADDED: Toggle Status Indicator -->
                     @if(request('show_claimed') === 'true')
-<div class="mt-3 p-2 bg-blue-50 border border-blue-200 rounded-md">
-    <p class="text-sm text-blue-700">
+<div class="mt-3 p-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-md">
+    <p class="text-sm text-blue-700 dark:text-blue-300">
         <i class="fas fa-info-circle mr-1"></i>
         Showing only claimed items. Uncheck to see available found items.
     </p>
 </div>
 @else
-<div class="mt-3 p-2 bg-green-50 border border-green-200 rounded-md">
-    <p class="text-sm text-green-700">
+<div class="mt-3 p-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-md">
+    <p class="text-sm text-green-700 dark:text-green-300">
         <i class="fas fa-info-circle mr-1"></i>
         Showing only available found items. Check "Show Claimed" to see items that have been claimed by their owners.
     </p>
@@ -296,8 +296,8 @@
 
                 <!-- Recently Viewed Items -->
                 <div id="recentlyViewedSection" class="hidden mb-6">
-                    <div class="bg-white rounded-lg shadow-md p-4">
-                        <h3 class="text-sm font-semibold text-gray-700 mb-3"><i class="fas fa-history mr-2 text-gray-400"></i>Recently Viewed</h3>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 p-4">
+                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-3"><i class="fas fa-history mr-2 text-gray-400 dark:text-gray-500"></i>Recently Viewed</h3>
                         <div id="recentlyViewedItems" class="flex space-x-3 overflow-x-auto pb-2"></div>
                     </div>
                 </div>
@@ -328,15 +328,15 @@
                 @if($items->count() > 0)
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="itemsGrid">
                         @foreach($items as $item)
-                            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 {{ $item->itemType === 'claimed' ? 'border-2 border-blue-200' : '' }}">
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 overflow-hidden hover:shadow-xl transition-shadow duration-300 {{ $item->itemType === 'claimed' ? 'border-2 border-blue-200 dark:border-blue-700' : '' }}">
                                 <!-- Item Image -->
-                                <div class="h-48 bg-gray-200 relative">
+                                <div class="h-48 bg-gray-200 dark:bg-gray-700 relative">
                                     @if($item->imageUrl)
                                         <img src="{{ $item->imageUrl }}" 
                                              alt="{{ $item->description }}" 
                                              class="w-full h-full object-cover {{ $item->itemType === 'claimed' ? 'opacity-80' : '' }}">
                                     @else
-                                        <div class="w-full h-full flex items-center justify-center text-gray-400">
+                                        <div class="w-full h-full flex items-center justify-center text-gray-400 dark:text-gray-500">
                                             <div class="text-center">
                                                 <i class="fas fa-image text-4xl mb-2"></i>
                                                 <div class="text-xs">No image</div>
@@ -347,7 +347,7 @@
                                     <!-- MODIFIED: Item Type Badge with pending status support -->
                                     <div class="absolute top-3 left-3">
                                         @if($item->itemType === 'claimed')
-                                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800 border border-blue-300">
+                                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-600">
                                                 <i class="fas fa-handshake mr-1"></i>Claimed
                                             </span>
                                         @else
@@ -359,11 +359,11 @@
                                             @endphp
                                             
                                             @if($hasPendingClaim)
-                                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800 border border-orange-300">
+                                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-300 border border-orange-300 dark:border-orange-600">
                                                     <i class="fas fa-clock mr-1"></i>Pending Claim
                                                 </span>
                                             @else
-                                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
                                                     Found Item
                                                 </span>
                                             @endif
@@ -385,11 +385,11 @@
                                 <!-- Item Details -->
                                 <div class="p-4">
                                     <div class="mb-2">
-                                        <h3 class="font-semibold text-gray-800 text-lg truncate {{ $item->itemType === 'claimed' ? 'text-gray-600' : '' }}">{{ $item->description }}</h3>
-                                        <p class="text-sm text-gray-600">Category: {{ ucfirst($item->category) }}</p>
+                                        <h3 class="font-semibold text-gray-800 dark:text-gray-100 text-lg truncate {{ $item->itemType === 'claimed' ? 'text-gray-600 dark:text-gray-300' : '' }}">{{ $item->description }}</h3>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Category: {{ ucfirst($item->category) }}</p>
                                     </div>
                                     
-                                    <div class="space-y-1 text-sm text-gray-600 mb-4">
+                                    <div class="space-y-1 text-sm text-gray-600 dark:text-gray-300 mb-4">
                                         @if($item->size)
                                             <p><i class="fas fa-ruler-combined w-4"></i> Size: {{ ucfirst($item->size) }}</p>
                                         @endif
@@ -465,7 +465,7 @@
 
                                     <!-- Action Buttons -->
                                     <div class="flex justify-between items-center">
-    <div class="text-xs text-gray-500">
+    <div class="text-xs text-gray-500 dark:text-gray-400">
         Posted by {{ $item->user->username ?? 'Anonymous' }} • {{ $item->created_at->diffForHumans() }}
     </div>
     
@@ -523,12 +523,12 @@
                     </div>
                 @else
                     <!-- MODIFIED: No Results with claimed items context -->
-                    <div class="bg-white rounded-lg shadow-md p-12 text-center">
-                        <div class="text-gray-400 mb-4">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 p-12 text-center">
+                        <div class="text-gray-400 dark:text-gray-500 mb-4">
                             <i class="fas fa-search text-6xl"></i>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No found items found</h3>
-                        <p class="text-gray-500 mb-6">
+                        <h3 class="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No found items found</h3>
+                        <p class="text-gray-500 dark:text-gray-400 mb-6">
                             @if($searchTerm)
                                 No found items match your search for "{{ $searchTerm }}". Try adjusting your search terms or filters.
                             @else
@@ -585,28 +585,28 @@
 <!-- Save Bookmark Modal -->
 @auth
 <div id="saveBookmarkModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6">
         <div class="flex justify-between items-center mb-4">
-            <h3 class="text-lg font-semibold text-gray-800">Save Search Bookmark</h3>
-            <button id="closeModalBtn" class="text-gray-400 hover:text-gray-600">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Save Search Bookmark</h3>
+            <button id="closeModalBtn" class="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300">
                 <i class="fas fa-times"></i>
             </button>
         </div>
         
         <form id="saveBookmarkForm">
             <div class="mb-4">
-                <label for="bookmarkName" class="block text-sm font-medium text-gray-700 mb-2">Bookmark Name</label>
-                <input type="text" 
-                       id="bookmarkName" 
-                       name="name" 
+                <label for="bookmarkName" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Bookmark Name</label>
+                <input type="text"
+                       id="bookmarkName"
+                       name="name"
                        placeholder="e.g., Blue wallets in Campus"
-                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                       class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500 dark:bg-gray-700 dark:text-gray-200"
                        required>
             </div>
             
             <div class="mb-4">
-                <h4 class="text-sm font-medium text-gray-700 mb-2">Current Search:</h4>
-                <div class="bg-gray-50 p-3 rounded-md text-sm text-gray-600" id="currentSearchSummary">
+                <h4 class="text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">Current Search:</h4>
+                <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-md text-sm text-gray-600 dark:text-gray-300" id="currentSearchSummary">
                     <!-- Will be populated by JavaScript -->
                 </div>
             </div>
@@ -614,7 +614,7 @@
             <div class="flex justify-end space-x-3">
                 <button type="button" 
                         id="cancelSaveBtn"
-                        class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors duration-200">
+                        class="px-4 py-2 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 transition-colors duration-200">
                     Cancel
                 </button>
                 <button type="submit" 
@@ -630,18 +630,18 @@
 
 <!-- Login Required Modal -->
 <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6 relative">
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6 relative">
         <!-- Modal Icon -->
         <div class="flex justify-center mb-4">
-            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+            <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
                 <i class="fas fa-sign-in-alt text-2xl text-blue-600"></i>
             </div>
         </div>
         
         <!-- Modal Content -->
         <div class="text-center">
-            <h3 class="text-xl font-semibold text-gray-800 mb-2">Login Required</h3>
-            <p class="text-gray-600 mb-6">Please log in to access item details and contact information.</p>
+            <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">Login Required</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">Please log in to access item details and contact information.</p>
         </div>
         
         <!-- Action Buttons -->
@@ -650,16 +650,16 @@
                     class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors duration-200 font-medium">
                 <i class="fas fa-sign-in-alt mr-2"></i>Login
             </button>
-            <button onclick="closeLoginModal()" 
-                    class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-md transition-colors duration-200 font-medium">
+            <button onclick="closeLoginModal()"
+                    class="flex-1 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-md transition-colors duration-200 font-medium">
                 Cancel
             </button>
         </div>
         
         <!-- Sign Up Link -->
         <div class="text-center mt-4">
-            <p class="text-sm text-gray-600">
-                Don't have an account? 
+            <p class="text-sm text-gray-600 dark:text-gray-300">
+                Don't have an account?
                 <a href="{{ route('register.form') }}" class="text-blue-600 hover:text-blue-800 font-medium">Sign up</a>
             </p>
         </div>

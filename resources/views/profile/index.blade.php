@@ -5,25 +5,25 @@
 @section('content')
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<div class="min-h-screen bg-gray-100 py-8">
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900 py-8">
     <div class="max-w-6xl mx-auto px-4">
         
         <!-- Header -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">Profile Management</h1>
-            <p class="text-gray-600 text-center">Manage your account settings and preferences</p>
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-100 text-center mb-2">Profile Management</h1>
+            <p class="text-gray-600 dark:text-gray-300 text-center">Manage your account settings and preferences</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
             <!-- Left Sidebar - Profile Info & Navigation -->
             <div class="lg:col-span-1">
-                <div class="bg-white rounded-lg shadow-md p-6">
-                    
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6">
+
                     <!-- Profile Picture & Basic Info - DATABASE METHOD -->
                     <div class="text-center mb-6">
                         <div class="relative inline-block">
-                            <div class="w-24 h-24 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 mx-auto mb-4 overflow-hidden">
+                            <div class="w-24 h-24 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 mx-auto mb-4 overflow-hidden">
                                 @if($user->profile_picture)
                                     @if(str_starts_with($user->profile_picture, 'data:image'))
                                         <!-- Base64 image from database -->
@@ -51,9 +51,9 @@
                             </button>
                         </div>
                         
-                        <h2 class="text-xl font-semibold text-gray-800">{{ $user->username }}</h2>
-                        <p class="text-gray-600">{{ $user->userEmail ?? $user->email }}</p>
-                        <p class="text-gray-600">{{ $user->userPhoneNumber ?? $user->phone_number }}</p>
+                        <h2 class="text-xl font-semibold text-gray-800 dark:text-gray-100">{{ $user->username }}</h2>
+                        <p class="text-gray-600 dark:text-gray-300">{{ $user->userEmail ?? $user->email }}</p>
+                        <p class="text-gray-600 dark:text-gray-300">{{ $user->userPhoneNumber ?? $user->phone_number }}</p>
                         
                         
                     </div>
@@ -66,19 +66,19 @@
                             <i class="fas fa-chevron-right ml-auto"></i>
                         </button>
                         
-                        <button class="profile-nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-gray-50 text-gray-700 flex items-center" data-tab="password">
+                        <button class="profile-nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 flex items-center" data-tab="password">
                             <i class="fas fa-lock mr-3"></i>
                             Change Password
                             <i class="fas fa-chevron-right ml-auto"></i>
                         </button>
-                        
-                        <button class="profile-nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-gray-50 text-gray-700 flex items-center" data-tab="security">
+
+                        <button class="profile-nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 flex items-center" data-tab="security">
                             <i class="fas fa-shield-alt mr-3"></i>
                             Security Questions
                             <i class="fas fa-chevron-right ml-auto"></i>
                         </button>
-                        
-                        <button class="profile-nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-gray-50 text-gray-700 flex items-center" data-tab="feedback">
+
+                        <button class="profile-nav-btn w-full text-left px-4 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 flex items-center" data-tab="feedback">
                             <i class="fas fa-comment mr-3"></i>
                             Feedback
                             <i class="fas fa-chevron-right ml-auto"></i>
@@ -86,7 +86,7 @@
                     </div>
 
                     <!-- Logout Button -->
-                    <div class="mt-6 pt-6 border-t">
+                    <div class="mt-6 pt-6 border-t dark:border-gray-700">
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="w-full bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900 transition-colors">
@@ -98,33 +98,33 @@
                 </div>
 
                 <!-- Quick Stats -->
-                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
-                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Your Statistics</h3>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mt-6">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Your Statistics</h3>
                     <div class="space-y-3">
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Items Posted:</span>
+                            <span class="text-gray-600 dark:text-gray-300">Items Posted:</span>
                             <span class="font-semibold text-blue-600">{{ $stats['total_items_posted'] }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Points Earned:</span>
+                            <span class="text-gray-600 dark:text-gray-300">Points Earned:</span>
                             <span class="font-semibold text-green-600">{{ $stats['points'] }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Feedback Given:</span>
+                            <span class="text-gray-600 dark:text-gray-300">Feedback Given:</span>
                             <span class="font-semibold text-purple-600">{{ $stats['total_feedback'] }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Member Since:</span>
-                            <span class="font-semibold text-gray-700">{{ $stats['member_since'] }}</span>
+                            <span class="text-gray-600 dark:text-gray-300">Member Since:</span>
+                            <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $stats['member_since'] }}</span>
                         </div>
                         @if($stats['age'])
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Age:</span>
-                            <span class="font-semibold text-gray-700">{{ $stats['age'] }} years</span>
+                            <span class="text-gray-600 dark:text-gray-300">Age:</span>
+                            <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $stats['age'] }} years</span>
                         </div>
                         @endif
                         <div class="flex justify-between">
-                            <span class="text-gray-600">Status:</span>
+                            <span class="text-gray-600 dark:text-gray-300">Status:</span>
                             <span class="font-semibold text-green-600 capitalize">{{ $stats['account_status'] }}</span>
                         </div>
                     </div>
@@ -135,9 +135,9 @@
             <div class="lg:col-span-2">
                 
                 <!-- My Profile Tab -->
-                <div id="profile-tab" class="content-tab bg-white rounded-lg shadow-md p-6">
+                <div id="profile-tab" class="content-tab bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6">
                     <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-2xl font-bold text-gray-800">My Profile</h3>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">My Profile</h3>
                         <button id="edit-profile-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
                             <i class="fas fa-edit mr-2"></i>Edit Profile
                         </button>
@@ -147,37 +147,37 @@
                     <div id="profile-display" class="space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                                <div class="bg-gray-50 px-3 py-2 rounded-lg border">{{ $user->username }}</div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Name</label>
+                                <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200">{{ $user->username }}</div>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Email account</label>
-                                <div class="bg-gray-50 px-3 py-2 rounded-lg border">{{ $user->userEmail ?? $user->email }}</div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Email account</label>
+                                <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200">{{ $user->userEmail ?? $user->email }}</div>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone number</label>
-                                <div class="bg-gray-50 px-3 py-2 rounded-lg border">{{ $user->userPhoneNumber ?? $user->phone_number ?? 'Not provided' }}</div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Phone number</label>
+                                <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200">{{ $user->userPhoneNumber ?? $user->phone_number ?? 'Not provided' }}</div>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
-                                <div class="bg-gray-50 px-3 py-2 rounded-lg border">{{ $user->userGender ?? 'Not specified' }}</div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Gender</label>
+                                <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200">{{ $user->userGender ?? 'Not specified' }}</div>
                             </div>
                             @if(isset($user->userDateOfBirth))
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
-                                <div class="bg-gray-50 px-3 py-2 rounded-lg border">{{ $user->userDateOfBirth->format('F j, Y') }}</div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Date of Birth</label>
+                                <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200">{{ $user->userDateOfBirth->format('F j, Y') }}</div>
                             </div>
                             @endif
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Role</label>
-                                <div class="bg-gray-50 px-3 py-2 rounded-lg border capitalize">{{ $user->role ?? 'User' }}</div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Role</label>
+                                <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200 capitalize">{{ $user->role ?? 'User' }}</div>
                             </div>
                         </div>
-                        
+
                         @if($user->bio)
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Bio</label>
-                            <div class="bg-gray-50 px-3 py-2 rounded-lg border">{{ $user->bio }}</div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Bio</label>
+                            <div class="bg-gray-50 dark:bg-gray-900 px-3 py-2 rounded-lg border dark:border-gray-700 dark:text-gray-200">{{ $user->bio }}</div>
                         </div>
                         @endif
                     </div>
@@ -186,17 +186,17 @@
                     <form id="profile-edit-form" class="hidden space-y-4" enctype="multipart/form-data">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                                <input type="text" name="username" value="{{ $user->username }}" 
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Name</label>
+                                <input type="text" name="username" value="{{ $user->username }}"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                                <input type="email" name="userEmail" value="{{ $user->userEmail ?? $user->email }}" 
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Email</label>
+                                <input type="email" name="userEmail" value="{{ $user->userEmail ?? $user->email }}"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                             </div>
                             <div class="phone-input-container">
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Phone Number</label>
                                 <input type="text" 
                                        id="phone-input"
                                        name="userPhoneNumber" 
@@ -206,13 +206,13 @@
                                        title="Phone number must start with 01 and contain 10-11 digits"
                                        maxlength="11"
                                        autocomplete="tel"
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
-                                <p class="text-sm text-gray-600 mt-1">Must start with 01 (e.g., 0123456789 or 01234567890)</p>
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Must start with 01 (e.g., 0123456789 or 01234567890)</p>
                                 <!-- Phone validation message will be inserted here dynamically -->
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
-                                <select name="userGender" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Gender</label>
+                                <select name="userGender" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                                     <option value="Male" {{ ($user->userGender ?? '') == 'Male' ? 'selected' : '' }}>Male</option>
                                     <option value="Female" {{ ($user->userGender ?? '') == 'Female' ? 'selected' : '' }}>Female</option>
                                     <option value="Other" {{ ($user->userGender ?? '') == 'Other' ? 'selected' : '' }}>Other</option>
@@ -220,22 +220,22 @@
                             </div>
                             @if(isset($user->userDateOfBirth))
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
-                                <input type="date" name="userDateOfBirth" value="{{ $user->userDateOfBirth->format('Y-m-d') }}" 
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Date of Birth</label>
+                                <input type="date" name="userDateOfBirth" value="{{ $user->userDateOfBirth->format('Y-m-d') }}"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                             </div>
                             @endif
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Profile Picture</label>
-                                <input type="file" name="profile_picture" accept="image/*" 
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Profile Picture</label>
+                                <input type="file" name="profile_picture" accept="image/*"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                             </div>
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Bio</label>
-                            <textarea name="bio" rows="3" placeholder="Tell us about yourself..." 
-                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">{{ $user->bio }}</textarea>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Bio</label>
+                            <textarea name="bio" rows="3" placeholder="Tell us about yourself..."
+                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">{{ $user->bio }}</textarea>
                         </div>
 
                         <div class="flex space-x-3">
@@ -250,27 +250,27 @@
                 </div>
 
                 <!-- Change Password Tab -->
-                <div id="password-tab" class="content-tab bg-white rounded-lg shadow-md p-6 hidden">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Change Password</h3>
-                    
+                <div id="password-tab" class="content-tab bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 hidden">
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Change Password</h3>
+
                     <form id="password-change-form" class="space-y-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Current Password</label>
                             <input type="password" name="current_password" required
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                         </div>
-                        
+
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">New Password</label>
                             <input type="password" name="new_password" required
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <p class="text-sm text-gray-600 mt-1">Password must be at least 8 characters.</p>
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                            <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Password must be at least 8 characters.</p>
                         </div>
-                        
+
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Confirm New Password</label>
                             <input type="password" name="new_password_confirmation" required
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                         </div>
 
                         <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
@@ -280,42 +280,42 @@
                 </div>
 
                 <!-- Security Questions Tab -->
-                <div id="security-tab" class="content-tab bg-white rounded-lg shadow-md p-6 hidden">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Security Questions</h3>
-                    
-                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                <div id="security-tab" class="content-tab bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 hidden">
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Security Questions</h3>
+
+                    <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-6">
                         <div class="flex items-start">
                             <i class="fas fa-info-circle text-yellow-600 mt-1 mr-3"></i>
                             <div>
-                                <h4 class="font-semibold text-yellow-800">Security Questions Help</h4>
-                                <p class="text-yellow-700 text-sm mt-1">These questions will be used to verify your identity if you forget your password.</p>
+                                <h4 class="font-semibold text-yellow-800 dark:text-yellow-300">Security Questions Help</h4>
+                                <p class="text-yellow-700 dark:text-yellow-400 text-sm mt-1">These questions will be used to verify your identity if you forget your password.</p>
                             </div>
                         </div>
                     </div>
 
                     <form id="security-questions-form" class="space-y-6">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Security Question 1</label>
-                            <input type="text" name="securityQuestion1" value="{{ $user->securityQuestion1 ?? '' }}" 
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Security Question 1</label>
+                            <input type="text" name="securityQuestion1" value="{{ $user->securityQuestion1 ?? '' }}"
                                    placeholder="e.g., What was the name of your first pet?"
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2">
-                            <input type="text" name="securityAnswer1" placeholder="Your answer" 
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Security Question 2</label>
-                            <input type="text" name="securityQuestion2" value="{{ $user->securityQuestion2 ?? '' }}" 
-                                   placeholder="e.g., What city were you born in?"
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2">
-                            <input type="text" name="securityAnswer2" placeholder="Your answer" 
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                            <input type="text" name="securityAnswer1" placeholder="Your answer"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1">Current Password (required for security)</label>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Security Question 2</label>
+                            <input type="text" name="securityQuestion2" value="{{ $user->securityQuestion2 ?? '' }}"
+                                   placeholder="e.g., What city were you born in?"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                            <input type="text" name="securityAnswer2" placeholder="Your answer"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Current Password (required for security)</label>
                             <input type="password" name="current_password" required
-                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
                         </div>
 
                         <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
@@ -325,19 +325,19 @@
                 </div>
 
                 <!-- Feedback Tab -->
-                <div id="feedback-tab" class="content-tab bg-white rounded-lg shadow-md p-6 hidden">
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Feedback</h3>
-                    
+                <div id="feedback-tab" class="content-tab bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 hidden">
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Feedback</h3>
+
                     <!-- Submit New Feedback -->
-                    <div class="bg-blue-50 rounded-lg p-4 mb-6">
-                        <h4 class="text-lg font-semibold text-blue-800 mb-3">Submit New Feedback</h4>
+                    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 mb-6">
+                        <h4 class="text-lg font-semibold text-blue-800 dark:text-blue-300 mb-3">Submit New Feedback</h4>
                         <form id="feedback-form" class="space-y-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Your Feedback</label>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Your Feedback</label>
                                 <textarea name="comment" rows="3" maxlength="100" required
-                                          placeholder="Share your thoughts about the Residential Rental system..." 
-                                          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                                <p class="text-sm text-gray-600 mt-1">Maximum 100 characters</p>
+                                          placeholder="Share your thoughts about the Residential Rental system..."
+                                          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200"></textarea>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Maximum 100 characters</p>
                             </div>
                             
                             <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
@@ -348,20 +348,20 @@
 
                     <!-- Feedback History -->
                     <div>
-                        <h4 class="text-lg font-semibold text-gray-800 mb-3">Your Feedback History</h4>
+                        <h4 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Your Feedback History</h4>
                         <div id="feedback-history" class="space-y-3">
                             @if($recentFeedback->isEmpty())
-                                <div class="text-center py-8 text-gray-500">
+                                <div class="text-center py-8 text-gray-500 dark:text-gray-400">
                                     <i class="fas fa-comment-slash text-3xl mb-2"></i>
                                     <p>No feedback submitted yet.</p>
                                 </div>
                             @else
                                 @foreach($recentFeedback as $feedback)
-                                <div class="bg-gray-50 rounded-lg p-4 feedback-item" data-feedback-id="{{ $feedback['id'] }}">
+                                <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 feedback-item" data-feedback-id="{{ $feedback['id'] }}">
                                     <div class="flex justify-between items-start">
                                         <div class="flex-1">
-                                            <p class="text-gray-800">{{ $feedback['comment'] }}</p>
-                                            <p class="text-sm text-gray-500 mt-1">{{ $feedback['date'] }} • {{ $feedback['days_ago'] }}</p>
+                                            <p class="text-gray-800 dark:text-gray-100">{{ $feedback['comment'] }}</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">{{ $feedback['date'] }} • {{ $feedback['days_ago'] }}</p>
                                         </div>
                                         <button class="delete-feedback-btn text-red-600 hover:text-red-800 ml-4" data-feedback-id="{{ $feedback['id'] }}">
                                             <i class="fas fa-trash"></i>
@@ -380,17 +380,17 @@
 
 <!-- Enhanced Profile Picture Upload Modal - DATABASE METHODS -->
 <div id="picture-upload-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
-        <h3 class="text-lg font-semibold mb-4">Change Profile Picture</h3>
-        
+    <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
+        <h3 class="text-lg font-semibold dark:text-gray-100 mb-4">Change Profile Picture</h3>
+
         <!-- Method 1: Traditional File Upload -->
         <div class="mb-6">
-            <h4 class="font-medium text-gray-700 mb-2">Method 1: File Upload</h4>
+            <h4 class="font-medium text-gray-700 dark:text-gray-200 mb-2">Method 1: File Upload</h4>
             <form id="picture-upload-form" enctype="multipart/form-data">
                 <div class="mb-4">
                     <input type="file" name="profile_picture" accept="image/*" id="file-input"
-                           class="w-full px-3 py-2 border border-gray-300 rounded-lg">
-                    <p class="text-sm text-gray-600 mt-1">Max: 2MB. Formats: JPG, PNG, GIF</p>
+                           class="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200">
+                    <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">Max: 2MB. Formats: JPG, PNG, GIF</p>
                 </div>
                 <button type="submit" class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 mb-2">
                     Upload via Database
@@ -400,15 +400,15 @@
 
         <!-- Method 2: Drag & Drop with Preview -->
         <div class="mb-6">
-            <h4 class="font-medium text-gray-700 mb-2">Method 2: Drag & Drop</h4>
-            <div id="drop-zone" class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors cursor-pointer">
+            <h4 class="font-medium text-gray-700 dark:text-gray-200 mb-2">Method 2: Drag & Drop</h4>
+            <div id="drop-zone" class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center hover:border-blue-400 transition-colors cursor-pointer">
                 <div id="drop-content">
-                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
-                    <p class="text-gray-600">Drag & drop image here or click to browse</p>
+                    <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 dark:text-gray-500 mb-2"></i>
+                    <p class="text-gray-600 dark:text-gray-300">Drag & drop image here or click to browse</p>
                 </div>
                 <div id="image-preview" class="hidden">
                     <img id="preview-img" src="" alt="Preview" class="max-w-full h-32 mx-auto rounded">
-                    <p class="text-sm text-gray-600 mt-2">Click "Upload" to save</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Click "Upload" to save</p>
                 </div>
             </div>
             <button id="upload-preview-btn" class="hidden w-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 mt-2">
@@ -423,7 +423,7 @@
                 Delete
             </button>
             @endif
-            <button type="button" id="cancel-picture-btn" class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400 flex-1">
+            <button type="button" id="cancel-picture-btn" class="bg-gray-300 dark:bg-gray-600 text-gray-700 dark:text-gray-200 px-4 py-2 rounded hover:bg-gray-400 dark:hover:bg-gray-500 flex-1">
                 Cancel
             </button>
         </div>
@@ -432,9 +432,9 @@
 
 <!-- Loading Indicator -->
 <div id="loading-indicator" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+    <div class="bg-white dark:bg-gray-800 rounded-lg p-6 flex items-center space-x-3">
         <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-        <span class="text-gray-700">Processing...</span>
+        <span class="text-gray-700 dark:text-gray-200">Processing...</span>
     </div>
 </div>
 
@@ -443,6 +443,36 @@
     background-color: rgb(239 246 255);
     color: rgb(29 78 216);
     border-left: 4px solid rgb(59 130 246);
+}
+
+@media (prefers-color-scheme: dark) {
+    .dark .profile-nav-btn.active {
+        background-color: rgba(29, 78, 216, 0.2);
+        color: rgb(147 197 253);
+    }
+
+    .dark .feedback-item:hover {
+        background-color: rgb(31 41 55);
+    }
+
+    .dark #drop-zone.dragover {
+        border-color: #3B82F6;
+        background-color: rgba(59, 130, 246, 0.1);
+    }
+}
+
+.dark .profile-nav-btn.active {
+    background-color: rgba(29, 78, 216, 0.2);
+    color: rgb(147 197 253);
+}
+
+.dark .feedback-item:hover {
+    background-color: rgb(31 41 55);
+}
+
+.dark #drop-zone.dragover {
+    border-color: #3B82F6;
+    background-color: rgba(59, 130, 246, 0.1);
 }
 
 .content-tab {
@@ -928,12 +958,12 @@ class ProfileManager {
     showTab(tabName) {
         document.querySelectorAll('.profile-nav-btn').forEach(btn => {
             btn.classList.remove('active', 'bg-blue-50', 'text-blue-700', 'border-l-4', 'border-blue-500');
-            btn.classList.add('hover:bg-gray-50', 'text-gray-700');
+            btn.classList.add('hover:bg-gray-50', 'dark:hover:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
         });
 
         const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
         activeBtn.classList.add('active', 'bg-blue-50', 'text-blue-700', 'border-l-4', 'border-blue-500');
-        activeBtn.classList.remove('hover:bg-gray-50', 'text-gray-700');
+        activeBtn.classList.remove('hover:bg-gray-50', 'dark:hover:bg-gray-700', 'text-gray-700', 'dark:text-gray-200');
 
         document.querySelectorAll('.content-tab').forEach(tab => {
             tab.classList.add('hidden');

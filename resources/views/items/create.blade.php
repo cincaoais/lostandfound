@@ -3,7 +3,7 @@
 @section('title', 'Report ' . ucfirst($itemType) . ' Item - Secure Lost & Found System')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Breadcrumb -->
@@ -16,33 +16,33 @@
         <div class="text-center mb-8">
             <div class="mb-4">
                 @if($itemType === 'lost')
-                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto">
-                    <i class="fas fa-search text-red-500 text-2xl"></i>
+                <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto">
+                    <i class="fas fa-search text-red-500 dark:text-red-400 text-2xl"></i>
                 </div>
                 @else
-                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto">
                     <i class="fas fa-box-open text-green-500 text-2xl"></i>
                 </div>
                 @endif
             </div>
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                 Report {{ ucfirst($itemType) }} Item
             </h1>
-            <p class="text-gray-600">
+            <p class="text-gray-600 dark:text-gray-300">
                 Fill in the details below to report your {{ $itemType }} item
             </p>
         </div>
 
         <!-- Duplicate Warning Display -->
         <div id="duplicateWarning" class="hidden mb-4">
-            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
                 <div class="flex">
                     <div class="flex-shrink-0">
-                        <i class="fas fa-exclamation-circle text-red-500"></i>
+                        <i class="fas fa-exclamation-circle text-red-500 dark:text-red-400"></i>
                     </div>
                     <div class="ml-3">
-                        <h3 class="text-sm font-medium text-red-800">Duplicate Item Detected</h3>
-                        <div class="mt-2 text-sm text-red-700">
+                        <h3 class="text-sm font-medium text-red-800 dark:text-red-300">Duplicate Item Detected</h3>
+                        <div class="mt-2 text-sm text-red-700 dark:text-red-400">
                             <p id="duplicateMessage"></p>
                         </div>
                     </div>
@@ -53,14 +53,14 @@
         <!-- Server-side Validation Errors -->
         @if($errors->has('duplicate'))
         <div class="mb-4">
-            <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+            <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
                 <div class="flex">
                     <div class="flex-shrink-0">
-                        <i class="fas fa-exclamation-circle text-red-500"></i>
+                        <i class="fas fa-exclamation-circle text-red-500 dark:text-red-400"></i>
                     </div>
                     <div class="ml-3">
-                        <h3 class="text-sm font-medium text-red-800">Cannot Submit Item</h3>
-                        <div class="mt-2 text-sm text-red-700">
+                        <h3 class="text-sm font-medium text-red-800 dark:text-red-300">Cannot Submit Item</h3>
+                        <div class="mt-2 text-sm text-red-700 dark:text-red-400">
                             <p>{{ $errors->first('duplicate') }}</p>
                         </div>
                     </div>
@@ -76,21 +76,21 @@
                     <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-blue-600 text-white transition-all">1</span>
                     <span class="text-xs mt-1 text-blue-600 font-medium">What</span>
                 </div>
-                <div class="w-12 h-0.5 bg-gray-300 mx-2 step-line" data-after="1"></div>
+                <div class="w-12 h-0.5 bg-gray-300 dark:bg-gray-600 mx-2 step-line" data-after="1"></div>
                 <div class="step-circle" data-step="2">
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 text-gray-500 transition-all">2</span>
-                    <span class="text-xs mt-1 text-gray-400 font-medium">Where</span>
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 transition-all">2</span>
+                    <span class="text-xs mt-1 text-gray-400 dark:text-gray-500 font-medium">Where</span>
                 </div>
-                <div class="w-12 h-0.5 bg-gray-300 mx-2 step-line" data-after="2"></div>
+                <div class="w-12 h-0.5 bg-gray-300 dark:bg-gray-600 mx-2 step-line" data-after="2"></div>
                 <div class="step-circle" data-step="3">
-                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 text-gray-500 transition-all">3</span>
-                    <span class="text-xs mt-1 text-gray-400 font-medium">Upload</span>
+                    <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 transition-all">3</span>
+                    <span class="text-xs mt-1 text-gray-400 dark:text-gray-500 font-medium">Upload</span>
                 </div>
             </div>
         </div>
 
         <!-- Form Card -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mb-6">
             <form action="{{ route('items.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6" id="itemForm">
                 @csrf
                 <input type="hidden" name="itemType" value="{{ $itemType }}">
@@ -100,11 +100,11 @@
 
                 <!-- Item Category -->
                 <div>
-                    <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="category" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-tag mr-2"></i>Item Category *
                     </label>
                     <select name="category" id="category" required
-                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                             value="{{ old('category') }}">
                         <option value="">Select a category</option>
                         <option value="Electronics" {{ old('category') == 'Electronics' ? 'selected' : '' }}>Electronics</option>
@@ -119,35 +119,35 @@
                         <option value="Other" {{ old('category') == 'Other' ? 'selected' : '' }}>Other</option>
                     </select>
                     @error('category')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Item Description -->
                 <div>
-                    <label for="description" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-align-left mr-2"></i>Item Description *
                     </label>
                     <textarea name="description" id="description" rows="3" required maxlength="100"
                               placeholder="Describe the item in detail (e.g., brand, model, distinguishing features)"
-                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ old('description') }}</textarea>
+                              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ old('description') }}</textarea>
                     <div class="flex justify-between items-center mt-1">
-                        <p class="text-sm text-gray-500">Be as specific as possible (max 100 characters)</p>
-                        <span id="charCount" class="text-sm text-gray-400">0/100</span>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Be as specific as possible (max 100 characters)</p>
+                        <span id="charCount" class="text-sm text-gray-400 dark:text-gray-500">0/100</span>
                     </div>
                     @error('description')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Row 1: Color and Size -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="color" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="color" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                             <i class="fas fa-palette mr-2"></i>Color *
                         </label>
                         <select name="color" id="color" required
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                             <option value="">Select color</option>
                             <option value="Black" {{ old('color') == 'Black' ? 'selected' : '' }}>Black</option>
                             <option value="White" {{ old('color') == 'White' ? 'selected' : '' }}>White</option>
@@ -165,20 +165,20 @@
                             <option value="Multicolor" {{ old('color') == 'Multicolor' ? 'selected' : '' }}>Multicolor</option>
                         </select>
                         @error('color')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="size" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="size" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                             <i class="fas fa-ruler-combined mr-2"></i>Size *
                         </label>
                         <select name="size" id="size" required
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                             <option value="">Select category first</option>
                         </select>
                         @error('size')
-                            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                            <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
@@ -196,44 +196,44 @@
 
                 <!-- Location with Interactive Campus Map -->
                 <div>
-                    <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
-                        <i class="fas fa-map-marker-alt mr-2"></i>Location * <span class="text-gray-400 font-normal">(Click a building on the map or type manually)</span>
+                    <label for="location" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Location * <span class="text-gray-400 dark:text-gray-500 font-normal">(Click a building on the map or type manually)</span>
                     </label>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
                         <input type="text" name="location" id="location" required maxlength="50"
                                placeholder="Where was it {{ $itemType === 'lost' ? 'lost' : 'found' }}?"
                                value="{{ old('location') }}"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <div>
-                            <label for="date" class="block text-sm font-medium text-gray-700 mb-1 md:hidden">
+                            <label for="date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1 md:hidden">
                                 <i class="fas fa-calendar mr-2"></i>Date *(Date Lost or Found item)
                             </label>
                             <div class="flex items-center gap-2">
-                                <span class="hidden md:inline text-sm text-gray-500"><i class="fas fa-calendar mr-1"></i>Date *</span>
+                                <span class="hidden md:inline text-sm text-gray-500 dark:text-gray-400"><i class="fas fa-calendar mr-1"></i>Date *</span>
                                 <input type="date" name="date" id="date" required
                                        value="{{ old('date', date('Y-m-d')) }}"
                                        max="{{ date('Y-m-d') }}"
-                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                       class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                             </div>
                             @error('date')
-                                <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                                <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
                     @error('location')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                     @enderror
 
                     <!-- Interactive TARUMT Campus Map -->
-                    <div id="campusMapContainer" class="border border-gray-300 rounded-lg overflow-hidden" style="height: 350px;">
+                    <div id="campusMapContainer" class="border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden" style="height: 350px;">
                         <div id="campusMap" style="height: 100%; width: 100%;"></div>
                     </div>
-                    <p class="text-xs text-gray-400 mt-1"><i class="fas fa-info-circle mr-1"></i>Click any marker to select a campus location. Use + / - to zoom.</p>
+                    <p class="text-xs text-gray-400 dark:text-gray-500 mt-1"><i class="fas fa-info-circle mr-1"></i>Click any marker to select a campus location. Use + / - to zoom.</p>
                 </div>
 
                 <!-- Step 2 Navigation -->
                 <div class="flex justify-between pt-4">
-                    <button type="button" onclick="goToStep(1)" class="bg-gray-400 hover:bg-gray-500 text-white font-medium py-2.5 px-6 rounded-lg transition-colors">
+                    <button type="button" onclick="goToStep(1)" class="bg-gray-400 dark:bg-gray-600 hover:bg-gray-500 dark:hover:bg-gray-500 text-white font-medium py-2.5 px-6 rounded-lg transition-colors">
                         <i class="fas fa-arrow-left mr-2"></i> Back
                     </button>
                     <button type="button" onclick="goToStep(3)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-6 rounded-lg transition-colors">
@@ -247,32 +247,32 @@
 
                 <!-- Image Upload -->
                 <div>
-                    <label for="image" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="image" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-camera mr-2"></i>Upload Image *
                     </label>
-                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors">
+                    <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center hover:border-blue-400 dark:hover:border-blue-500 transition-colors">
                         <input type="file" name="image" id="image" accept="image/*" class="hidden" required onchange="previewImage(this)">
                         <div id="uploadArea" class="cursor-pointer" onclick="document.getElementById('image').click()">
                             <div id="uploadPlaceholder">
-                                <i class="fas fa-cloud-upload-alt text-gray-400 text-3xl mb-2"></i>
-                                <p class="text-gray-600 mb-1">Click to upload an image</p>
-                                <p class="text-gray-400 text-sm">PNG, JPG, GIF up to 2MB</p>
+                                <i class="fas fa-cloud-upload-alt text-gray-400 dark:text-gray-500 text-3xl mb-2"></i>
+                                <p class="text-gray-600 dark:text-gray-300 mb-1">Click to upload an image</p>
+                                <p class="text-gray-400 dark:text-gray-500 text-sm">PNG, JPG, GIF up to 2MB</p>
                             </div>
                             <div id="imagePreview" class="hidden">
                                 <img id="previewImg" src="" alt="Preview" class="max-w-full h-32 object-cover rounded-lg mx-auto">
-                                <p class="text-gray-600 text-sm mt-2">Click to change image</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">Click to change image</p>
                             </div>
                         </div>
                     </div>
                     @error('image')
-                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                        <p class="text-red-500 dark:text-red-400 text-sm mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <!-- Submit Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-6">
                     <button type="button" onclick="goToStep(2)"
-                            class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center">
+                            class="flex-1 bg-gray-400 dark:bg-gray-600 hover:bg-gray-500 dark:hover:bg-gray-500 text-white font-medium py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center">
                         <i class="fas fa-arrow-left mr-2"></i>
                         Back
                     </button>
@@ -311,13 +311,13 @@ function goToStep(step) {
             dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-blue-600 text-white transition-all';
             label.className = 'text-xs mt-1 text-blue-600 font-medium';
         } else {
-            dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 text-gray-500 transition-all';
-            label.className = 'text-xs mt-1 text-gray-400 font-medium';
+            dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 transition-all';
+            label.className = 'text-xs mt-1 text-gray-400 dark:text-gray-500 font-medium';
         }
     });
     document.querySelectorAll('.step-line').forEach(line => {
         const after = parseInt(line.dataset.after);
-        line.className = after < step ? 'w-12 h-0.5 bg-blue-600 mx-2 step-line transition-all' : 'w-12 h-0.5 bg-gray-300 mx-2 step-line transition-all';
+        line.className = after < step ? 'w-12 h-0.5 bg-blue-600 mx-2 step-line transition-all' : 'w-12 h-0.5 bg-gray-300 dark:bg-gray-600 mx-2 step-line transition-all';
     });
 
     currentStep = step;
@@ -887,6 +887,10 @@ button:disabled:hover {
 select:disabled {
     background-color: #f3f4f6;
     cursor: not-allowed;
+}
+
+.dark select:disabled {
+    background-color: #374151;
 }
 
 /* Step indicator styles */

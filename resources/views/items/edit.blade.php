@@ -3,13 +3,13 @@
 @section('title', 'Edit ' . ucfirst($item->itemType) . ' Item - Secure Lost & Found')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
         <div class="mb-6">
             <button onclick="history.back()" 
-                    class="flex items-center text-gray-600 hover:text-gray-800 transition-colors duration-200 mb-4">
+                    class="flex items-center text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 transition-colors duration-200 mb-4">
                 <i class="fas fa-arrow-left mr-2"></i>
                 Back
             </button>
@@ -26,10 +26,10 @@
                     </div>
                     @endif
                 </div>
-                <h1 class="text-3xl font-bold text-gray-900 mb-2">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
                     Edit {{ ucfirst($item->itemType) }} Item
                 </h1>
-                <p class="text-gray-600">
+                <p class="text-gray-600 dark:text-gray-300">
                     Update the details of your {{ $item->itemType }} item
                 </p>
             </div>
@@ -48,18 +48,18 @@
         </div>
 
         <!-- Form Card -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mb-6">
             <form action="{{ route('items.update', $item->itemID) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
                 @csrf
                 @method('PUT')
 
                 <!-- Item Category -->
                 <div>
-                    <label for="category" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="category" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-tag mr-2"></i>Item Category *
                     </label>
                     <select name="category" id="category" required
-                            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100">
                         <option value="">Select a category</option>
                         <option value="Electronics" {{ $item->category === 'Electronics' ? 'selected' : '' }}>Electronics</option>
                         <option value="Personal Items" {{ $item->category === 'Personal Items' ? 'selected' : '' }}>Personal Items</option>
@@ -76,23 +76,23 @@
 
                 <!-- Item Description -->
                 <div>
-                    <label for="description" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-align-left mr-2"></i>Item Description *
                     </label>
                     <textarea name="description" id="description" rows="3" required maxlength="100"
                               placeholder="Describe the item in detail (e.g., brand, model, distinguishing features)"
-                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ $item->description }}</textarea>
-                    <p class="text-sm text-gray-500 mt-1">Be as specific as possible (max 100 characters)</p>
+                              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100">{{ $item->description }}</textarea>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Be as specific as possible (max 100 characters)</p>
                 </div>
 
                 <!-- Row 1: Color and Size -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="color" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="color" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                             <i class="fas fa-palette mr-2"></i>Color
                         </label>
                         <select name="color" id="color"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100">
                             <option value="">Select color</option>
                             <option value="Black" {{ $item->color === 'Black' ? 'selected' : '' }}>Black</option>
                             <option value="White" {{ $item->color === 'White' ? 'selected' : '' }}>White</option>
@@ -112,11 +112,11 @@
                     </div>
 
                     <div>
-                        <label for="size" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="size" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                             <i class="fas fa-ruler-combined mr-2"></i>Size
                         </label>
                         <select name="size" id="size"
-                                class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100">
                             <option value="">Select size</option>
                             <option value="Extra Small" {{ $item->size === 'Extra Small' ? 'selected' : '' }}>Extra Small</option>
                             <option value="Small" {{ $item->size === 'Small' ? 'selected' : '' }}>Small</option>
@@ -133,55 +133,55 @@
                 <!-- Row 2: Location and Date -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="location" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                             <i class="fas fa-map-marker-alt mr-2"></i>Location *
                         </label>
                         <input type="text" name="location" id="location" required maxlength="50"
                                value="{{ $item->location }}"
                                placeholder="Where was it {{ $item->itemType === 'lost' ? 'lost' : 'found' }}?"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100">
                     </div>
 
                     <div>
-                        <label for="date" class="block text-sm font-medium text-gray-700 mb-2">
+                        <label for="date" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                             <i class="fas fa-calendar mr-2"></i>Date *
                         </label>
                         <input type="date" name="date" id="date" required
                                value="{{ $item->date->format('Y-m-d') }}"
                                max="{{ date('Y-m-d') }}"
-                               class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                               class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-gray-100">
                     </div>
                 </div>
 
                 <!-- Current Image Display -->
                 @if($item->imageUrl)
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-image mr-2"></i>Current Image
                     </label>
                     <div class="mb-4">
                         <img src="{{ $item->imageUrl }}" alt="Current item image" class="h-32 w-32 object-cover rounded-lg border">
-                        <p class="text-sm text-gray-500 mt-1">Upload a new image below to replace this one</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Upload a new image below to replace this one</p>
                     </div>
                 </div>
                 @endif
 
                 <!-- Image Upload -->
                 <div>
-                    <label for="image" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="image" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-camera mr-2"></i>{{ $item->imageUrl ? 'Update Image (Optional)' : 'Upload Image (Optional)' }}
                     </label>
-                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors">
+                    <div class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center hover:border-blue-400 transition-colors">
                         <input type="file" name="image" id="image" accept="image/*" class="hidden" onchange="previewImage(this)">
                         <div id="uploadArea" class="cursor-pointer" onclick="document.getElementById('image').click()">
                             <div id="uploadPlaceholder">
-                                <i class="fas fa-cloud-upload-alt text-gray-400 text-3xl mb-2"></i>
-                                <p class="text-gray-600 mb-1">Click to upload a new image</p>
-                                <p class="text-gray-400 text-sm">PNG, JPG, GIF up to 2MB</p>
+                                <i class="fas fa-cloud-upload-alt text-gray-400 dark:text-gray-500 text-3xl mb-2"></i>
+                                <p class="text-gray-600 dark:text-gray-300 mb-1">Click to upload a new image</p>
+                                <p class="text-gray-400 dark:text-gray-500 text-sm">PNG, JPG, GIF up to 2MB</p>
                             </div>
                             <div id="imagePreview" class="hidden">
                                 <img id="previewImg" src="" alt="Preview" class="max-w-full h-32 object-cover rounded-lg mx-auto">
-                                <p class="text-gray-600 text-sm mt-2">Click to change image</p>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm mt-2">Click to change image</p>
                             </div>
                         </div>
                     </div>

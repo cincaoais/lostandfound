@@ -8,42 +8,42 @@ use Illuminate\Support\Facades\Auth;
 
 @section('content')
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<div class="min-h-screen bg-gray-100 py-8">
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900 py-8">
     <div class="max-w-4xl mx-auto px-4">
         <!-- Header -->
-        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mb-6">
             <div class="flex items-center space-x-4">
                 <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
                     <i class="fas fa-robot text-white text-xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-800">Lost & Found AI Assistant</h1>
-                    <p class="text-gray-600">Get help with reporting items, searching, and using our system</p>
+                    <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">Lost & Found AI Assistant</h1>
+                    <p class="text-gray-600 dark:text-gray-300">Get help with reporting items, searching, and using our system</p>
                 </div>
             </div>
         </div>
 
         <!-- Mode Selector -->
-        <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-4 mb-6">
             <div class="flex items-center justify-between">
                 <div class="flex space-x-4">
                     <button id="chatbot-mode-btn" class="mode-btn active bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
                         <i class="fas fa-robot mr-2"></i>AI Chat
                     </button>
-                    <button id="livechat-mode-btn" class="mode-btn bg-gray-300 text-gray-500 px-4 py-2 rounded-lg transition-colors cursor-not-allowed" disabled>
+                    <button id="livechat-mode-btn" class="mode-btn bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 px-4 py-2 rounded-lg transition-colors cursor-not-allowed" disabled>
                         <i class="fas fa-user-headset mr-2"></i>Live Chat
                         <span class="ml-1 text-xs">(Available when suggested)</span>
                     </button>
                 </div>
                 <div id="chat-status" class="flex items-center space-x-2">
                     <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                    <span class="text-sm text-gray-600">AI Assistant Online</span>
+                    <span class="text-sm text-gray-600 dark:text-gray-300">AI Assistant Online</span>
                 </div>
             </div>
         </div>
 
         <!-- Chat Container -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col" style="height: 600px;">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 overflow-hidden flex flex-col" style="height: 600px;">
             <!-- Chat Header -->
             <div id="chat-header" class="bg-blue-600 text-white p-4 flex justify-between items-center">
                 <div class="flex items-center space-x-2">
@@ -75,7 +75,7 @@ use Illuminate\Support\Facades\Auth;
             </div>
 
             <!-- Live Chat Queue Info -->
-            <div id="queue-info" class="hidden bg-blue-50 border-l-4 border-blue-500 p-4">
+            <div id="queue-info" class="hidden bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center">
                         <i class="fas fa-clock text-blue-500 mr-2"></i>
@@ -94,14 +94,14 @@ use Illuminate\Support\Facades\Auth;
             </div>
 
             <!-- Chat Input Section -->
-<div class="border-t p-4">
+<div class="border-t dark:border-gray-700 p-4">
     @auth
         <form id="chat-form" class="flex space-x-2">
             <input 
                 type="text" 
                 id="message-input" 
                 placeholder="Type your message here..." 
-                class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                class="flex-1 border border-gray-300 dark:border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 dark:text-white"
                 maxlength="2000"
                 required
             >
@@ -159,7 +159,7 @@ use Illuminate\Support\Facades\Auth;
                     </div>
                 @else
                     <div class="text-center py-4">
-                        <p class="text-gray-600 mb-4">Please login to use the AI chatbot and live chat</p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">Please login to use the AI chatbot and live chat</p>
                         <a href="{{ route('login') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
                             <i class="fas fa-sign-in-alt mr-2"></i>Login to Chat
                         </a>
@@ -170,9 +170,9 @@ use Illuminate\Support\Facades\Auth;
 
         <!-- Chat Statistics -->
         @auth
-        <div class="mt-6 bg-white rounded-lg shadow-md p-4">
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">Chat Features</h3>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm text-gray-600">
+        <div class="mt-6 bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-4">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Chat Features</h3>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm text-gray-600 dark:text-gray-300">
                 <div class="flex items-center space-x-2">
                     <i class="fas fa-robot text-blue-500"></i>
                     <span>AI-powered assistance</span>
@@ -195,19 +195,19 @@ use Illuminate\Support\Facades\Auth;
 
         <!-- Loading indicator -->
         <div id="loading-indicator" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 flex items-center space-x-3">
                 <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                <span class="text-gray-700">Processing...</span>
+                <span class="text-gray-700 dark:text-gray-200">Processing...</span>
             </div>
         </div>
 
         <!-- FIXED: Feedback Modal -->
         <div id="feedback-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full mx-4">
                 <div class="text-center mb-4">
                     <i class="fas fa-star text-yellow-500 text-3xl mb-2"></i>
-                    <h3 class="text-lg font-semibold">Rate Your Experience</h3>
-                    <p class="text-gray-600">How was your chat with our agent?</p>
+                    <h3 class="text-lg font-semibold dark:text-white">Rate Your Experience</h3>
+                    <p class="text-gray-600 dark:text-gray-300">How was your chat with our agent?</p>
                 </div>
                 
                 <!-- Star Rating -->
@@ -221,7 +221,7 @@ use Illuminate\Support\Facades\Auth;
                     </div>
                     
                     <!-- Rating Labels -->
-                    <div class="flex justify-between text-xs text-gray-500 px-2">
+                    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 px-2">
                         <span>Poor</span>
                         <span>Fair</span>
                         <span>Good</span>
@@ -235,10 +235,10 @@ use Illuminate\Support\Facades\Auth;
                     <textarea 
                         id="feedback-text" 
                         placeholder="Tell us about your experience (optional)" 
-                        class="w-full border border-gray-300 rounded-lg px-3 py-2 h-20 resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        class="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 h-20 resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800 dark:text-white"
                         maxlength="1000"
                     ></textarea>
-                    <div class="text-xs text-gray-500 mt-1 text-right">
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1 text-right">
                         <span id="feedback-char-count">0</span>/1000 characters
                     </div>
                 </div>
@@ -254,7 +254,7 @@ use Illuminate\Support\Facades\Auth;
                     </button>
                     <button 
                         id="skip-feedback-btn" 
-                        class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-lg transition-colors"
+                        class="bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 px-4 py-2 rounded-lg transition-colors"
                     >
                         <i class="fas fa-times mr-2"></i>Skip
                     </button>
@@ -262,7 +262,7 @@ use Illuminate\Support\Facades\Auth;
                 
                 <!-- Selected Rating Display -->
                 <div id="selected-rating-display" class="hidden text-center mt-3">
-                    <p class="text-sm text-gray-600">
+                    <p class="text-sm text-gray-600 dark:text-gray-300">
                         Selected rating: <span id="rating-text" class="font-semibold text-blue-600"></span>
                     </p>
                 </div>
@@ -2309,8 +2309,8 @@ handleQuickButtonClick(buttonText) {
             if (senderType === 'system') {
                 iconClass = 'fa-info-circle';
                 bgColor = 'bg-gray-500';
-                messageBg = 'bg-gray-100';
-                textColor = 'text-gray-800';
+                messageBg = 'bg-gray-100 dark:bg-gray-900';
+                textColor = 'text-gray-800 dark:text-gray-100';
                 displayName = senderName || 'System';
             } else if (senderType === 'admin') {
                 iconClass = 'fa-user-headset';
@@ -2322,8 +2322,8 @@ handleQuickButtonClick(buttonText) {
             } else {
                 iconClass = 'fa-robot';
                 bgColor = 'bg-blue-500';
-                messageBg = 'bg-gray-100';
-                textColor = 'text-gray-800';
+                messageBg = 'bg-gray-100 dark:bg-gray-900';
+                textColor = 'text-gray-800 dark:text-gray-100';
                 displayName = senderName || 'AI Assistant';
             }
             
@@ -2338,7 +2338,7 @@ handleQuickButtonClick(buttonText) {
                 <div class="${messageBg} rounded-lg p-3 max-w-xs lg:max-w-md">
                     ${nameDisplay}
                     <div class="${textColor}">${this.formatMessage(message)}</div>
-                    <div class="text-xs text-gray-500 mt-1">${timestamp || new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">${timestamp || new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
                 </div>
             `;
         }
@@ -2433,12 +2433,12 @@ handleQuickButtonClick(buttonText) {
         modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 session-history-modal';
         
         const sessionItems = sessions.map(session => `
-            <div class="session-item border border-gray-200 rounded-lg p-4 mb-3 cursor-pointer hover:bg-gray-50 transition-colors" data-session-id="${session.session_id}">
+            <div class="session-item border border-gray-200 dark:border-gray-700 rounded-lg p-4 mb-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors" data-session-id="${session.session_id}">
                 <div class="flex justify-between items-start">
                     <div class="flex-1">
-                        <p class="font-medium text-gray-900 text-sm">${session.preview}</p>
-                        <p class="text-xs text-gray-500 mt-1">${session.formatted_date}</p>
-                        <p class="text-xs text-gray-400">${session.message_count} messages • ${session.days_ago}</p>
+                        <p class="font-medium text-gray-900 dark:text-white text-sm">${session.preview}</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">${session.formatted_date}</p>
+                        <p class="text-xs text-gray-400 dark:text-gray-500">${session.message_count} messages • ${session.days_ago}</p>
                     </div>
                     <div class="ml-3">
                         <button class="load-session-btn bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs transition-colors" data-session-id="${session.session_id}">
@@ -2450,11 +2450,11 @@ handleQuickButtonClick(buttonText) {
         `).join('');
 
         modal.innerHTML = `
-            <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-96 flex flex-col">
-                <div class="p-6 border-b border-gray-200">
+            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full mx-4 max-h-96 flex flex-col">
+                <div class="p-6 border-b border-gray-200 dark:border-gray-700">
                     <div class="flex justify-between items-center">
-                        <h3 class="text-lg font-semibold text-gray-800">Chat History</h3>
-                        <button id="close-history-modal" class="text-gray-500 hover:text-gray-700">
+                        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">Chat History</h3>
+                        <button id="close-history-modal" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
                             <i class="fas fa-times"></i>
                         </button>
                     </div>
@@ -2462,9 +2462,9 @@ handleQuickButtonClick(buttonText) {
                 <div class="flex-1 overflow-y-auto p-6">
                     ${sessions.length > 0 ? sessionItems : `
                         <div class="text-center py-8">
-                            <i class="fas fa-history text-gray-400 text-3xl mb-2"></i>
-                            <p class="text-gray-600">No chat history found</p>
-                            <p class="text-sm text-gray-500">Start a conversation to see your chat history here</p>
+                            <i class="fas fa-history text-gray-400 dark:text-gray-500 text-3xl mb-2"></i>
+                            <p class="text-gray-600 dark:text-gray-300">No chat history found</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Start a conversation to see your chat history here</p>
                         </div>
                     `}
                 </div>
@@ -2581,16 +2581,16 @@ handleQuickButtonClick(buttonText) {
                     <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
                         <i class="fas fa-robot text-white text-sm"></i>
                     </div>
-                    <div class="bg-gray-100 rounded-lg p-3 max-w-xs lg:max-w-md">
-                        <p class="text-gray-800">Hello! I'm your Lost & Found AI assistant. I can help you with:</p>
-                        <ul class="text-sm text-gray-600 mt-2 space-y-1">
+                    <div class="bg-gray-100 dark:bg-gray-900 rounded-lg p-3 max-w-xs lg:max-w-md">
+                        <p class="text-gray-800 dark:text-gray-100">Hello! I'm your Lost & Found AI assistant. I can help you with:</p>
+                        <ul class="text-sm text-gray-600 dark:text-gray-300 mt-2 space-y-1">
                             <li>• Reporting lost or found items</li>
                             <li>• Searching for items</li>
                             <li>• Understanding the claim process</li>
                             <li>• General system questions</li>
                         </ul>
-                        <p class="text-gray-800 mt-2">How can I assist you today?</p>
-                        <div class="mt-3 text-xs text-gray-500">
+                        <p class="text-gray-800 dark:text-gray-100 mt-2">How can I assist you today?</p>
+                        <div class="mt-3 text-xs text-gray-500 dark:text-gray-400">
                             💡 If you're frustrated or need specialized help, I can connect you with a human agent!
                         </div>
                     </div>

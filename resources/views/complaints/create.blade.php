@@ -7,29 +7,29 @@ use Illuminate\Support\Facades\Auth;
 @section('title', 'Submit Complaint - Secure Lost & Found System')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-8">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <x-breadcrumb :items="[['label' => 'Submit a Complaint', 'url' => '']]" />
 
         <!-- Header -->
         <div class="text-center mb-8">
-            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                 <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
             </div>
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Submit a Complaint</h1>
-            <p class="text-gray-600">Please fill out the following form with your complaint. We will review your request and follow up with you as soon as possible.</p>
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Submit a Complaint</h1>
+            <p class="text-gray-600 dark:text-gray-300">Please fill out the following form with your complaint. We will review your request and follow up with you as soon as possible.</p>
         </div>
 
         <!-- One Complaint Policy Notice -->
-        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
+        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-8">
             <div class="flex items-start">
                 <div class="flex-shrink-0">
                     <i class="fas fa-info-circle text-blue-400 mt-0.5"></i>
                 </div>
                 <div class="ml-3">
-                    <h3 class="text-sm font-medium text-blue-800">One Complaint Policy</h3>
-                    <div class="mt-2 text-sm text-blue-700">
+                    <h3 class="text-sm font-medium text-blue-800 dark:text-blue-300">One Complaint Policy</h3>
+                    <div class="mt-2 text-sm text-blue-700 dark:text-blue-400">
                         <p>You can only have one active complaint at a time. Once your complaint is resolved or closed, you'll be able to submit new complaints. This policy helps us provide better service and prevents system abuse.</p>
                     </div>
                 </div>
@@ -37,14 +37,14 @@ use Illuminate\Support\Facades\Auth;
         </div>
 
         <!-- Complaint Form -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-8">
             @if($errors->any())
-                <div class="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
+                <div class="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
                     <div class="flex items-center mb-2">
                         <i class="fas fa-exclamation-circle text-red-500 mr-2"></i>
-                        <h3 class="text-red-800 font-medium">Please correct the following errors:</h3>
+                        <h3 class="text-red-800 dark:text-red-300 font-medium">Please correct the following errors:</h3>
                     </div>
-                    <ul class="list-disc list-inside text-red-700 text-sm">
+                    <ul class="list-disc list-inside text-red-700 dark:text-red-400 text-sm">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -53,19 +53,19 @@ use Illuminate\Support\Facades\Auth;
             @endif
 
             @if(session('error'))
-                <div class="mb-6 bg-red-50 border border-red-200 rounded-lg p-4">
+                <div class="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
                     <div class="flex items-center">
                         <i class="fas fa-exclamation-circle text-red-500 mr-2"></i>
-                        <span class="text-red-800">{{ session('error') }}</span>
+                        <span class="text-red-800 dark:text-red-300">{{ session('error') }}</span>
                     </div>
                 </div>
             @endif
 
             @if(session('success'))
-                <div class="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
+                <div class="mb-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
                     <div class="flex items-center">
                         <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                        <span class="text-green-800">{{ session('success') }}</span>
+                        <span class="text-green-800 dark:text-green-300">{{ session('success') }}</span>
                     </div>
                 </div>
             @endif
@@ -74,27 +74,27 @@ use Illuminate\Support\Facades\Auth;
                 @csrf
                 
                 <!-- User Information Display -->
-                <div class="bg-gray-50 rounded-lg p-4">
-                    <h3 class="font-medium text-gray-900 mb-2">Your Information</h3>
+                <div class="bg-gray-50 dark:bg-gray-900 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900 dark:text-white mb-2">Your Information</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                         <div>
-                            <span class="text-gray-600">Name:</span>
-                            <span class="font-medium text-gray-900 ml-2">{{ Auth::user()->username }}</span>
+                            <span class="text-gray-600 dark:text-gray-300">Name:</span>
+                            <span class="font-medium text-gray-900 dark:text-white ml-2">{{ Auth::user()->username }}</span>
                         </div>
                         <div>
-                            <span class="text-gray-600">Email:</span>
-                            <span class="font-medium text-gray-900 ml-2">{{ Auth::user()->userEmail }}</span>
+                            <span class="text-gray-600 dark:text-gray-300">Email:</span>
+                            <span class="font-medium text-gray-900 dark:text-white ml-2">{{ Auth::user()->userEmail }}</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Reason for Complaint -->
                 <div>
-                    <label for="reason" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="reason" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-list-ul mr-1"></i>Reason for Complaint
                     </label>
-                    <select id="reason" name="reason" required 
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                    <select id="reason" name="reason" required
+                            class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500">
                         <option value="">Select a reason...</option>
                         <option value="service" {{ old('reason') == 'service' ? 'selected' : '' }}>Poor Service</option>
                         <option value="lost_item" {{ old('reason') == 'lost_item' ? 'selected' : '' }}>Lost Item Related</option>
@@ -106,38 +106,38 @@ use Illuminate\Support\Facades\Auth;
 
                 <!-- Subject -->
                 <div>
-                    <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-heading mr-1"></i>Subject
                     </label>
                     <input type="text" id="subject" name="subject" required maxlength="100"
                            value="{{ old('subject') }}"
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                           class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
                            placeholder="Brief summary of your complaint">
-                    <div class="mt-1 text-xs text-gray-500">Maximum 100 characters</div>
+                    <div class="mt-1 text-xs text-gray-500 dark:text-gray-400">Maximum 100 characters</div>
                 </div>
 
                 <!-- Description -->
                 <div>
-                    <label for="description" class="block text-sm font-medium text-gray-700 mb-2">
+                    <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-2">
                         <i class="fas fa-file-alt mr-1"></i>Please provide details
                     </label>
                     <textarea id="description" name="description" required rows="6" maxlength="500"
-                              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500"
                               placeholder="Please describe your complaint in detail. Include any relevant information that might help us understand and resolve your issue.">{{ old('description') }}</textarea>
                     <div class="mt-1 flex justify-between">
-                        <div class="text-xs text-gray-500">Maximum 500 characters</div>
-                        <div class="text-xs text-gray-500">
+                        <div class="text-xs text-gray-500 dark:text-gray-400">Maximum 500 characters</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">
                             <span id="charCount">0</span>/500
                         </div>
                     </div>
                 </div>
 
                 <!-- Important Notice -->
-                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                    <h4 class="font-medium text-yellow-900 mb-2">
+                <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
+                    <h4 class="font-medium text-yellow-900 dark:text-yellow-300 mb-2">
                         <i class="fas fa-exclamation-triangle mr-1"></i>Before You Submit
                     </h4>
-                    <ul class="text-sm text-yellow-800 space-y-1">
+                    <ul class="text-sm text-yellow-800 dark:text-yellow-300 space-y-1">
                         <li>• You can only submit one complaint at a time</li>
                         <li>• Wait for your current complaint to be resolved before submitting another</li>
                         <li>• Provide as much detail as possible to help us resolve your issue quickly</li>
@@ -148,8 +148,8 @@ use Illuminate\Support\Facades\Auth;
 
                 <!-- Action Buttons -->
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <button type="button" onclick="resetForm()" 
-                            class="flex-1 flex items-center justify-center px-6 py-3 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+                    <button type="button" onclick="resetForm()"
+                            class="flex-1 flex items-center justify-center px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-md text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors">
                         <i class="fas fa-undo mr-2"></i>Reset
                     </button>
                     <button type="submit" 
@@ -162,12 +162,12 @@ use Illuminate\Support\Facades\Auth;
 
         <!-- Check Your Current Complaints -->
         <div class="mt-8 text-center">
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <h3 class="font-medium text-gray-900 mb-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                <h3 class="font-medium text-gray-900 dark:text-white mb-4">
                     <i class="fas fa-history text-blue-600 mr-2"></i>
                     Check Your Complaint Status
                 </h3>
-                <p class="text-gray-600 mb-4">Want to check if you already have an active complaint or view your complaint history?</p>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">Want to check if you already have an active complaint or view your complaint history?</p>
                 <a href="{{ route('complaints.user.history') }}" 
                    class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
                     <i class="fas fa-list mr-2"></i>
@@ -178,17 +178,17 @@ use Illuminate\Support\Facades\Auth;
 
         <!-- Additional Help -->
         <div class="mt-8 text-center">
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <h3 class="font-medium text-gray-900 mb-2">Need Immediate Assistance?</h3>
-                <p class="text-gray-600 mb-4">For urgent matters, you can also contact us directly:</p>
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+                <h3 class="font-medium text-gray-900 dark:text-white mb-2">Need Immediate Assistance?</h3>
+                <p class="text-gray-600 dark:text-gray-300 mb-4">For urgent matters, you can also contact us directly:</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                     <div class="flex items-center justify-center">
                         <i class="fas fa-envelope text-blue-600 mr-2"></i>
-                        <span class="text-gray-700">lostandfoundsystem040@gmail.com</span>
+                        <span class="text-gray-700 dark:text-gray-200">lostandfoundsystem040@gmail.com</span>
                     </div>
                     <div class="flex items-center justify-center">
                         <i class="fas fa-phone text-green-600 mr-2"></i>
-                        <span class="text-gray-700">+1 (555) 123-4567</span>
+                        <span class="text-gray-700 dark:text-gray-200">+1 (555) 123-4567</span>
                     </div>
                 </div>
             </div>

@@ -675,6 +675,14 @@
                     <!-- Right Side - Notifications & Profile -->
                     <div class="flex items-center space-x-4">
 
+                        <!-- Dark/Light Mode Toggle -->
+                        <button onclick="toggleAdminDarkMode()" id="adminDarkModeToggle"
+                                class="w-10 h-10 rounded-full flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors"
+                                title="Toggle dark/light mode">
+                            <i class="fas fa-moon text-lg" id="adminDarkIcon"></i>
+                            <i class="fas fa-sun text-lg hidden text-yellow-300" id="adminLightIcon"></i>
+                        </button>
+
                         <!-- Mobile Menu Button -->
                         <button class="md:hidden p-2 rounded-md hover:bg-white/20">
                             <i class="fas fa-bars"></i>
@@ -1111,13 +1119,12 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        <!-- Left Column - Theme & Colors -->
-                        <div>
-                            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">Theme & Colors</h3>
+                    <div>
+                        <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">Theme & Colors</h3>
 
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <!-- Theme Selection -->
-                            <div class="mb-6">
+                            <div>
                                 <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Theme Mode</label>
                                 <div class="grid grid-cols-3 gap-3">
                                     <button class="theme-option p-3 border rounded-lg hover:border-blue-500 transition-colors" data-theme="light" style="border-color: var(--border-color);">
@@ -1136,7 +1143,7 @@
                             </div>
 
                             <!-- Enhanced Color Selection -->
-                            <div class="mb-6">
+                            <div>
                                 <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Accent Color</label>
                                 <div class="grid grid-cols-4 gap-3">
                                     <button class="color-option w-12 h-12 bg-blue-600 rounded-lg border-2 border-transparent hover:border-gray-400 transition-all transform hover:scale-110" data-color="blue" title="Blue"></button>
@@ -1151,7 +1158,7 @@
                             </div>
 
                             <!-- Navigation Style -->
-                            <div class="mb-6">
+                            <div>
                                 <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Navigation Style</label>
                                 <div class="space-y-3">
                                     <label class="flex items-center cursor-pointer">
@@ -1181,102 +1188,91 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- Middle Column - Layout & Behavior -->
-                        <div>
-                            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">Layout & Behavior</h3>
-
-                            <!-- Dashboard Layout -->
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Dashboard Layout</label>
-                                <select id="dashboardLayout" class="w-full p-3 border rounded-md" style="border-color: var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
-                                    <option value="grid">Grid Layout (Default)</option>
-                                    <option value="list">List Layout</option>
-                                    <option value="compact">Compact Layout</option>
-                                    <option value="card">Card Layout</option>
-                                </select>
-                            </div>
-
-                            <!-- Sidebar Settings -->
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Sidebar Settings</label>
-                                <div class="space-y-3">
-                                    <label class="flex items-center justify-between">
-                                        <span style="color: var(--text-primary);">Auto-close after navigation</span>
-                                        <input type="checkbox" id="autoClose" class="toggle-switch">
-                                    </label>
-                                    <label class="flex items-center justify-between">
-                                        <span style="color: var(--text-primary);">Show notification badges</span>
-                                        <input type="checkbox" id="showBadges" class="toggle-switch" checked>
-                                    </label>
-                                    <label class="flex items-center justify-between">
-                                        <span style="color: var(--text-primary);">Compact view mode</span>
-                                        <input type="checkbox" id="compactView" class="toggle-switch">
-                                    </label>
-                                </div>
-                            </div>
-
-                            <!-- Quick Actions -->
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Quick Actions</label>
-                                <div class="space-y-2">
-                                    <label class="flex items-center">
-                                        <input type="checkbox" id="showQuickActions" class="mr-3" checked>
-                                        <span style="color: var(--text-primary);">Show quick action buttons</span>
-                                    </label>
-                                </div>
-                            </div>
+                    <!-- Email Testing Mode Section -->
+                    @if(Auth::guard('admin')->check())
+                    <div class="mt-8 p-6 border rounded-lg" style="border-color: var(--border-color); background: var(--bg-primary);">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold flex items-center" style="color: var(--text-primary);">
+                                <i class="fas fa-envelope-open-text mr-2 text-orange-500"></i>
+                                Email Testing Mode
+                            </h3>
+                            <span id="emailTestingBadge" class="hidden px-3 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-700">
+                                <i class="fas fa-flask mr-1"></i> TESTING MODE ACTIVE
+                            </span>
                         </div>
+                        <p class="text-sm mb-4" style="color: var(--text-secondary);">
+                            When enabled, <strong>all outgoing emails</strong> will be redirected to a single test email address instead of the real recipients.
+                            The original recipient will be shown in the subject line for reference.
+                        </p>
 
-                        <!-- Right Column - Notifications & Performance -->
-                        <div>
-                            <h3 class="text-lg font-semibold mb-4" style="color: var(--text-primary);">Notifications & Performance</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Toggle & Email Input -->
+                            <div>
+                                <div class="flex items-center justify-between mb-4 p-3 rounded-lg" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
+                                    <div>
+                                        <label class="font-medium" style="color: var(--text-primary);">Enable Testing Mode</label>
+                                        <p class="text-xs mt-1" style="color: var(--text-secondary);">Redirect all emails to test address</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" id="mailTestingMode" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-orange-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500"></div>
+                                    </label>
+                                </div>
 
-                            <!-- Notification Settings -->
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Notifications</label>
-                                <div class="space-y-3">
-                                    <label class="flex items-center justify-between">
-                                        <span style="color: var(--text-primary);">Desktop notifications</span>
-                                        <input type="checkbox" id="desktopNotifications" class="toggle-switch">
+                                <div class="mb-4">
+                                    <label class="block text-sm font-medium mb-2" style="color: var(--text-primary);">
+                                        Test Email Address
                                     </label>
-                                    <label class="flex items-center justify-between">
-                                        <span style="color: var(--text-primary);">Sound alerts</span>
-                                        <input type="checkbox" id="soundAlerts" class="toggle-switch">
-                                    </label>
-                                    <label class="flex items-center justify-between">
-                                        <span style="color: var(--text-primary);">Email summaries</span>
-                                        <input type="checkbox" id="emailSummaries" class="toggle-switch">
-                                    </label>
+                                    <input type="email" id="mailTestingEmail"
+                                           placeholder="e.g. test@example.com"
+                                           class="w-full p-3 border rounded-md focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition-colors"
+                                           style="border-color: var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
+                                    <p class="text-xs mt-1" style="color: var(--text-secondary);">All system emails will be sent to this address when testing mode is on.</p>
+                                </div>
+
+                                <div class="flex space-x-3">
+                                    <button onclick="saveEmailTestingSettings()"
+                                            class="flex-1 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition-colors text-sm font-medium">
+                                        <i class="fas fa-save mr-2"></i> Save Settings
+                                    </button>
+                                    <button onclick="sendTestEmailNow()"
+                                            class="flex-1 px-4 py-2 border border-orange-500 text-orange-500 hover:bg-orange-50 rounded-md transition-colors text-sm font-medium">
+                                        <i class="fas fa-paper-plane mr-2"></i> Send Test Email
+                                    </button>
                                 </div>
                             </div>
 
-                            <!-- Performance Settings -->
-                            <div class="mb-6">
-                                <label class="block text-sm font-medium mb-3" style="color: var(--text-primary);">Performance</label>
-                                <div class="space-y-4">
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2" style="color: var(--text-primary);">Auto-refresh Rate</label>
-                                        <select id="refreshRate" class="w-full p-2 border rounded-md" style="border-color: var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
-                                            <option value="30seconds">30 seconds</option>
-                                            <option value="1minute" selected>1 minute</option>
-                                            <option value="5minutes">5 minutes</option>
-                                            <option value="manual">Manual only</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium mb-2" style="color: var(--text-primary);">Items per page</label>
-                                        <select id="itemsPerPage" class="w-full p-2 border rounded-md" style="border-color: var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
-                                            <option value="10">10</option>
-                                            <option value="25" selected>25</option>
-                                            <option value="50">50</option>
-                                            <option value="100">100</option>
-                                        </select>
+                            <!-- Status & Info -->
+                            <div>
+                                <div id="emailTestingStatus" class="p-4 rounded-lg mb-3" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
+                                    <h4 class="font-medium text-sm mb-2" style="color: var(--text-primary);">
+                                        <i class="fas fa-info-circle mr-1"></i> Current Status
+                                    </h4>
+                                    <div id="emailTestingStatusContent" class="text-sm" style="color: var(--text-secondary);">
+                                        Loading...
                                     </div>
                                 </div>
+
+                                <div class="p-4 rounded-lg" style="background: rgba(251, 146, 60, 0.1); border: 1px solid rgba(251, 146, 60, 0.3);">
+                                    <h4 class="font-medium text-sm mb-2 text-orange-700">
+                                        <i class="fas fa-exclamation-triangle mr-1"></i> How it works
+                                    </h4>
+                                    <ul class="text-xs space-y-1 text-orange-700">
+                                        <li><i class="fas fa-check mr-1"></i> All emails are redirected to your test address</li>
+                                        <li><i class="fas fa-check mr-1"></i> Subject line shows the original recipient</li>
+                                        <li><i class="fas fa-check mr-1"></i> CC/BCC recipients are removed</li>
+                                        <li><i class="fas fa-check mr-1"></i> Email content remains unchanged</li>
+                                        <li><i class="fas fa-times mr-1 text-red-500"></i> No emails reach real users</li>
+                                    </ul>
+                                </div>
+
+                                <div id="emailTestingAlert" class="hidden mt-3 p-3 rounded-lg text-sm"></div>
                             </div>
                         </div>
                     </div>
+                    @endif
 
                     <!-- Color Preview Section -->
                     <div class="mt-8 p-6 border rounded-lg" style="border-color: var(--border-color); background: var(--bg-primary);">
@@ -1784,6 +1780,46 @@
             }
         });
 
+        // ========== Quick Dark/Light Mode Toggle ==========
+        function toggleAdminDarkMode() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('adminTheme', newTheme);
+            updateDarkModeIcon(newTheme);
+
+            // Sync with the settings manager if available
+            if (window.adminSettingsManager) {
+                window.adminSettingsManager.applyTheme(newTheme);
+                window.adminSettingsManager.saveSettings({ theme: newTheme });
+            }
+        }
+
+        function updateDarkModeIcon(theme) {
+            const darkIcon = document.getElementById('adminDarkIcon');
+            const lightIcon = document.getElementById('adminLightIcon');
+            if (!darkIcon || !lightIcon) return;
+
+            if (theme === 'dark') {
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+            }
+        }
+
+        // Set correct icon on page load
+        (function() {
+            const theme = localStorage.getItem('adminTheme') || 'light';
+            updateDarkModeIcon(theme === 'auto'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme
+            );
+        })();
+
         // Enhanced Settings Functions
         function setTheme(theme) {
             window.adminSettingsManager.applyTheme(theme);
@@ -1803,16 +1839,6 @@
                 theme: window.adminSettingsManager.getSettings().theme,
                 accentColor: window.adminSettingsManager.getSettings().accentColor,
                 navStyle: document.querySelector('input[name="navStyle"]:checked')?.value || 'gradient',
-                dashboardLayout: document.getElementById('dashboardLayout')?.value || 'grid',
-                autoClose: document.getElementById('autoClose')?.checked || false,
-                showBadges: document.getElementById('showBadges')?.checked || true,
-                compactView: document.getElementById('compactView')?.checked || false,
-                showQuickActions: document.getElementById('showQuickActions')?.checked || true,
-                desktopNotifications: document.getElementById('desktopNotifications')?.checked || false,
-                soundAlerts: document.getElementById('soundAlerts')?.checked || false,
-                emailSummaries: document.getElementById('emailSummaries')?.checked || false,
-                refreshRate: document.getElementById('refreshRate')?.value || '1minute',
-                itemsPerPage: document.getElementById('itemsPerPage')?.value || '25'
             };
 
             // Save all settings
@@ -1846,6 +1872,130 @@
         function applyPreset(presetName) {
             window.adminSettingsManager.applyPreset(presetName);
         }
+
+        // ========== Email Testing Mode Functions ==========
+        function loadEmailTestingSettings() {
+            const badge = document.getElementById('emailTestingBadge');
+            const statusContent = document.getElementById('emailTestingStatusContent');
+            if (!statusContent) return; // Not on admin page
+
+            fetch('{{ route("admin.settings.email") }}', {
+                headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+            })
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('mailTestingMode').checked = data.mail_testing_mode;
+                document.getElementById('mailTestingEmail').value = data.mail_testing_email || '';
+
+                if (data.mail_testing_mode) {
+                    badge.classList.remove('hidden');
+                    statusContent.innerHTML = `<span class="text-orange-600 font-semibold"><i class="fas fa-flask mr-1"></i> ACTIVE</span><br>` +
+                        `All emails redirected to: <strong>${data.mail_testing_email}</strong>`;
+                } else {
+                    badge.classList.add('hidden');
+                    statusContent.innerHTML = `<span class="text-green-600 font-semibold"><i class="fas fa-check-circle mr-1"></i> NORMAL</span><br>` +
+                        `Emails are being sent to real recipients.`;
+                }
+            })
+            .catch(() => {
+                statusContent.innerHTML = '<span class="text-red-500">Failed to load settings.</span>';
+            });
+        }
+
+        function saveEmailTestingSettings() {
+            const enabled = document.getElementById('mailTestingMode').checked;
+            const email = document.getElementById('mailTestingEmail').value.trim();
+            const alertBox = document.getElementById('emailTestingAlert');
+
+            if (enabled && !email) {
+                showEmailAlert('Please enter a test email address before enabling testing mode.', 'error');
+                return;
+            }
+
+            fetch('{{ route("admin.settings.email.update") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ mail_testing_mode: enabled, mail_testing_email: email })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    showEmailAlert(data.message, 'success');
+                    loadEmailTestingSettings();
+                    showToast(data.message, 'success');
+                } else {
+                    showEmailAlert(data.message, 'error');
+                }
+            })
+            .catch(err => {
+                showEmailAlert('Failed to save settings. Please try again.', 'error');
+            });
+        }
+
+        function sendTestEmailNow() {
+            const email = document.getElementById('mailTestingEmail').value.trim();
+            if (!email) {
+                showEmailAlert('Please enter an email address first.', 'error');
+                return;
+            }
+
+            const btn = event.target.closest('button');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            btn.disabled = true;
+
+            fetch('{{ route("admin.settings.email.test") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ email: email })
+            })
+            .then(r => r.json())
+            .then(data => {
+                showEmailAlert(data.message, data.success ? 'success' : 'error');
+                if (data.success) showToast('Test email sent!', 'success');
+            })
+            .catch(() => {
+                showEmailAlert('Failed to send test email.', 'error');
+            })
+            .finally(() => {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            });
+        }
+
+        function showEmailAlert(message, type) {
+            const alertBox = document.getElementById('emailTestingAlert');
+            if (!alertBox) return;
+            const colors = {
+                success: 'background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #15803d;',
+                error: 'background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #b91c1c;'
+            };
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle' };
+            alertBox.style.cssText = colors[type] || colors.error;
+            alertBox.innerHTML = `<i class="fas ${icons[type] || icons.error} mr-2"></i>${message}`;
+            alertBox.classList.remove('hidden');
+            setTimeout(() => alertBox.classList.add('hidden'), 6000);
+        }
+
+        // Load email testing settings when modal is opened
+        const origToggleSettings = toggleSettingsModal;
+        toggleSettingsModal = function() {
+            origToggleSettings();
+            const modal = document.getElementById('settingsModal');
+            if (!modal.classList.contains('hidden')) {
+                loadEmailTestingSettings();
+            }
+        };
 
         // Quick action for running blacklist detection
         function runBlacklistDetection() {

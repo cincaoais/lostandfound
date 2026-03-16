@@ -73,7 +73,7 @@
 
             <!-- Mobile Hamburger Button -->
             <button id="mobileMenuBtn" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"
-                    class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
+                    class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-200">
                 <i class="fas fa-bars text-xl"></i>
             </button>
 
@@ -88,7 +88,7 @@
     </a>
     @else
     <button onclick="showLoginPrompt('Report Lost Item')"
-            class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-red-600 font-medium transition-colors">
+            class="flex items-center space-x-1 text-gray-400 dark:text-gray-500 cursor-pointer hover:text-red-600 font-medium transition-colors">
         <i class="fas fa-search"></i>
         <span>Report Lost</span>
     </button>
@@ -103,7 +103,7 @@
     </a>
     @else
     <button onclick="showLoginPrompt('Report Found Item')"
-            class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-green-600 font-medium transition-colors">
+            class="flex items-center space-x-1 text-gray-400 dark:text-gray-500 cursor-pointer hover:text-green-600 font-medium transition-colors">
         <i class="fas fa-box-open"></i>
         <span>Report Found</span>
     </button>
@@ -111,14 +111,14 @@
 
     <!-- Browse Lost Items - NOW PUBLIC -->
     <a href="{{ route('items.lost') }}"
-       class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
+       class="flex items-center space-x-1 text-gray-700 dark:text-gray-200 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-list"></i>
         <span>Lost Items</span>
     </a>
 
     <!-- Browse Found Items - NOW PUBLIC -->
     <a href="{{ route('items.found') }}"
-       class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
+       class="flex items-center space-x-1 text-gray-700 dark:text-gray-200 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-check-circle"></i>
         <span>Found Items</span>
     </a>
@@ -126,13 +126,13 @@
     <!-- Rewards - REQUIRES LOGIN -->
     @auth
     <a href="{{ route('rewards') }}"
-       class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
+       class="flex items-center space-x-1 text-gray-700 dark:text-gray-200 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-gift"></i>
         <span>Rewards</span>
     </a>
     @else
     <button onclick="showLoginPrompt('access Rewards')"
-            class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-blue-600 font-medium transition-colors">
+            class="flex items-center space-x-1 text-gray-400 dark:text-gray-500 cursor-pointer hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-gift"></i>
         <span>Rewards</span>
     </button>
@@ -141,13 +141,13 @@
     <!-- Complaints - REQUIRES LOGIN -->
     @auth
     <a href="{{ route('complaints') }}"
-       class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
+       class="flex items-center space-x-1 text-gray-700 dark:text-gray-200 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-exclamation-triangle"></i>
         <span>Complaints</span>
     </a>
     @else
     <button onclick="showLoginPrompt('submit Complaints')"
-            class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-blue-600 font-medium transition-colors">
+            class="flex items-center space-x-1 text-gray-400 dark:text-gray-500 cursor-pointer hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-exclamation-triangle"></i>
         <span>Complaints</span>
     </button>
@@ -156,13 +156,13 @@
     <!-- Chatbot - REQUIRES LOGIN -->
     @auth
     <a href="{{ route('chatbot') }}"
-       class="flex items-center space-x-1 text-gray-700 hover:text-blue-600 font-medium transition-colors">
+       class="flex items-center space-x-1 text-gray-700 dark:text-gray-200 hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-robot"></i>
         <span>AI Assistant</span>
     </a>
     @else
     <button onclick="showLoginPrompt('use AI Assistant')"
-            class="flex items-center space-x-1 text-gray-400 cursor-pointer hover:text-blue-600 font-medium transition-colors">
+            class="flex items-center space-x-1 text-gray-400 dark:text-gray-500 cursor-pointer hover:text-blue-600 font-medium transition-colors">
         <i class="fas fa-robot"></i>
         <span>AI Assistant</span>
     </button>
@@ -182,8 +182,8 @@
                 <!-- Dynamic Notification Bell -->
                 @if(Auth::check() && !Auth::guard('admin')->check())
                 <div class="relative" id="notificationContainer">
-                    <button id="notificationButton" 
-                            class="p-2 rounded-full hover:bg-gray-100 transition-colors relative"
+                    <button id="notificationButton"
+                            class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors relative"
                             title="My Notifications">
                         <i class="fas fa-bell text-lg {{ $notificationCount > 0 ? 'text-blue-600' : 'text-gray-600' }}"></i>
                         @if($notificationCount > 0)
@@ -194,15 +194,15 @@
                     </button>
 
                     <!-- Enhanced Notification Dropdown -->
-                    <div id="notificationDropdown" 
-                         class="hidden absolute right-0 mt-2 w-96 bg-white rounded-lg shadow-xl border border-gray-200 z-[9999] max-h-96 overflow-hidden">
+                    <div id="notificationDropdown"
+                         class="hidden absolute right-0 mt-2 w-96 bg-white dark:bg-gray-800 rounded-lg shadow-xl dark:shadow-gray-900/50 border border-gray-200 dark:border-gray-700 z-[9999] max-h-96 overflow-hidden">
 
                         <!-- Header -->
-                        <div class="p-4 border-b border-gray-200 bg-gray-50">
+                        <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
                             <div class="flex justify-between items-center">
-                                <h3 class="font-semibold text-gray-800">My Notifications</h3>
+                                <h3 class="font-semibold text-gray-800 dark:text-gray-100">My Notifications</h3>
                                 @if($notificationCount > 0)
-                                <span class="text-sm text-gray-500">{{ $notificationCount }} new</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">{{ $notificationCount }} new</span>
                                 @endif
                             </div>
                         </div>
@@ -211,8 +211,8 @@
                         <div class="max-h-64 overflow-y-auto" id="notificationsList">
                             @if($recentNotifications->count() > 0)
                             @foreach($recentNotifications as $notification)
-                            <div class="notification-item border-b border-gray-100 transition-colors 
-                                 {{ $notification->is_read ? 'read-notification opacity-50 cursor-not-allowed' : 'hover:bg-gray-50 cursor-pointer' }}
+                            <div class="notification-item border-b border-gray-100 dark:border-gray-700 transition-colors
+                                 {{ $notification->is_read ? 'read-notification opacity-50 cursor-not-allowed' : 'hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer' }}
                                  {{ str_contains($notification->message, 'EMERGENCY') ? 'emergency-notification' : '' }}"
                                  data-notification-id="{{ $notification->id }}"
                                  data-is-read="{{ $notification->is_read ? 'true' : 'false' }}">
@@ -222,19 +222,19 @@
                                         <!-- Notification Icon -->
                                         <div class="flex-shrink-0">
                                             @if(str_contains($notification->message, 'EMERGENCY'))
-                                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center {{ !$notification->is_read ? 'animate-pulse' : '' }}">
+                                            <div class="w-8 h-8 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center {{ !$notification->is_read ? 'animate-pulse' : '' }}">
                                                 <i class="fas fa-exclamation-triangle text-red-600 text-sm"></i>
                                             </div>
                                             @elseif(str_contains($notification->message, 'Lost'))
-                                            <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                            <div class="w-8 h-8 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center">
                                                 <i class="fas fa-search text-red-600 text-sm"></i>
                                             </div>
                                             @elseif(str_contains($notification->message, 'Found'))
-                                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                            <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
                                                 <i class="fas fa-box-open text-green-600 text-sm"></i>
                                             </div>
                                             @else
-                                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
                                                 <i class="fas fa-info text-blue-600 text-sm"></i>
                                             </div>
                                             @endif
@@ -307,7 +307,7 @@
                                         <!-- Quick action button - only show for unread notifications -->
                                         @if(!$notification->is_read)
                                         <div class="flex-shrink-0">
-                                            <button class="text-gray-400 hover:text-blue-600 p-1 mark-read-btn"
+                                            <button class="text-gray-400 dark:text-gray-500 hover:text-blue-600 p-1 mark-read-btn"
                                                     data-notification-id="{{ $notification->id }}"
                                                     title="Mark as read">
                                                 <i class="fas fa-check text-xs"></i>
@@ -319,20 +319,20 @@
                             </div>
                             @endforeach
                             @else
-                            <div class="p-8 text-center text-gray-500">
-                                <i class="fas fa-bell-slash text-3xl mb-3 text-gray-300"></i>
+                            <div class="p-8 text-center text-gray-500 dark:text-gray-400">
+                                <i class="fas fa-bell-slash text-3xl mb-3 text-gray-300 dark:text-gray-600"></i>
                                 <p class="text-sm">No notifications</p>
-                                <p class="text-xs text-gray-400 mt-1">You're all caught up!</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">You're all caught up!</p>
                             </div>
                             @endif
                         </div>
 
                         <!-- Footer - Updated to show only when there are unread notifications -->
                         @if($notificationCount > 0)
-                        <div class="p-3 border-t border-gray-200 bg-gray-50">
+                        <div class="p-3 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
                             <div class="flex justify-center">
-                                <button id="markAllReadBtn" 
-                                        class="w-full text-center text-sm text-gray-600 hover:text-gray-800 font-medium py-2 rounded hover:bg-gray-100 transition-colors">
+                                <button id="markAllReadBtn"
+                                        class="w-full text-center text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white font-medium py-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                                     <i class="fas fa-check-double mr-2"></i>Mark All Read ({{ $notificationCount }})
                                 </button>
                             </div>
@@ -343,9 +343,9 @@
                 @else
                 <!-- Show notification icon for non-authenticated users (disabled state) -->
                 <div class="relative">
-                    <button class="p-2 rounded-full hover:bg-gray-100 transition-colors opacity-50 cursor-not-allowed" 
+                    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors opacity-50 cursor-not-allowed"
                             title="{{ Auth::guard('admin')->check() ? 'Admin notifications in admin panel' : 'Login to view notifications' }}">
-                        <i class="fas fa-bell text-lg text-gray-400"></i>
+                        <i class="fas fa-bell text-lg text-gray-400 dark:text-gray-500"></i>
                     </button>
                 </div>
                 @endif
@@ -403,43 +403,43 @@
                     <i class="fas fa-box-open w-5 text-center"></i><span>Report Found</span>
                 </a>
                 @else
-                <button onclick="showLoginPrompt('Report Lost Item')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                <button onclick="showLoginPrompt('Report Lost Item')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors text-left">
                     <i class="fas fa-search w-5 text-center"></i><span>Report Lost</span>
                 </button>
-                <button onclick="showLoginPrompt('Report Found Item')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                <button onclick="showLoginPrompt('Report Found Item')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors text-left">
                     <i class="fas fa-box-open w-5 text-center"></i><span>Report Found</span>
                 </button>
                 @endauth
 
-                <div class="border-t border-gray-100 my-1"></div>
+                <div class="border-t border-gray-100 dark:border-gray-700 my-1"></div>
 
-                <a href="{{ route('items.lost') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                <a href="{{ route('items.lost') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors">
                     <i class="fas fa-list w-5 text-center"></i><span>Lost Items</span>
                 </a>
-                <a href="{{ route('items.found') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                <a href="{{ route('items.found') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors">
                     <i class="fas fa-check-circle w-5 text-center"></i><span>Found Items</span>
                 </a>
 
-                <div class="border-t border-gray-100 my-1"></div>
+                <div class="border-t border-gray-100 dark:border-gray-700 my-1"></div>
 
                 @auth
-                <a href="{{ route('rewards') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                <a href="{{ route('rewards') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors">
                     <i class="fas fa-gift w-5 text-center"></i><span>Rewards</span>
                 </a>
-                <a href="{{ route('complaints') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                <a href="{{ route('complaints') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors">
                     <i class="fas fa-exclamation-triangle w-5 text-center"></i><span>Complaints</span>
                 </a>
-                <a href="{{ route('chatbot') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-50 font-medium transition-colors">
+                <a href="{{ route('chatbot') }}" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors">
                     <i class="fas fa-robot w-5 text-center"></i><span>AI Assistant</span>
                 </a>
                 @else
-                <button onclick="showLoginPrompt('access Rewards')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                <button onclick="showLoginPrompt('access Rewards')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors text-left">
                     <i class="fas fa-gift w-5 text-center"></i><span>Rewards</span>
                 </button>
-                <button onclick="showLoginPrompt('submit Complaints')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                <button onclick="showLoginPrompt('submit Complaints')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors text-left">
                     <i class="fas fa-exclamation-triangle w-5 text-center"></i><span>Complaints</span>
                 </button>
-                <button onclick="showLoginPrompt('use AI Assistant')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 hover:bg-gray-50 font-medium transition-colors text-left">
+                <button onclick="showLoginPrompt('use AI Assistant')" class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-400 dark:text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium transition-colors text-left">
                     <i class="fas fa-robot w-5 text-center"></i><span>AI Assistant</span>
                 </button>
                 @endauth
@@ -449,13 +449,13 @@
         <!-- Login Prompt Modal -->
         <div id="loginPromptModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
             <div class="flex items-center justify-center min-h-screen p-4">
-                <div class="bg-white rounded-lg p-6 w-full max-w-md">
+                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md">
                     <div class="text-center mb-6">
-                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-sign-in-alt text-blue-500 text-2xl"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 mb-2">Login Required</h3>
-                        <p id="loginPromptMessage" class="text-gray-600">Please log in to access this feature.</p>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Login Required</h3>
+                        <p id="loginPromptMessage" class="text-gray-600 dark:text-gray-300">Please log in to access this feature.</p>
                     </div>
 
                     <div class="flex space-x-3">
@@ -463,15 +463,15 @@
                            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors text-center">
                             Login
                         </a>
-                        <button onclick="closeLoginPrompt()" 
-                                class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors">
+                        <button onclick="closeLoginPrompt()"
+                                class="flex-1 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 font-medium py-2 px-4 rounded-lg transition-colors">
                             Cancel
                         </button>
                     </div>
 
                     <div class="text-center mt-4">
-                        <p class="text-sm text-gray-600">
-                            Don't have an account? 
+                        <p class="text-sm text-gray-600 dark:text-gray-300">
+                            Don't have an account?
                             <a href="{{ route('register.form') }}" class="text-blue-600 hover:underline">Sign up</a>
                         </p>
                     </div>
@@ -685,11 +685,11 @@
 
         <!-- User Drawer - FIXED VERSION -->
         @if(Auth::check())
-        <div id="userDrawer" class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
-            <div class="p-6 border-b border-gray-200 flex-shrink-0">
+        <div id="userDrawer" class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-gray-800 shadow-2xl dark:shadow-gray-900/50 transform translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
+            <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-lg font-semibold text-gray-800">User Profile</h3>
-                    <button onclick="toggleUserDrawer()" class="text-gray-500 hover:text-gray-700">
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">User Profile</h3>
+                    <button onclick="toggleUserDrawer()" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
                         <i class="fas fa-times text-xl"></i>
                     </button>
                 </div>
@@ -700,8 +700,8 @@
                         <i class="fas fa-user text-lg"></i>
                     </div>
                     <div>
-                        <p class="font-medium text-gray-800">{{ Auth::user()->username }}</p>
-                        <p class="text-sm text-gray-500">{{ Auth::user()->userEmail }}</p>
+                        <p class="font-medium text-gray-800 dark:text-gray-100">{{ Auth::user()->username }}</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ Auth::user()->userEmail }}</p>
                     </div>
                 </div>
 
@@ -715,25 +715,25 @@
             <div class="flex-1 overflow-y-auto">
                 <div class="p-6">
                     <nav class="space-y-3">
-                        <a href="/" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="/"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-home w-5"></i>
                             <span>Homepage</span>
                         </a>
 
-                        <a href="{{ route('items.lost') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('items.lost') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-search w-5"></i>
                             <span>Lost Items</span>
                         </a>
 
-                        <a href="{{ route('items.found') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('items.found') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-box-open w-5"></i>
                             <span>Found Items</span>
                         </a>
-                        <a href="{{ route('items.my-items') }}" 
-   class="flex items-center space-x-3 text-gray-700 hover:text-green-600 hover:bg-green-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('items.my-items') }}"
+   class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-green-600 hover:bg-green-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
     <i class="fas fa-list w-5"></i>
     <span>My Posted Items</span>
 </a>
@@ -758,8 +758,8 @@
                         @endphp
 
                         @if($claimCount > 0)
-                        <a href="{{ route('claims.index') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('claims.index') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-clipboard-list w-5"></i>
                             <div class="flex-1">
                                 <span>My Claims</span>
@@ -770,22 +770,22 @@
                             </span>
                         </a>
                         @else
-                        <a href="{{ route('claims.index') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('claims.index') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-clipboard-list w-5"></i>
                             <span>My Claims</span>
                         </a>
                         @endif
 
-                        <a href="{{ route('rewards') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('rewards') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-gift w-5"></i>
                             <span>Rewards</span>
                         </a>
 
                         <!-- My Complaints Link -->
-                        <a href="{{ route('complaints.user.history') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('complaints.user.history') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-file-alt w-5"></i>
                             <div class="flex-1">
                                 <span>My Complaints</span>
@@ -812,10 +812,10 @@
                             @endif
                         </a>
 
-                        <div class="border-t border-gray-200 my-3"></div>
+                        <div class="border-t border-gray-200 dark:border-gray-700 my-3"></div>
 
-                        <a href="{{ route('profile.index') }}" 
-                           class="flex items-center space-x-3 text-gray-700 hover:text-teal-600 hover:bg-teal-50 p-3 rounded-md transition-colors">
+                        <a href="{{ route('profile.index') }}"
+                           class="flex items-center space-x-3 text-gray-700 dark:text-gray-200 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-gray-700 p-3 rounded-md transition-colors">
                             <i class="fas fa-user-cog w-5"></i>
                             <span>Profile Settings</span>
                         </a>
@@ -826,7 +826,7 @@
             </div>
 
             <!-- FIXED: Logout Section - Now properly positioned at bottom -->
-            <div class="flex-shrink-0 p-6 border-t border-gray-200 bg-gray-50">
+            <div class="flex-shrink-0 p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
                 <form method="POST" action="{{ route('user.logout') }}" class="w-full">
                     @csrf
                     <button type="submit" 
@@ -835,7 +835,7 @@
                         <span>Logout</span>
                     </button>
                 </form>
-                <p class="text-xs text-gray-500 mt-2 text-center">
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
                     Last login: {{ Auth::user()->updated_at ? Auth::user()->updated_at->format('M d, Y H:i') : 'Just now' }}
                 </p>
             </div>
@@ -850,7 +850,7 @@
         </main>
 
         <!-- Footer -->
-        <footer class="text-center py-6 text-gray-500 text-sm bg-white mt-8 border-t">
+        <footer class="text-center py-6 text-gray-500 dark:text-gray-400 text-sm bg-white dark:bg-gray-800 mt-8 border-t dark:border-gray-700">
             &copy; {{ date('Y') }} Secure Lost & Found System - TAR UMT
         </footer>
 
