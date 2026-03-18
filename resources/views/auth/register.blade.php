@@ -836,6 +836,176 @@ select.input {
 
 .back-link a:hover { color: #6366f1; }
 
+/* ========== DARK MODE ========== */
+html.dark body,
+body.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+html.dark .form-panel,
+body.dark-mode .form-panel {
+    background: #0f172a;
+}
+
+html.dark .form-header h2,
+body.dark-mode .form-header h2 {
+    color: #f1f5f9;
+}
+
+html.dark .form-header p,
+body.dark-mode .form-header p,
+html.dark .section-desc,
+body.dark-mode .section-desc {
+    color: #94a3b8;
+}
+
+html.dark .form-section,
+body.dark-mode .form-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+html.dark .section-header,
+body.dark-mode .section-header {
+    color: #818cf8;
+    border-bottom-color: #334155;
+}
+
+html.dark .form-field label,
+body.dark-mode .form-field label {
+    color: #cbd5e1;
+}
+
+html.dark .input,
+html.dark .select,
+html.dark select,
+body.dark-mode .input,
+body.dark-mode .select,
+body.dark-mode select {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark .input::placeholder,
+body.dark-mode .input::placeholder {
+    color: #64748b;
+}
+
+html.dark .input:focus,
+html.dark select:focus,
+body.dark-mode .input:focus,
+body.dark-mode select:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129,140,248,0.15);
+}
+
+html.dark .input-prefix,
+html.dark .input-suffix,
+body.dark-mode .input-prefix,
+body.dark-mode .input-suffix {
+    color: #64748b;
+}
+
+html.dark .checkbox-wrap,
+body.dark-mode .checkbox-wrap {
+    color: #94a3b8;
+}
+
+html.dark .checkmark,
+body.dark-mode .checkmark {
+    border-color: #475569;
+}
+
+html.dark .btn-outline,
+body.dark-mode .btn-outline {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+html.dark .btn-outline:hover,
+body.dark-mode .btn-outline:hover {
+    border-color: #818cf8;
+    color: #818cf8;
+    background: #1e1b4b;
+}
+
+html.dark .divider,
+body.dark-mode .divider {
+    color: #64748b;
+}
+
+html.dark .divider::before,
+html.dark .divider::after,
+body.dark-mode .divider::before,
+body.dark-mode .divider::after {
+    background: #334155;
+}
+
+html.dark .back-link a,
+body.dark-mode .back-link a {
+    color: #94a3b8;
+}
+
+html.dark .back-link a:hover,
+body.dark-mode .back-link a:hover {
+    color: #818cf8;
+}
+
+html.dark .alert-error,
+body.dark-mode .alert-error {
+    background: #450a0a;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+html.dark .mobile-logo span,
+body.dark-mode .mobile-logo span {
+    color: #f1f5f9;
+}
+
+html.dark .field-error,
+body.dark-mode .field-error {
+    color: #fca5a5;
+}
+
+html.dark .form-scroll-area,
+body.dark-mode .form-scroll-area {
+    background: #0f172a;
+}
+
+/* OS-level dark mode fallback */
+@media (prefers-color-scheme: dark) {
+    body:not(.light-mode) { background: #0f172a; color: #e2e8f0; }
+    body:not(.light-mode) .form-panel,
+    body:not(.light-mode) .form-scroll-area { background: #0f172a; }
+    body:not(.light-mode) .form-header h2 { color: #f1f5f9; }
+    body:not(.light-mode) .form-header p,
+    body:not(.light-mode) .section-desc { color: #94a3b8; }
+    body:not(.light-mode) .form-section { background: #1e293b; border-color: #334155; }
+    body:not(.light-mode) .section-header { color: #818cf8; border-bottom-color: #334155; }
+    body:not(.light-mode) .form-field label { color: #cbd5e1; }
+    body:not(.light-mode) .input,
+    body:not(.light-mode) select { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+    body:not(.light-mode) .input::placeholder { color: #64748b; }
+    body:not(.light-mode) .input:focus,
+    body:not(.light-mode) select:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129,140,248,0.15); }
+    body:not(.light-mode) .input-prefix,
+    body:not(.light-mode) .input-suffix { color: #64748b; }
+    body:not(.light-mode) .checkbox-wrap { color: #94a3b8; }
+    body:not(.light-mode) .checkmark { border-color: #475569; }
+    body:not(.light-mode) .btn-outline { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+    body:not(.light-mode) .divider { color: #64748b; }
+    body:not(.light-mode) .divider::before,
+    body:not(.light-mode) .divider::after { background: #334155; }
+    body:not(.light-mode) .back-link a { color: #94a3b8; }
+    body:not(.light-mode) .alert-error { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
+    body:not(.light-mode) .mobile-logo span { color: #f1f5f9; }
+    body:not(.light-mode) .field-error { color: #fca5a5; }
+}
+
 /* ========== RESPONSIVE ========== */
 @media (max-width: 1024px) {
     .branding-panel { flex: 0 0 360px; }
@@ -867,6 +1037,16 @@ select.input {
     .form-header h2 { font-size: 1.35rem; }
 }
 </style>
+
+<script>
+// Dark mode detection — sync with main app's localStorage key
+(function() {
+    var theme = localStorage.getItem('theme');
+    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+})();
+</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

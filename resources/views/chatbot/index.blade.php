@@ -26,14 +26,13 @@ use Illuminate\Support\Facades\Auth;
         <!-- Mode Selector -->
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-4 mb-6">
             <div class="flex items-center justify-between">
-                <div class="flex space-x-4">
+                <div class="flex items-center space-x-4">
                     <button id="chatbot-mode-btn" class="mode-btn active bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
                         <i class="fas fa-robot mr-2"></i>AI Chat
                     </button>
-                    <button id="livechat-mode-btn" class="mode-btn bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 px-4 py-2 rounded-lg transition-colors cursor-not-allowed" disabled>
-                        <i class="fas fa-user-headset mr-2"></i>Live Chat
-                        <span class="ml-1 text-xs">(Available when suggested)</span>
-                    </button>
+                    <span class="text-sm text-gray-400 dark:text-gray-500">
+                        <i class="fas fa-info-circle mr-1"></i>Need human help? <a href="{{ route('complaints.create') }}" class="text-blue-500 hover:underline">Submit a complaint</a>
+                    </span>
                 </div>
                 <div id="chat-status" class="flex items-center space-x-2">
                     <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>

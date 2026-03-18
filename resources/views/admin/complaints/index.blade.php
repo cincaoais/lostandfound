@@ -9,7 +9,9 @@ use Illuminate\Support\Str;
 @section('content')
 <div class="min-h-screen py-8" style="background-color: var(--bg-primary);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
+        @include('admin.components.breadcrumb', ['items' => [['label' => 'Complaints']]])
+
         <!-- Header -->
         <div class="mb-8">
             <div class="flex items-center justify-between">

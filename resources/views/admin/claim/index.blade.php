@@ -6,6 +6,8 @@
 <div class="min-h-screen py-8" style="background: var(--bg-primary);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
+        @include('admin.components.breadcrumb', ['items' => [['label' => 'Claim Verification']]])
+
         <!-- Header -->
         <div class="rounded-lg shadow-md p-6 mb-6" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
             <div class="flex justify-between items-center">

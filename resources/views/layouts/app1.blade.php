@@ -117,17 +117,61 @@
                 background: var(--nav-bg) !important;
             }
 
-            /* Layout styles based on data-layout */
+            /* ========== Layout Modes ========== */
+
+            /* LIST layout: full-width stacked rows */
             [data-layout="list"] .dashboard-grid {
                 display: flex !important;
                 flex-direction: column !important;
+                gap: 0.5rem !important;
             }
-            
+            [data-layout="list"] .dashboard-grid .stat-card {
+                display: flex !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                padding: 0.75rem 1.25rem !important;
+                border-radius: 0.5rem !important;
+            }
+            [data-layout="list"] .dashboard-grid .stat-card .flex.items-center {
+                flex-direction: row !important;
+                gap: 1rem !important;
+            }
+            [data-layout="list"] .stat-card .text-2xl,
+            [data-layout="list"] .stat-card .text-3xl {
+                font-size: 1.25rem !important;
+            }
+            [data-layout="list"] .chart-container {
+                max-height: 280px !important;
+            }
+
+            /* COMPACT layout: tighter spacing, smaller elements */
             [data-layout="compact"] .dashboard-grid {
                 gap: 0.5rem !important;
             }
-            
-            [data-layout="card"] .dashboard-grid .stat-card {
+            [data-layout="compact"] .stat-card {
+                padding: 0.75rem !important;
+                border-radius: 0.5rem !important;
+            }
+            [data-layout="compact"] .stat-card .text-2xl,
+            [data-layout="compact"] .stat-card .text-3xl {
+                font-size: 1.25rem !important;
+            }
+            [data-layout="compact"] .stat-card .text-sm {
+                font-size: 0.75rem !important;
+            }
+            [data-layout="compact"] .stat-card .p-3 {
+                padding: 0.5rem !important;
+            }
+            [data-layout="compact"] .chart-container {
+                max-height: 250px !important;
+            }
+            [data-layout="compact"] h1 {
+                font-size: 1.25rem !important;
+            }
+
+            /* CARD (default) layout: spacious with shadows */
+            [data-layout="card"] .dashboard-grid .stat-card,
+            [data-layout="grid"] .dashboard-grid .stat-card {
                 border-radius: 1rem !important;
                 box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
             }
@@ -2560,5 +2604,50 @@
             transition-duration: 0.01ms !important;
         }
     </style>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" style="position: fixed; top: 1rem; right: 1rem; z-index: 99999; display: flex; flex-direction: column; gap: 0.5rem; max-width: 380px; pointer-events: none;"></div>
+    <script>
+    function showToast(message, type, duration) {
+        type = type || 'info';
+        duration = duration || 4000;
+        var container = document.getElementById('toast-container');
+        var toast = document.createElement('div');
+        var colors = { success: '#22c55e', error: '#ef4444', warning: '#eab308', info: 'var(--admin-accent, #3b82f6)' };
+        var icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
+        var bg = colors[type] || colors.info;
+        toast.style.cssText = 'pointer-events:auto;background:' + bg + ';color:#fff;padding:0.75rem 1.25rem;border-radius:0.5rem;box-shadow:0 10px 15px rgba(0,0,0,0.15);display:flex;align-items:center;gap:0.75rem;font-size:0.875rem;font-weight:500;transform:translateX(120%);transition:transform 0.3s ease-out;position:relative;overflow:hidden;';
+        if (type === 'warning') toast.style.color = '#1e293b';
+        toast.innerHTML = '<i class="fas ' + (icons[type] || icons.info) + '"></i><span style="flex:1;">' + message + '</span><button onclick="this.parentElement.remove()" style="opacity:0.7;cursor:pointer;background:none;border:none;color:inherit;margin-left:0.5rem;"><i class="fas fa-times" style="font-size:0.7rem;"></i></button>';
+        var progress = document.createElement('div');
+        progress.style.cssText = 'position:absolute;bottom:0;left:0;height:2px;background:rgba(255,255,255,0.4);width:100%;transition:width ' + duration + 'ms linear;border-radius:0 0 0.5rem 0.5rem;';
+        toast.appendChild(progress);
+        container.appendChild(toast);
+        requestAnimationFrame(function() {
+            toast.style.transform = 'translateX(0)';
+            progress.style.width = '0%';
+        });
+        setTimeout(function() {
+            toast.style.transform = 'translateX(120%)';
+            setTimeout(function() { toast.remove(); }, 300);
+        }, duration);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        @if(session('success'))
+            showToast(@json(session('success')), 'success');
+        @endif
+        @if(session('error'))
+            showToast(@json(session('error')), 'error');
+        @endif
+        @if(session('warning'))
+            showToast(@json(session('warning')), 'warning');
+        @endif
+        @if(session('info'))
+            showToast(@json(session('info')), 'info');
+        @endif
+    });
+    </script>
+
 </body>
 </html>

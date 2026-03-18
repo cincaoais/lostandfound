@@ -116,9 +116,18 @@
             <!-- Filters Sidebar -->
             <div class="lg:w-1/4">
                 <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/20 p-6 sticky top-4">
-                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-6 flex items-center">
-                        <i class="fas fa-filter mr-2 text-green-600"></i>
-                        Filters
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-6 flex items-center justify-between">
+                        <span class="flex items-center">
+                            <i class="fas fa-filter mr-2 text-green-600"></i>
+                            Filters
+                        </span>
+                        @php
+                            $activeFilters = collect(['category', 'size', 'color', 'date_from', 'date_to', 'location'])
+                                ->filter(fn($f) => request($f) && request($f) !== 'all')->count();
+                        @endphp
+                        @if($activeFilters > 0)
+                            <span class="bg-green-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">{{ $activeFilters }}</span>
+                        @endif
                     </h3>
                     
                     <form method="GET" action="{{ route('items.found') }}" id="filterForm">

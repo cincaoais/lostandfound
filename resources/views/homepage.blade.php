@@ -254,16 +254,39 @@
     </div>
 </section>
 
-<!-- Simple CTA -->
-<section class="py-16 gradient-hero text-white">
-    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
-        <p class="text-lg mb-8 text-blue-100">
-            Join the community in creating a more secure lost & found system.
+<!-- CTA Section -->
+<section class="py-20 gradient-hero text-white relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-white/5 rounded-full"></div>
+        <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-white/5 rounded-full"></div>
+    </div>
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Get Started?</h2>
+        <p class="text-lg mb-8 text-blue-100 max-w-2xl mx-auto">
+            Join the community in creating a more secure lost & found system. Report, search, and recover items with ease.
         </p>
-        <a href="{{ route('register.form') }}" class="bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 inline-flex items-center">
-            <i class="fas fa-user-plus mr-2"></i>Create Account
-        </a>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <a href="{{ route('register.form') }}" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 inline-flex items-center justify-center shadow-lg">
+                <i class="fas fa-user-plus mr-2"></i>Create Account
+            </a>
+            <a href="{{ route('items.found') }}" class="bg-white/10 backdrop-blur-sm text-white border border-white/20 px-8 py-3 rounded-lg font-semibold hover:bg-white/20 transition-all duration-300 inline-flex items-center justify-center">
+                <i class="fas fa-search mr-2"></i>Browse Found Items
+            </a>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-blue-100">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure & Verified</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-bolt"></i>
+                <span>Smart Matching</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-clock"></i>
+                <span>24/7 AI Assistant</span>
+            </div>
+        </div>
     </div>
 </section>
 

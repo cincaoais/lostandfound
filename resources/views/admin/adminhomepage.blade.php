@@ -3,8 +3,10 @@
 @section('content')
 @php
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str; 
+use Illuminate\Support\Str;
 @endphp
+
+@include('admin.components.breadcrumb', ['items' => [['label' => 'Dashboard']]])
 
 <div class="admin-dashboard">
     <!-- Page Header -->

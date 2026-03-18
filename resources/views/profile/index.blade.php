@@ -5,25 +5,28 @@
 @section('content')
 <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<div class="min-h-screen bg-gray-100 dark:bg-gray-900 py-8">
-    <div class="max-w-6xl mx-auto px-4">
-        
-        <!-- Header -->
-        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mb-6">
-            <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-100 text-center mb-2">Profile Management</h1>
-            <p class="text-gray-600 dark:text-gray-300 text-center">Manage your account settings and preferences</p>
+<div class="min-h-screen bg-gray-100 dark:bg-gray-900">
+    <!-- Profile Banner -->
+    <div class="relative h-44 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute -top-10 -right-10 w-48 h-48 bg-white/10 rounded-full"></div>
+            <div class="absolute -bottom-16 -left-8 w-64 h-64 bg-white/5 rounded-full"></div>
         </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-100 dark:from-gray-900"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 -mt-16 relative z-10 pb-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            
+
             <!-- Left Sidebar - Profile Info & Navigation -->
             <div class="lg:col-span-1">
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 lg:sticky lg:top-4">
 
-                    <!-- Profile Picture & Basic Info - DATABASE METHOD -->
+                    <!-- Profile Picture & Basic Info -->
                     <div class="text-center mb-6">
                         <div class="relative inline-block">
-                            <div class="w-24 h-24 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 mx-auto mb-4 overflow-hidden">
+                            <div class="w-28 h-28 bg-gray-300 dark:bg-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 mx-auto mb-4 overflow-hidden ring-4 ring-white dark:ring-gray-800 shadow-lg">
                                 @if($user->profile_picture)
                                     @if(str_starts_with($user->profile_picture, 'data:image'))
                                         <!-- Base64 image from database -->
@@ -95,6 +98,25 @@
                             </button>
                         </form>
                     </div>
+                </div>
+
+                <!-- Profile Completion -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:shadow-gray-900/30 p-6 mt-6">
+                    @php
+                        $completionFields = ['username', 'userEmail', 'userPhoneNumber', 'userGender', 'userDateOfBirth', 'profile_picture'];
+                        $filled = collect($completionFields)->filter(fn($f) => !empty($user->$f))->count();
+                        $completion = round(($filled / count($completionFields)) * 100);
+                    @endphp
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Profile Completion</span>
+                        <span class="text-sm font-bold {{ $completion === 100 ? 'text-green-600' : 'text-blue-600' }}">{{ $completion }}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                        <div class="h-2 rounded-full transition-all duration-500 {{ $completion === 100 ? 'bg-green-500' : 'bg-blue-500' }}" style="width: {{ $completion }}%"></div>
+                    </div>
+                    @if($completion < 100)
+                        <p class="text-xs text-gray-400 dark:text-gray-500 mt-2">Complete your profile for better experience</p>
+                    @endif
                 </div>
 
                 <!-- Quick Stats -->

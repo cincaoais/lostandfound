@@ -1,12 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Item Collection Verification - Lost & Found System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Dark mode styles - class-based */
+        html.dark body { background-color: #0f172a; color: #e2e8f0; }
+        html.dark .bg-white { background-color: #1e293b; }
+        html.dark .bg-gray-100 { background-color: #0f172a; }
+        html.dark .bg-gray-50 { background-color: #374151; }
+        html.dark .bg-gray-200 { background-color: #374151; }
+        html.dark .text-gray-900 { color: #f1f5f9; }
+        html.dark .text-gray-800 { color: #e2e8f0; }
+        html.dark .text-gray-700 { color: #cbd5e1; }
+        html.dark .text-gray-600 { color: #94a3b8; }
+        html.dark .text-gray-500 { color: #94a3b8; }
+        html.dark .text-gray-400 { color: #64748b; }
+        html.dark .border-gray-200 { border-color: #334155; }
+        html.dark .border-gray-300 { border-color: #334155; }
+        html.dark .bg-blue-50 { background-color: #1e3a5f; }
+        html.dark .text-blue-700 { color: #93c5fd; }
+        html.dark .text-blue-900 { color: #dbeafe; }
+        html.dark .text-blue-600 { color: #60a5fa; }
+        html.dark .bg-blue-100 { background-color: #1e3a5f; }
+        html.dark .bg-yellow-50 { background-color: #422006; }
+        html.dark .border-yellow-200 { border-color: #854d0e; }
+        html.dark .text-yellow-700 { color: #fcd34d; }
+        html.dark .text-yellow-800 { color: #fde68a; }
+        html.dark .text-yellow-900 { color: #fef3c7; }
+        html.dark .text-yellow-600 { color: #fbbf24; }
+        html.dark .bg-red-50 { background-color: #450a0a; }
+        html.dark .border-red-200 { border-color: #991b1b; }
+        html.dark .text-red-800 { color: #fca5a5; }
+        html.dark .text-red-700 { color: #fca5a5; }
+        html.dark .text-red-400 { color: #f87171; }
+        html.dark .bg-red-100 { background-color: #450a0a; }
+        html.dark .bg-green-100 { background-color: #052e16; }
+        html.dark .text-green-800 { color: #86efac; }
+        html.dark input,
+        html.dark textarea {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #64748b;
+        }
+        html.dark .hover\:text-blue-500:hover { color: #93c5fd; }
+        html.dark .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2); }
+
+        /* Dark mode styles - OS preference fallback */
+        @media (prefers-color-scheme: dark) {
+            html:not(.light) body { background-color: #0f172a; color: #e2e8f0; }
+            html:not(.light) .bg-white { background-color: #1e293b; }
+            html:not(.light) .bg-gray-100 { background-color: #0f172a; }
+            html:not(.light) .bg-gray-50 { background-color: #374151; }
+            html:not(.light) .bg-gray-200 { background-color: #374151; }
+            html:not(.light) .text-gray-900 { color: #f1f5f9; }
+            html:not(.light) .text-gray-800 { color: #e2e8f0; }
+            html:not(.light) .text-gray-700 { color: #cbd5e1; }
+            html:not(.light) .text-gray-600 { color: #94a3b8; }
+            html:not(.light) .text-gray-500 { color: #94a3b8; }
+            html:not(.light) .text-gray-400 { color: #64748b; }
+            html:not(.light) .border-gray-200 { border-color: #334155; }
+            html:not(.light) .border-gray-300 { border-color: #334155; }
+            html:not(.light) .bg-blue-50 { background-color: #1e3a5f; }
+            html:not(.light) .text-blue-700 { color: #93c5fd; }
+            html:not(.light) .text-blue-900 { color: #dbeafe; }
+            html:not(.light) .text-blue-600 { color: #60a5fa; }
+            html:not(.light) .bg-blue-100 { background-color: #1e3a5f; }
+            html:not(.light) .bg-yellow-50 { background-color: #422006; }
+            html:not(.light) .border-yellow-200 { border-color: #854d0e; }
+            html:not(.light) .text-yellow-700 { color: #fcd34d; }
+            html:not(.light) .text-yellow-800 { color: #fde68a; }
+            html:not(.light) .text-yellow-900 { color: #fef3c7; }
+            html:not(.light) .text-yellow-600 { color: #fbbf24; }
+            html:not(.light) .bg-red-50 { background-color: #450a0a; }
+            html:not(.light) .border-red-200 { border-color: #991b1b; }
+            html:not(.light) .text-red-800 { color: #fca5a5; }
+            html:not(.light) .text-red-700 { color: #fca5a5; }
+            html:not(.light) .text-red-400 { color: #f87171; }
+            html:not(.light) .bg-red-100 { background-color: #450a0a; }
+            html:not(.light) .bg-green-100 { background-color: #052e16; }
+            html:not(.light) .text-green-800 { color: #86efac; }
+            html:not(.light) input,
+            html:not(.light) textarea {
+                background-color: #0f172a;
+                color: #e2e8f0;
+                border-color: #334155;
+            }
+            html:not(.light) input::placeholder,
+            html:not(.light) textarea::placeholder {
+                color: #64748b;
+            }
+            html:not(.light) .hover\:text-blue-500:hover { color: #93c5fd; }
+            html:not(.light) .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2); }
+        }
+    </style>
 </head>
 <body class="bg-gray-100 min-h-screen">
     <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">

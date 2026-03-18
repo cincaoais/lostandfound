@@ -2,6 +2,9 @@
 
 @section('content')
 @php use Illuminate\Support\Str; @endphp
+
+@include('admin.components.breadcrumb', ['items' => [['label' => 'Audit Logs']]])
+
 <div class="container-fluid">
 
     <!-- Success/Error Messages -->

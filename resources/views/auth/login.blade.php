@@ -755,6 +755,187 @@ body {
     font-weight: 500;
 }
 
+/* ========== DARK MODE ========== */
+/* Detect from localStorage (matches main app) or OS preference */
+html.dark body,
+body.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+html.dark .form-panel,
+body.dark-mode .form-panel {
+    background: #0f172a;
+}
+
+html.dark .form-header h2,
+body.dark-mode .form-header h2 {
+    color: #f1f5f9;
+}
+
+html.dark .form-header p,
+body.dark-mode .form-header p {
+    color: #94a3b8;
+}
+
+html.dark .form-field label,
+body.dark-mode .form-field label {
+    color: #cbd5e1;
+}
+
+html.dark .input,
+body.dark-mode .input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark .input::placeholder,
+body.dark-mode .input::placeholder {
+    color: #64748b;
+}
+
+html.dark .input:focus,
+body.dark-mode .input:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129,140,248,0.15);
+}
+
+html.dark .input-prefix,
+body.dark-mode .input-prefix {
+    color: #64748b;
+}
+
+html.dark .input-suffix,
+body.dark-mode .input-suffix {
+    color: #64748b;
+}
+
+html.dark .checkbox-wrap,
+body.dark-mode .checkbox-wrap {
+    color: #94a3b8;
+}
+
+html.dark .checkmark,
+body.dark-mode .checkmark {
+    border-color: #475569;
+}
+
+html.dark .btn-outline,
+body.dark-mode .btn-outline {
+    background: #1e293b;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+
+html.dark .btn-outline:hover,
+body.dark-mode .btn-outline:hover {
+    border-color: #818cf8;
+    color: #818cf8;
+    background: #1e1b4b;
+}
+
+html.dark .divider,
+body.dark-mode .divider {
+    color: #64748b;
+}
+
+html.dark .divider::before,
+html.dark .divider::after,
+body.dark-mode .divider::before,
+body.dark-mode .divider::after {
+    background: #334155;
+}
+
+html.dark .back-link a,
+body.dark-mode .back-link a {
+    color: #94a3b8;
+}
+
+html.dark .back-link a:hover,
+body.dark-mode .back-link a:hover {
+    color: #818cf8;
+}
+
+html.dark .forgot-link,
+body.dark-mode .forgot-link {
+    color: #818cf8;
+}
+
+html.dark .forgot-link:hover,
+body.dark-mode .forgot-link:hover {
+    color: #a5b4fc;
+}
+
+html.dark .alert-error,
+body.dark-mode .alert-error {
+    background: #450a0a;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+html.dark .alert-lockout,
+body.dark-mode .alert-lockout {
+    background: #451a03;
+    border-color: #78350f;
+    color: #fcd34d;
+}
+
+html.dark .dev-section,
+body.dark-mode .dev-section {
+    border-color: #3730a3;
+    background: #1e1b4b;
+}
+
+html.dark .dev-label,
+body.dark-mode .dev-label {
+    background: #312e81;
+    color: #a5b4fc;
+}
+
+html.dark .dev-btn span:last-child,
+body.dark-mode .dev-btn span:last-child {
+    color: #94a3b8;
+}
+
+html.dark .mobile-logo span,
+body.dark-mode .mobile-logo span {
+    color: #f1f5f9;
+}
+
+html.dark .field-error,
+body.dark-mode .field-error {
+    color: #fca5a5;
+}
+
+/* OS-level dark mode fallback */
+@media (prefers-color-scheme: dark) {
+    body:not(.light-mode) { background: #0f172a; color: #e2e8f0; }
+    body:not(.light-mode) .form-panel { background: #0f172a; }
+    body:not(.light-mode) .form-header h2 { color: #f1f5f9; }
+    body:not(.light-mode) .form-header p { color: #94a3b8; }
+    body:not(.light-mode) .form-field label { color: #cbd5e1; }
+    body:not(.light-mode) .input { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+    body:not(.light-mode) .input::placeholder { color: #64748b; }
+    body:not(.light-mode) .input:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129,140,248,0.15); }
+    body:not(.light-mode) .input-prefix, body:not(.light-mode) .input-suffix { color: #64748b; }
+    body:not(.light-mode) .checkbox-wrap { color: #94a3b8; }
+    body:not(.light-mode) .checkmark { border-color: #475569; }
+    body:not(.light-mode) .btn-outline { background: #1e293b; border-color: #334155; color: #cbd5e1; }
+    body:not(.light-mode) .btn-outline:hover { border-color: #818cf8; color: #818cf8; background: #1e1b4b; }
+    body:not(.light-mode) .divider { color: #64748b; }
+    body:not(.light-mode) .divider::before, body:not(.light-mode) .divider::after { background: #334155; }
+    body:not(.light-mode) .back-link a { color: #94a3b8; }
+    body:not(.light-mode) .forgot-link { color: #818cf8; }
+    body:not(.light-mode) .alert-error { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
+    body:not(.light-mode) .alert-lockout { background: #451a03; border-color: #78350f; color: #fcd34d; }
+    body:not(.light-mode) .dev-section { border-color: #3730a3; background: #1e1b4b; }
+    body:not(.light-mode) .dev-label { background: #312e81; color: #a5b4fc; }
+    body:not(.light-mode) .dev-btn span:last-child { color: #94a3b8; }
+    body:not(.light-mode) .mobile-logo span { color: #f1f5f9; }
+    body:not(.light-mode) .field-error { color: #fca5a5; }
+}
+
 /* ========== RESPONSIVE ========== */
 
 /* Tablet: narrower branding panel */
@@ -794,6 +975,16 @@ body {
     .dev-grid { gap: 0.75rem; }
 }
 </style>
+
+<script>
+// Dark mode detection — sync with main app's localStorage key
+(function() {
+    var theme = localStorage.getItem('theme');
+    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+})();
+</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

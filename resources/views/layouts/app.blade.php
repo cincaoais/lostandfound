@@ -850,8 +850,52 @@
         </main>
 
         <!-- Footer -->
-        <footer class="text-center py-6 text-gray-500 dark:text-gray-400 text-sm bg-white dark:bg-gray-800 mt-8 border-t dark:border-gray-700">
-            &copy; {{ date('Y') }} Secure Lost & Found System
+        <footer class="bg-white dark:bg-gray-800 mt-8 border-t dark:border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Brand -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-search-location text-white text-sm"></i>
+                            </div>
+                            <span class="font-bold text-gray-800 dark:text-white text-lg">Lost & Found</span>
+                        </div>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                            Reuniting people with what matters most. Report lost items, browse found items, and claim your belongings securely.
+                        </p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="font-semibold text-gray-800 dark:text-white mb-3 text-sm uppercase tracking-wider">Quick Links</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="{{ route('items.lost') }}" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i class="fas fa-search-minus w-4 mr-2"></i>Browse Lost Items</a></li>
+                            <li><a href="{{ route('items.found') }}" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i class="fas fa-search-plus w-4 mr-2"></i>Browse Found Items</a></li>
+                            @auth
+                            <li><a href="{{ route('rewards.index') }}" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i class="fas fa-gift w-4 mr-2"></i>Rewards</a></li>
+                            <li><a href="{{ route('chatbot.index') }}" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i class="fas fa-robot w-4 mr-2"></i>AI Assistant</a></li>
+                            @endauth
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div>
+                        <h4 class="font-semibold text-gray-800 dark:text-white mb-3 text-sm uppercase tracking-wider">Support</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="text-gray-500 dark:text-gray-400"><i class="fas fa-envelope w-4 mr-2"></i>support@lostandfound.com</li>
+                            <li class="text-gray-500 dark:text-gray-400"><i class="fas fa-clock w-4 mr-2"></i>Mon - Fri, 8:30 AM - 5:30 PM</li>
+                            @auth
+                            <li><a href="{{ route('complaints.create') }}" class="text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><i class="fas fa-flag w-4 mr-2"></i>Submit Complaint</a></li>
+                            @endauth
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t dark:border-gray-700 text-center text-xs text-gray-400 dark:text-gray-500">
+                    &copy; {{ date('Y') }} Secure Lost & Found System. All rights reserved.
+                </div>
+            </div>
         </footer>
 
 
@@ -1497,5 +1541,65 @@ document.addEventListener('keydown', function (event) {
             localStorage.setItem('darkMode', isDark);
         }
         </script>
+
+        <!-- Toast Notification System -->
+        <div id="toast-container" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none" style="max-width: 380px;"></div>
+        <script>
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500 !text-gray-900',
+                info: 'bg-blue-500'
+            };
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            toast.className = `pointer-events-auto ${colors[type] || colors.info} text-white px-5 py-3 rounded-lg shadow-lg flex items-center gap-3 text-sm font-medium transform translate-x-full transition-transform duration-300 ease-out`;
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span class="flex-1">${message}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 ml-2"><i class="fas fa-times text-xs"></i></button>`;
+            // Progress bar
+            const progress = document.createElement('div');
+            progress.className = 'absolute bottom-0 left-0 h-0.5 bg-white/40 rounded-b-lg transition-all ease-linear';
+            progress.style.width = '100%';
+            toast.style.position = 'relative';
+            toast.style.overflow = 'hidden';
+            toast.appendChild(progress);
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-full');
+                toast.classList.add('translate-x-0');
+                progress.style.transitionDuration = duration + 'ms';
+                progress.style.width = '0%';
+            });
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0');
+                toast.classList.add('translate-x-full');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // Auto-show Laravel flash messages
+        document.addEventListener('DOMContentLoaded', function() {
+            @if(session('success'))
+                showToast(@json(session('success')), 'success');
+            @endif
+            @if(session('error'))
+                showToast(@json(session('error')), 'error');
+            @endif
+            @if(session('warning'))
+                showToast(@json(session('warning')), 'warning');
+            @endif
+            @if(session('info'))
+                showToast(@json(session('info')), 'info');
+            @endif
+        });
+        </script>
+
     </body>
 </html>
