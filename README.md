@@ -138,3 +138,15 @@ database/seeders/            Admin, user, item and reward seed data
 resources/views/             Blade templates
 routes/web.php               All web routes
 ```
+
+## Developer handbook (start here)
+
+New to this codebase or preparing to explain it? Open [`docs/handbook/handbook.html`](docs/handbook/handbook.html) in any browser. It is a single self-contained file that works offline. It covers:
+
+- the architecture and how a request flows through the app
+- eight end-to-end flows, including how the claim QR code is generated and verified
+- every file in the repository, explained
+- known defects, ranked, with fixes
+- an interview playbook
+
+The handbook was generated from commit `959994c`, and its line references point at that version.
