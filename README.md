@@ -141,7 +141,12 @@ routes/web.php               All web routes
 
 ## Developer handbook (start here)
 
-New to this codebase or preparing to explain it? Open [`docs/handbook/handbook.html`](docs/handbook/handbook.html) in any browser. It is a single self-contained file that works offline. It covers:
+New to this codebase, or preparing to explain it? Read the handbook. It comes in two editions with the same content:
+
+- **[`docs/handbook/handbook.pdf`](docs/handbook/handbook.pdf).** Opens directly on GitHub. Use this to read online.
+- **[`docs/handbook/handbook.html`](docs/handbook/handbook.html).** One self-contained page with a searchable table of contents and collapsible sections. Download it, or clone the repository, and open it in any browser; it works offline. GitHub shows `.html` files as source code, so use the PDF when browsing on GitHub.
+
+It covers:
 
 - the architecture and how a request flows through the app
 - eight end-to-end flows, including how the claim QR code is generated and verified
