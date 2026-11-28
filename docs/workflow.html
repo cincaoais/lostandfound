@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost and Found — how it works, step by step</title>
+<style>
+  :root {
+    --bg: #070b16; --panel: rgba(10, 16, 32, 0.86); --line: rgba(148, 163, 184, 0.18);
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --panel-w: 400px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  #app canvas { display: block; }
+  #labels { position: fixed; inset: 0; pointer-events: none; }
+
+  #panel { position: fixed; top: 16px; left: 16px; bottom: 88px; width: var(--panel-w);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; overflow-y: auto; backdrop-filter: blur(8px); }
+  #panel .kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  #panel .kicker b { color: var(--role, var(--accent)); font-weight: 600; }
+  #panel h1 { margin: 6px 0 10px; font-size: 22px; line-height: 1.25; font-weight: 650; }
+  #panel .who { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    background: color-mix(in srgb, var(--role) 14%, transparent); border: 1px solid color-mix(in srgb, var(--role) 45%, transparent);
+    color: var(--role); padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+  #panel p { margin: 0 0 12px; color: #cbd5e1; }
+  #panel ol { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: s; }
+  #panel ol li { counter-increment: s; position: relative; padding: 5px 0 5px 30px; color: #cbd5e1;
+    border-left: 1px dashed var(--line); margin-left: 10px; }
+  #panel ol li::before { content: counter(s); position: absolute; left: -11px; top: 5px; width: 20px; height: 20px;
+    border-radius: 50%; background: #0f172a; border: 1px solid var(--role, var(--accent)); color: var(--role, var(--accent));
+    font-size: 11px; display: grid; place-items: center; }
+  #panel h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+  .status { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 11px; color: var(--muted); }
+  .status span.p { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15, 23, 42, .7); }
+  .status span.p.on { border-color: rgba(34, 197, 94, .7); color: #bbf7d0; background: rgba(34, 197, 94, .14); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: 12px Consolas, "Cascadia Mono", monospace; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(167, 139, 250, .4); color: #ddd6fe; background: rgba(15, 23, 42, .7); }
+  #panel .note { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 14px; }
+
+  #controls { position: fixed; left: 16px; right: 16px; bottom: 16px; height: 56px; display: flex; align-items: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 0 12px; backdrop-filter: blur(8px); }
+  #controls button { background: #0f172a; color: var(--text); border: 1px solid var(--line); border-radius: 9px;
+    height: 36px; min-width: 40px; padding: 0 12px; cursor: pointer; font: inherit; }
+  #controls button:hover { border-color: var(--accent); }
+  #controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #dots { flex: 1; display: flex; gap: 4px; align-items: center; overflow-x: auto; }
+  #dots button { flex: 1; min-width: 26px; height: 30px; padding: 0 6px; font-size: 11px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; }
+  #dots button.on { color: #0b1020; background: var(--role, var(--accent)); border-color: transparent; font-weight: 600; }
+  #dots button .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent); width: 0; }
+  #hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  .lbl { font: 12px/1.3 "Segoe UI", system-ui, sans-serif; color: #e2e8f0; padding: 3px 8px; border-radius: 7px;
+    background: rgba(7, 11, 22, .78); border: 1px solid var(--line); white-space: nowrap; transition: opacity .35s;
+    text-align: center; }
+  .lbl.station { font-size: 13px; font-weight: 600; border-color: var(--c, var(--line)); }
+  .lbl.station small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .lbl.station.dim { opacity: .3; }
+  .lbl.lane { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--c); border-color: transparent; background: transparent; }
+  .lbl.lane small { display: block; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .lbl.detail { font-size: 11px; color: #cbd5e1; opacity: 0; }
+  .lbl.detail.show { opacity: 1; }
+  .lbl.detail.ok { border-color: rgba(34, 197, 94, .7); color: #bbf7d0; }
+  .lbl.detail.bad { border-color: rgba(239, 68, 68, .7); color: #fecaca; }
+  .lbl.detail.big { font-size: 15px; font-weight: 800; color: #fde68a; border-color: rgba(251, 191, 36, .7); }
+
+  @media (max-width: 820px) {
+    :root { --panel-w: auto; }
+    #panel { top: auto; right: 16px; bottom: 84px; max-height: 42vh; width: auto; }
+    #hint { display: none; }
+    #dots button { font-size: 0; min-width: 14px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="labels"></div>
+<aside id="panel" aria-live="polite"></aside>
+<nav id="controls" aria-label="Walkthrough controls">
+  <button id="prev" title="Previous step (←)">◀</button>
+  <button id="play" title="Play / pause (space)">❚❚</button>
+  <button id="next" title="Next step (→)">▶</button>
+  <div id="dots"></div>
+  <span id="hint">drag to orbit · scroll to zoom</span>
+</nav>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {
+  finder: 0xfbbf24, app: 0x38bdf8, owner: 0x34d399, help: 0xa78bfa, safe: 0xf87171,
+  ok: 0x22c55e, bad: 0xef4444, base: 0x111a2e, steel: 0x334155, paper: 0xf1f5f9, coin: 0xfbbf24,
+};
+const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+// ---------- renderer, scene, camera ----------
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+app.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer({ element: document.getElementById('labels') });
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070b16);
+scene.fog = new THREE.Fog(0x070b16, 45, 90);
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+camera.position.set(0, 26, 30);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.48;
+controls.minDistance = 4; controls.maxDistance = 70;
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.45, 0.8);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+scene.add(new THREE.HemisphereLight(0x9fb8ff, 0x0a0f1e, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(8, 16, 10); scene.add(key);
+const rim = new THREE.DirectionalLight(0x38bdf8, 0.6); rim.position.set(-12, 6, -14); scene.add(rim);
+
+// ---------- helpers ----------
+function mat(color, glow = 0, extra = {}) {
+  return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: glow, roughness: .55, metalness: .15, ...extra });
+}
+function mesh(geo, material, x = 0, y = 0, z = 0, parent) {
+  const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); if (parent) parent.add(m); return m;
+}
+function label(html, cls, parent, x = 0, y = 0, z = 0, color) {
+  const el = document.createElement('div');
+  el.className = 'lbl ' + (cls || '');
+  el.innerHTML = html;
+  if (color !== undefined) el.style.setProperty('--c', hex(color));
+  const o = new CSS2DObject(el); o.position.set(x, y, z); parent.add(o);
+  return el;
+}
+function pedestal(group, color, r = 1.7) {
+  mesh(new THREE.CylinderGeometry(r, r + .15, .28, 48), mat(C.base), 0, .14, 0, group);
+  const edge = mesh(new THREE.TorusGeometry(r + .02, .035, 8, 96), mat(color, 1.4), 0, .29, 0, group);
+  edge.rotation.x = Math.PI / 2;
+  return edge;
+}
+// a small "photo" card: frame + mountain
+function photoCard(color, parent) {
+  const g = new THREE.Group(); parent.add(g);
+  mesh(new THREE.BoxGeometry(.62, .48, .03), mat(0x0d1426), 0, 0, 0, g);
+  mesh(new THREE.PlaneGeometry(.52, .38), mat(color, .5), 0, 0, .02, g);
+  const tri = new THREE.Shape(); tri.moveTo(-.22, -.16); tri.lineTo(-.04, .08); tri.lineTo(.06, -.04); tri.lineTo(.12, .04); tri.lineTo(.24, -.16);
+  mesh(new THREE.ShapeGeometry(tri), mat(0x0f172a), 0, 0, .025, g);
+  return g;
+}
+// QR-looking texture
+function qrTexture() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d');
+  x.fillStyle = '#f1f5f9'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#0f172a';
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) if (rnd() > .5) x.fillRect(6 + c * 4, 6 + r * 4, 4, 4);
+  [[6, 6], [42, 6], [6, 42]].forEach(([a, b]) => { x.fillRect(a, b, 16, 16); x.fillStyle = '#f1f5f9'; x.fillRect(a + 3, b + 3, 10, 10); x.fillStyle = '#0f172a'; x.fillRect(a + 6, b + 6, 4, 4); });
+  const t = new THREE.CanvasTexture(cv); t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const QR = qrTexture();
+
+// ---------- ground and lanes ----------
+const ground = mesh(new THREE.CircleGeometry(70, 64), new THREE.MeshStandardMaterial({ color: 0x0a1122, roughness: 1 }), 0, 0, 0, scene);
+ground.rotation.x = -Math.PI / 2;
+const grid = new THREE.GridHelper(80, 40, 0x1e2a44, 0x141d33); grid.position.y = .01; scene.add(grid);
+
+const LANES = [
+  { key: 'finder', z: -6.5, color: C.finder, name: 'FINDER', sub: 'the person who found it' },
+  { key: 'app', z: 0, color: C.app, name: 'THE APP & ADMIN TEAM', sub: 'checks, approves, hands over' },
+  { key: 'owner', z: 6.5, color: C.owner, name: 'OWNER', sub: 'the person who lost it' },
+];
+const laneZ = Object.fromEntries(LANES.map((l) => [l.key, l.z]));
+LANES.forEach((l) => {
+  const strip = mesh(new THREE.PlaneGeometry(36, 5.4), new THREE.MeshBasicMaterial({ color: l.color, transparent: true, opacity: .05 }), 0, .02, l.z, scene);
+  strip.rotation.x = -Math.PI / 2;
+  [-2.7, 2.7].forEach((dz) => { const e = mesh(new THREE.BoxGeometry(36, .02, .04), mat(l.color, .35), 0, .03, l.z + dz, scene); });
+  label(`${l.name}<small>${l.sub}</small>`, 'lane', scene, 20.8, .3, l.z, l.color);
+});
+
+// ---------- stations ----------
+const stations = {};
+function station(keyName, x, z, color, title, sub) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  const edge = pedestal(g, color);
+  const lbl = label(`${title}<small>${sub}</small>`, 'station dim', g, 0, 3.7, 0, color);
+  const s = { key: keyName, group: g, color, edge, lbl, details: [], update: () => {} };
+  stations[keyName] = s; return s;
+}
+function detail(s, html, x, y, z, cls = '') { const el = label(html, 'detail ' + cls, s.group, x, y, z); s.details.push(el); return el; }
+const showAt = (el, on) => el.classList.toggle('show', on);
+
+const P = {
+  post: [-14, laneZ.finder], match: [-9, laneZ.app], alert: [-4, laneZ.owner], claim: [1, laneZ.owner],
+  approve: [6, laneZ.app], handover: [11, laneZ.app], home: [11, laneZ.owner], reward: [16, laneZ.finder],
+  help: [-9, 13], safety: [3, -13.5],
+};
+
+// 1 · Post it: a phone with a camera flash and a photo card
+{ const s = station('post', ...P.post, C.finder, '1 · Post it', 'photo · place · date');
+  const phone = new THREE.Group(); phone.position.set(-.7, 1.05, 0); phone.rotation.y = .4; s.group.add(phone);
+  mesh(new THREE.BoxGeometry(.6, 1.15, .08), mat(0x0f172a), 0, 0, 0, phone);
+  const screen = mesh(new THREE.PlaneGeometry(.5, .95), mat(C.app, .8), 0, 0, .045, phone);
+  const flash = mesh(new THREE.SphereGeometry(.12, 16, 12), mat(0xffffff, 0), .18, .45, .06, phone);
+  const card = photoCard(C.finder, s.group); card.position.set(.5, 1.2, 0);
+  const d1 = detail(s, '📷 photo', -1.6, 2.4, 0), d2 = detail(s, '📍 where: library, level 2', 1.8, 2.7, 0), d3 = detail(s, '📅 when: today', 1.8, 2.15, 0);
+  s.update = (t, time, active) => {
+    const f = active ? Math.max(0, 1 - Math.abs(t - .18) * 12) : 0;
+    flash.material.emissiveIntensity = f * 8; screen.material.emissiveIntensity = .6 + f * 2;
+    const k = active ? ease(seg(t, .2, .45)) : 1;
+    card.position.y = 1.2 + k * .9; card.rotation.y = (1 - k) * Math.PI;
+    card.scale.setScalar(Math.max(.001, active ? ease(seg(t, .18, .3)) : 1));
+    showAt(d1, active && t > .25); showAt(d2, active && t > .4); showAt(d3, active && t > .55);
+  };
+  s.tokenAt = () => L(s, .5, 2.6, 0);
+}
+
+// 2 · Check & match: scanner ring, safety checks, three score bars, lost reports
+{ const s = station('match', ...P.match, C.app, '2 · Check & match', 'automatic');
+  const scan = mesh(new THREE.TorusGeometry(1.1, .04, 8, 64, Math.PI * .6), mat(C.app, 2.5), 0, 1.9, 0, s.group); scan.rotation.x = Math.PI / 2;
+  const reports = [];
+  for (let i = 0; i < 3; i++) { const c = photoCard(i === 1 ? C.owner : C.steel, s.group); c.position.set(-2.8 + i * .2, .9 + i * .55, -.6); c.rotation.y = .5; reports.push(c); }
+  const bars = [['type', .75], ['place', .55], ['date', .5]].map(([n, h], i) => {
+    const m = mesh(new THREE.BoxGeometry(.28, 1, .28), mat(C.app, 1), 1.6 + i * .42, .3, .5, s.group); m.scale.y = .001;
+    return { m, h, el: detail(s, n, 1.6 + i * .42, .05, 1.1) };
+  });
+  const dup = detail(s, '✓ not a repeat post', -1.6, 3.1, 0, 'ok'), blk = detail(s, '✓ poster not blocked', 1.8, 3.1, 0, 'ok');
+  const rep = detail(s, 'lost reports, last 3 months', -2.6, .35, -.6);
+  const hi = detail(s, 'High match ✓  (score ≥ 50 / 100)', 2.0, 2.2, .5, 'ok');
+  s.update = (t, time, active) => {
+    scan.visible = active && t < .9; scan.rotation.z = time * 4;
+    showAt(dup, active && t > .08); showAt(blk, active && t > .16); showAt(rep, active && t > .3);
+    bars.forEach((b, i) => { const g = active ? ease(seg(t, .4 + i * .1, .55 + i * .1)) : 1; b.m.scale.y = Math.max(.001, g * b.h * 2); b.m.position.y = .3 + b.m.scale.y / 2; showAt(b.el, active && t > .4); });
+    reports.forEach((r, i) => { r.children[1].material.emissiveIntensity = i === 1 && active && t > .7 ? 1.6 + Math.sin(time * 6) * .5 : .5; });
+    showAt(hi, active && t > .75);
+  };
+  s.tokenAt = () => L(s, 0, 1.9, 0);
+}
+
+// 3 · Owner alerted: a swinging bell and a notification
+{ const s = station('alert', ...P.alert, C.owner, '3 · Owner alerted', 'a match notification');
+  const pts = []; for (let i = 0; i <= 10; i++) { const a = i / 10; pts.push(new THREE.Vector2(.08 + .42 * Math.pow(a, 1.6), .9 - a * .9)); }
+  const bell = new THREE.Group(); bell.position.set(.9, 2.3, 0); s.group.add(bell);
+  const body = mesh(new THREE.LatheGeometry(pts, 32), mat(C.owner, .6, { side: THREE.DoubleSide }), 0, -.9, 0, bell);
+  mesh(new THREE.SphereGeometry(.1, 12, 10), mat(C.owner, .8), 0, -.95, 0, bell);
+  const dot = mesh(new THREE.SphereGeometry(.12, 12, 10), mat(C.bad, 2), .35, -.05, .2, bell);
+  const note = detail(s, '🔔 “A found phone in Library level 2 may match yours”', 0, 3.2, 0);
+  s.update = (t, time, active) => {
+    bell.rotation.z = active ? Math.sin(time * 14) * .35 * (1 - seg(t, .35, .7)) : 0;
+    dot.visible = !active || t > .1; body.material.emissiveIntensity = active ? 1 + Math.sin(time * 8) * .4 : .5;
+    showAt(note, active && t > .3);
+  };
+  s.tokenAt = () => L(s, -.6, 1.6, 0);
+}
+
+// 4 · Claim it: a form that fills in, and proof photos
+{ const s = station('claim', ...P.claim, C.owner, '4 · Claim it', 'proof it is theirs');
+  const board = new THREE.Group(); board.position.set(.6, 1.3, 0); board.rotation.y = -.3; s.group.add(board);
+  mesh(new THREE.BoxGeometry(1, 1.35, .05), mat(0x0d1426), 0, 0, 0, board);
+  mesh(new THREE.BoxGeometry(.4, .12, .07), mat(C.steel), 0, .66, 0, board);
+  const lines = [0, 1, 2, 3, 4].map((i) => { const m = mesh(new THREE.BoxGeometry(.75, .05, .01), mat(C.owner, .8), 0, .4 - i * .2, .035, board); m.scale.x = .001; return m; });
+  const pics = [0, 1].map((i) => { const c = photoCard(C.owner, s.group); c.position.set(-1 - i * .3, 1, .5 + i * .2); c.rotation.set(-.3, .4, (i ? -.15 : .1)); return c; });
+  const d1 = detail(s, '“Black case, cracked corner, my lock screen is a cat”', 0, 3.1, 0), d2 = detail(s, 'proof photos (optional)', -1.4, .2, 1);
+  const d3 = detail(s, 'claim saved as pending', 1.6, .3, .2, 'ok');
+  s.update = (t, time, active) => {
+    lines.forEach((m, i) => { m.scale.x = Math.max(.001, active ? ease(seg(t, .1 + i * .08, .2 + i * .08)) : 1); m.position.x = -(1 - m.scale.x) * .375; });
+    pics.forEach((c, i) => { const k = active ? ease(seg(t, .5 + i * .1, .65 + i * .1)) : 1; c.position.y = 1 + (1 - k) * 2; c.scale.setScalar(Math.max(.001, k)); });
+    showAt(d1, active && t > .15); showAt(d2, active && t > .55); showAt(d3, active && t > .8);
+  };
+  s.tokenAt = () => L(s, -.6, 2.3, 0);
+}
+
+// 5 · Approve: a stamp comes down, a QR code appears and is emailed
+{ const s = station('approve', ...P.approve, C.app, '5 · Approve', 'QR code by email');
+  const stamp = new THREE.Group(); s.group.add(stamp);
+  mesh(new THREE.CylinderGeometry(.35, .35, .2, 24), mat(C.ok, .8), 0, 0, 0, stamp);
+  mesh(new THREE.CylinderGeometry(.1, .14, .55, 16), mat(C.steel), 0, .37, 0, stamp);
+  mesh(new THREE.SphereGeometry(.18, 16, 12), mat(C.steel), 0, .7, 0, stamp);
+  const qr = mesh(new THREE.PlaneGeometry(.9, .9), new THREE.MeshBasicMaterial({ map: QR, side: THREE.DoubleSide }), 1.1, 1.4, 0, s.group);
+  const env = new THREE.Group(); s.group.add(env);
+  mesh(new THREE.BoxGeometry(.7, .45, .05), mat(C.paper, .2), 0, 0, 0, env);
+  const flap = new THREE.Shape(); flap.moveTo(-.35, .225); flap.lineTo(0, -.02); flap.lineTo(.35, .225);
+  mesh(new THREE.ShapeGeometry(flap), mat(C.app, .6), 0, 0, .03, env);
+  const code = detail(s, 'CLM-7KQ2ZP9A-20261128', 1.1, 2.3, 0), valid = detail(s, 'valid 7 days', 1.1, .55, 0, 'ok');
+  const ok = detail(s, '✓ approved by an admin', -1.4, 2.8, 0, 'ok');
+  const envFrom = new THREE.Vector3(1.1, 1.4, 0), envTo = new THREE.Vector3(P.claim[0] - P.approve[0], 2.2, P.claim[1] - P.approve[1]);
+  s.update = (t, time, active) => {
+    const down = active ? Math.sin(Math.PI * seg(t, .08, .32)) : 0;
+    stamp.position.set(-.6, 1.6 - down * 1.1, 0);
+    const q = active ? ease(seg(t, .3, .45)) : 1; qr.scale.setScalar(Math.max(.001, q)); qr.rotation.y = active ? time * .8 : 0;
+    const e = active ? seg(t, .6, .92) : 0;
+    env.visible = active && t > .58 && t < .95;
+    env.position.lerpVectors(envFrom, envTo, ease(e)); env.position.y += Math.sin(Math.PI * e) * 2.5;
+    showAt(ok, active && t > .25); showAt(code, active && t > .45); showAt(valid, active && t > .5);
+  };
+  s.tokenAt = () => L(s, -.6, 2.6, 0);
+}
+
+// 6 · Hand over: a counter, a scanner beam over the QR, then the item goes home
+const home = new THREE.Group(); home.position.set(P.home[0], 0, P.home[1]); scene.add(home);
+const homeEdge = pedestal(home, C.owner, 1.2);
+const homeLbl = label('Back home<small>with its owner</small>', 'station dim', home, 0, 2.6, 0, C.owner);
+{ const s = station('handover', ...P.handover, C.app, '6 · Hand over', 'scan the QR at the counter');
+  mesh(new THREE.BoxGeometry(2.6, .9, .9), mat(0x16213a), 0, .75, -.2, s.group);
+  mesh(new THREE.BoxGeometry(2.7, .06, 1), mat(C.app, .6), 0, 1.22, -.2, s.group);
+  const qr = mesh(new THREE.PlaneGeometry(.6, .6), new THREE.MeshBasicMaterial({ map: QR }), .7, 1.26, -.1, s.group); qr.rotation.x = -Math.PI / 2;
+  const beam = mesh(new THREE.BoxGeometry(.8, .03, .05), mat(C.bad, 4), .7, 1.32, -.1, s.group);
+  const d1 = detail(s, 'admin scans the QR code', 1.9, 2.3, 0), d2 = detail(s, '🔒 admin confirms with their password', -1.6, 2.7, 0);
+  const d3 = detail(s, '✓ claim verified · item returned', 0, 3.2, 0, 'ok');
+  s.update = (t, time, active) => {
+    beam.visible = active && t > .1 && t < .5; beam.position.z = -.1 + Math.sin(time * 8) * .28;
+    showAt(d1, active && t > .1); showAt(d2, active && t > .3); showAt(d3, active && t > .5);
+  };
+  s.tokenAt = (t) => t < .6 ? L(s, 0, 1.9, -.2) : new THREE.Vector3(P.home[0], 1.5, P.home[1]);
+}
+
+// 7 · Reward: coins fly to the finder and stack up
+{ const s = station('reward', ...P.reward, C.finder, '7 · Reward', '+15 points for the finder');
+  const coinGeo = new THREE.CylinderGeometry(.4, .4, .12, 32);
+  const stack = [0, 1, 2].map((i) => { const m = mesh(coinGeo, mat(C.coin, .9, { metalness: .6, roughness: .3 }), -.4, .36 + i * .14, 0, s.group); return m; });
+  const flyers = [0, 1, 2].map(() => { const m = mesh(coinGeo, mat(C.coin, 1.6, { metalness: .6, roughness: .3 }), 0, 0, 0, scene); m.visible = false; return m; });
+  const gift = new THREE.Group(); gift.position.set(.9, .3, .2); s.group.add(gift);
+  mesh(new THREE.BoxGeometry(.8, .6, .8), mat(C.help, .4), 0, .3, 0, gift);
+  mesh(new THREE.BoxGeometry(.14, .62, .82), mat(C.finder, .8), 0, .3, 0, gift);
+  const lid = mesh(new THREE.BoxGeometry(.88, .14, .88), mat(C.help, .5), 0, .67, 0, gift);
+  const plus = detail(s, '+15 points', -.4, 2.0, 0, 'big'), swap = detail(s, 'swap points for rewards', 1.4, 1.6, .3);
+  const code = detail(s, 'redeem: 6-character code by email, 24 h', 0, 3.1, 0);
+  const from = new THREE.Vector3(P.handover[0], 1.6, P.handover[1]);
+  s.update = (t, time, active) => {
+    flyers.forEach((f, i) => {
+      const k = active ? seg(t, .05 + i * .08, .3 + i * .08) : 0; f.visible = active && k > 0 && k < 1;
+      const to = L(s, -.4, .36 + i * .14, 0); f.position.lerpVectors(from, to, ease(k)); f.position.y += Math.sin(Math.PI * k) * 3; f.rotation.x = k * 8;
+    });
+    stack.forEach((c, i) => { c.visible = !active || t > .3 + i * .08; });
+    lid.position.y = .67 + (active ? ease(seg(t, .6, .75)) * .45 : 0); lid.rotation.z = active ? ease(seg(t, .6, .75)) * .5 : 0;
+    showAt(plus, active && t > .35); showAt(swap, active && t > .62); showAt(code, active && t > .72);
+  };
+}
+
+// Help desk: AI assistant, then a real admin
+{ const s = station('help', ...P.help, C.help, 'Help desk', 'AI assistant → real admin');
+  const bot = new THREE.Group(); bot.position.set(-.8, .3, 0); s.group.add(bot);
+  mesh(new THREE.BoxGeometry(.8, .7, .7), mat(C.help, .5), 0, .65, 0, bot);
+  [-.18, .18].forEach((x) => mesh(new THREE.SphereGeometry(.08, 12, 10), mat(0xffffff, 2), x, .72, .36, bot));
+  mesh(new THREE.CylinderGeometry(.02, .02, .3, 8), mat(C.steel), 0, 1.15, 0, bot);
+  const ant = mesh(new THREE.SphereGeometry(.07, 12, 10), mat(C.help, 2), 0, 1.32, 0, bot);
+  const admin = new THREE.Group(); admin.position.set(.9, .3, 0); s.group.add(admin);
+  mesh(new THREE.CapsuleGeometry(.28, .5, 6, 16), mat(C.owner, .3), 0, .6, 0, admin);
+  mesh(new THREE.SphereGeometry(.22, 16, 12), mat(0xe2e8f0, .1), 0, 1.25, 0, admin);
+  const headset = mesh(new THREE.TorusGeometry(.25, .03, 8, 24, Math.PI), mat(C.steel), 0, 1.27, 0, admin);
+  const b1 = detail(s, '🙋 “Where do I collect my phone?”', 0, 3.4, 0), b2 = detail(s, '🤖 AI assistant answers', -1.6, 2.3, 0);
+  const b3 = detail(s, 'not solved? → passed to a live admin', 1.5, 2.6, 0, 'ok');
+  s.update = (t, time, active) => {
+    ant.material.emissiveIntensity = active && t > .25 && t < .6 ? 2 + Math.sin(time * 10) * 1.5 : 1;
+    admin.position.y = .3 + (active && t > .65 ? Math.abs(Math.sin(time * 4)) * .1 : 0);
+    showAt(b1, active && t > .08); showAt(b2, active && t > .3); showAt(b3, active && t > .6);
+  };
+}
+
+// Safety: shield, blocked repeat post, blacklist, audit log
+{ const s = station('safety', ...P.safety, C.safe, 'Kept safe', 'checks behind every step');
+  const sh = new THREE.Shape(); sh.moveTo(0, .7); sh.quadraticCurveTo(.55, .6, .6, .45); sh.lineTo(.5, -.2); sh.quadraticCurveTo(.3, -.6, 0, -.8); sh.quadraticCurveTo(-.3, -.6, -.5, -.2); sh.lineTo(-.6, .45); sh.quadraticCurveTo(-.55, .6, 0, .7);
+  const shield = mesh(new THREE.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), mat(C.safe, .6), 0, 1.6, 0, s.group);
+  const x = mesh(new THREE.BoxGeometry(.6, .6, .03), mat(C.bad, 2.5), -1.5, 1.3, .4, s.group);
+  const d1 = detail(s, '✕ repeat post blocked', -1.6, 2.3, .4, 'bad'), d2 = detail(s, 'abusive accounts blacklisted · can appeal', 1.8, 2.6, 0);
+  const d3 = detail(s, 'every admin action written to an audit log', 0, 3.4, 0);
+  s.update = (t, time, active) => {
+    shield.rotation.y = active ? Math.sin(time * 1.5) * .5 : 0; x.visible = active && t > .1 && t < .6; x.rotation.z = Math.PI / 4;
+    showAt(d1, active && t > .1); showAt(d2, active && t > .35); showAt(d3, active && t > .6);
+  };
+}
+function L(s, x, y, z) { return s.group.localToWorld(new THREE.Vector3(x, y, z)); }
+
+// ---------- route: post → match → alert → claim → approve → handover → home ----------
+const ROUTE = ['post', 'match', 'alert', 'claim', 'approve', 'handover', 'home'];
+const routePts = ROUTE.map((k) => new THREE.Vector3(P[k][0], .08, P[k][1]));
+const route = new THREE.CatmullRomCurve3(routePts, false, 'centripetal');
+mesh(new THREE.TubeGeometry(route, 300, .05, 8, false), mat(C.steel, .3), 0, 0, 0, scene);
+const TUBE_SEG = 300, TUBE_RAD = 8;
+const progressTube = mesh(new THREE.TubeGeometry(route, TUBE_SEG, .12, TUBE_RAD, false), mat(C.app, 2.2), 0, 0, 0, scene);
+const routeLens = route.getLengths(1000), routeTotal = routeLens[1000];
+const arcFrac = (u) => routeLens[Math.round(clamp01(u) * 1000)] / routeTotal;        // curve param → arc-length fraction
+const uOf = (k) => ROUTE.indexOf(k) / (ROUTE.length - 1);
+function setRouteDraw(f) { progressTube.geometry.setDrawRange(0, Math.floor(clamp01(f) * TUBE_SEG) * TUBE_RAD * 6); }
+let routeProgress = 0, routeTarget = 0; setRouteDraw(0);
+// coin path handover → reward (dashed)
+{ const a = new THREE.Vector3(P.handover[0], .08, P.handover[1]), b = new THREE.Vector3(P.reward[0], .08, P.reward[1]);
+  for (let i = 1; i < 12; i++) { const p = a.clone().lerp(b, i / 12); mesh(new THREE.SphereGeometry(.06, 8, 6), mat(C.coin, 1.2), p.x, .12, p.z, scene); } }
+
+// ---------- the item token: a phone on a tag ----------
+const token = new THREE.Group(); scene.add(token);
+mesh(new THREE.BoxGeometry(.75, .5, .06), mat(C.paper, .35), 0, 0, 0, token);
+mesh(new THREE.BoxGeometry(.24, .4, .07), mat(0x0f172a), 0, 0, .01, token);
+mesh(new THREE.PlaneGeometry(.18, .3), mat(C.app, 2), 0, .01, .05, token);
+
+// ---------- steps ----------
+const STATUS = ['reported', 'matched', 'claimed', 'approved', 'returned', 'rewarded'];
+const STEPS = [
+  { key: 'overview', role: 'Overview', who: 'Everyone', color: C.app, title: 'A found phone goes home in six steps',
+    cam: [[0, 28, 30], [1, 0, 0]], route: 0, status: 0, dur: 9,
+    text: 'Lost and Found is a website where people report things they found or lost. It matches the two, checks that a claim is real, and arranges the handover. People who hand things in earn points.',
+    flow: ['Back lane: the finder', 'Middle lane: the app and the admin team', 'Front lane: the owner', 'Off to the sides: the help desk and the safety checks'],
+    code: [] },
+  { key: 'post', role: '1 · Post it', who: 'Finder', color: C.finder, title: 'Someone finds a phone and posts it',
+    route: 0, status: 1, dur: 9,
+    text: 'The finder signs in and reports a found item: a photo, a short description, the category, where it was found and when. The photo is saved with the post.',
+    flow: ['Take or upload a photo', 'Say where and when it was found', 'Post it as a found item'],
+    code: ['ItemController::store'] },
+  { key: 'match', role: '2 · Check & match', who: 'The app (automatic)', color: C.app, title: 'The app checks the post and looks for the owner',
+    route: uOf('match'), status: 2, dur: 11,
+    text: 'Before the post is saved, the app makes sure the poster is not blocked and the post is not a repeat. Then it compares the item with lost reports from the last three months: same category, similar place, close date. Matches scoring 50 out of 100 or more are kept, best five first.',
+    flow: ['Not a repeat post, poster not blocked', 'Compare with lost reports (last 3 months)', 'Score: category, name, place, date', 'Keep matches at 50+ (High at 80+)'],
+    code: ['SimpleDuplicateBlocker::shouldBlockItem', 'BlacklistService::isBlacklistedForItems', 'ItemMatchingService::findMatches'],
+    note: 'The match score here is illustrative. Matching also runs the other way: a new lost report is compared with found items.' },
+  { key: 'alert', role: '3 · Owner alerted', who: 'Owner', color: C.owner, title: 'The owner gets a “this may be yours” alert',
+    route: uOf('alert'), status: 2, dur: 9,
+    text: 'The owner had already reported the phone as lost, so both people get a notification that the two posts may match. Anyone can also find the item with search.',
+    flow: ['Notification to the owner and the finder', 'Owner opens the found item'],
+    code: ['ItemMatchingService::notifyMatches', 'NotificationController'] },
+  { key: 'claim', role: '4 · Claim it', who: 'Owner', color: C.owner, title: 'The owner claims it, with proof',
+    route: uOf('claim'), status: 3, dur: 10,
+    text: 'The owner explains why the item is theirs and can add photos as proof. A person cannot claim their own post, and an item can only have one active claim at a time. The claim waits for an admin.',
+    flow: ['Describe what makes it theirs', 'Add proof photos (optional)', 'Claim saved as pending'],
+    code: ['ItemController::submitClaim'] },
+  { key: 'approve', role: '5 · Approve', who: 'Admin', color: C.app, title: 'An admin checks the proof and approves',
+    route: uOf('approve'), status: 4, dur: 11,
+    text: 'An admin reads the claim and approves or rejects it. On approval the app creates a one-off code that works for 7 days, and emails the owner a QR code for it.',
+    flow: ['Admin reviews the claim', 'Approve → verification code (valid 7 days)', 'QR code emailed to the owner'],
+    code: ['ClaimVerificationController::approve'] },
+  { key: 'handover', role: '6 · Hand over', who: 'Admin + owner', color: C.app, title: 'At the counter: scan, confirm, hand back',
+    route: uOf('handover'), status: 5, dur: 11,
+    text: 'The owner shows the QR code at the counter. The admin scans it, confirms with their own password, and hands the phone back. The claim is marked verified and both people are told.',
+    flow: ['Scan the QR code', 'Admin confirms with their password', 'Claim verified, item returned'],
+    code: ['ClaimVerificationController::processVerification'] },
+  { key: 'reward', role: '7 · Reward', who: 'Finder', color: C.finder, title: 'The finder earns 15 points',
+    route: 1, status: 6, dur: 10,
+    text: 'Handing something in pays: the finder gets 15 points when the handover is verified. Points can be swapped for rewards. To redeem, the points are held and a 6-character code is emailed; if it is not used within 24 hours the points come back.',
+    flow: ['+15 points to the finder', 'Pick a reward', 'Confirm with the emailed code (24 h)'],
+    code: ['ClaimVerificationController::processVerification', 'RewardController'] },
+  { key: 'help', role: 'Help desk', who: 'Anyone', color: C.help, title: 'Stuck? Ask the assistant, then a person',
+    route: 1, status: 6, dur: 10,
+    text: 'An AI chat assistant (Google Gemini) answers questions about the site. If it cannot help, or the person seems frustrated, the chat is handed to a live admin.',
+    flow: ['Ask the AI assistant', 'Not solved → hand over to a live admin', 'Admins set when they are available'],
+    code: ['ChatbotController', 'GeminiService', 'LiveChatService::escalateFromChatbot'] },
+  { key: 'safety', role: 'Kept safe', who: 'The app + admins', color: C.safe, title: 'Checks behind every step',
+    route: 1, status: 6, dur: 10,
+    text: 'Repeat posts are blocked. Accounts that abuse the site can be blacklisted, and they can appeal. Admin actions are written to an audit log that can be exported.',
+    flow: ['Repeat posts blocked', 'Blacklist, with appeals', 'Audit log (CSV / PDF export)'],
+    code: ['SimpleDuplicateBlocker', 'BlacklistService', 'AuditLogController'] },
+  { key: 'end', role: 'Recap', who: 'Everyone', color: C.app, title: 'Found → matched → claimed → approved → returned → rewarded',
+    cam: [[-4, 30, 30], [1, 0, 0]], route: 1, status: 6, dur: 9,
+    text: 'One item, three people, six steps. The finder posts, the app matches, the owner claims, an admin approves and hands it over, and the finder is rewarded.',
+    flow: ['Finder posts', 'App matches and alerts', 'Owner claims', 'Admin approves and hands over', 'Finder earns points'],
+    code: [], note: 'The developer handbook (docs/handbook) traces each step through the code.' },
+];
+
+function stationCam(sKey) {
+  const p = (stations[sKey] ? stations[sKey].group.position : new THREE.Vector3()).clone();
+  if (sKey === 'handover') p.z = (P.handover[1] + P.home[1]) / 2;   // frame the counter and the owner's spot
+  const toward = sKey === 'safety' ? new THREE.Vector3(.1, 0, 1) : new THREE.Vector3(.12, 0, 1);
+  return [p.clone().addScaledVector(toward.normalize(), 12).add(new THREE.Vector3(0, 8, 0)), p.clone().add(new THREE.Vector3(0, 1.6, 0))];
+}
+
+// ---------- UI ----------
+const panel = document.getElementById('panel');
+const dotsEl = document.getElementById('dots');
+const playBtn = document.getElementById('play');
+const dots = STEPS.map((st, i) => {
+  const b = document.createElement('button'); b.textContent = st.role.replace(/^\d+ · /, '');
+  b.title = st.role; b.innerHTML += '<span class="bar"></span>';
+  b.addEventListener('click', () => go(i)); dotsEl.appendChild(b); return b;
+});
+const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function renderPanel(st) {
+  document.documentElement.style.setProperty('--role', hex(st.color));
+  panel.innerHTML = `
+    <div class="kicker">Step ${cur + 1} / ${STEPS.length} · <b>${esc(st.role)}</b></div>
+    <h1>${esc(st.title)}</h1>
+    <div class="who">${esc(st.who)}</div>
+    <p>${esc(st.text)}</p>
+    <ol>${st.flow.map((f) => `<li>${esc(f)}</li>`).join('')}</ol>
+    <h2>The item's status</h2>
+    <div class="status">${STATUS.map((s, i) => `<span class="p${i < st.status ? ' on' : ''}">${s}</span>`).join('›')}</div>
+    ${st.code.length ? `<h2>Under the hood (for developers)</h2><div class="chips">${st.code.map((f) => `<span class="chip">${esc(f)}</span>`).join('')}</div>` : ''}
+    ${st.note ? `<div class="note">${esc(st.note)}</div>` : ''}`;
+  dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+}
+
+// ---------- state & transitions ----------
+let cur = -1, stepTime = 0, playing = !REDUCE, userMoved = false;
+let camFrom = null, camTo = null, camT = 1;
+let tokenFrom = new THREE.Vector3(), tokenT = 1, tokenWasVisible = false;
+const tmpA = new THREE.Vector3();
+controls.addEventListener('start', () => { userMoved = true; });
+
+function go(i) {
+  i = (i + STEPS.length) % STEPS.length;
+  cur = i; stepTime = 0; userMoved = false;
+  const st = STEPS[cur];
+  const [pos, tgt] = st.cam ? st.cam.map((a) => new THREE.Vector3(...a)) : stationCam(st.key);
+  camFrom = [camera.position.clone(), controls.target.clone()]; camTo = [pos, tgt]; camT = REDUCE ? 1 : 0;
+  if (REDUCE) { camera.position.copy(pos); controls.target.copy(tgt); }
+  tokenFrom.copy(token.position); tokenWasVisible = token.visible; tokenT = 0;
+  routeTarget = arcFrac(st.route);
+  const overview = st.key === 'overview' || st.key === 'end';
+  Object.values(stations).forEach((s) => {
+    s.lbl.classList.toggle('dim', !(s.key === st.key || overview));
+    s.details.forEach((d) => d.classList.remove('show'));
+  });
+  homeLbl.classList.toggle('dim', !(overview || st.key === 'handover' || st.key === 'reward'));
+  renderPanel(st);
+}
+
+function tokenTarget(st, t) {
+  if (st.key === 'reward' || st.key === 'end') return new THREE.Vector3(P.home[0], 1.5, P.home[1]);
+  const s = stations[st.key];
+  return s && s.tokenAt ? s.tokenAt(t) : null;
+}
+
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? '❚❚' : '▶︎'; };
+playBtn.textContent = playing ? '❚❚' : '▶︎';
+addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  else if (e.key === 'ArrowLeft') go(cur - 1);
+  else if (e.key === ' ') { e.preventDefault(); playBtn.click(); }
+});
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h); labelRenderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h);
+  camera.aspect = w / h;
+  const panelW = w > 820 ? 400 + 16 : 0;
+  if (panelW) camera.setViewOffset(w, h, -panelW / 2, 0, w, h); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+let time = 0;
+function tick(dt) {
+  time += REDUCE ? 0 : dt;
+  const st = STEPS[cur];
+  if (playing) stepTime += dt;
+  const t = REDUCE ? 1 : clamp01(stepTime / st.dur);
+  dots[cur].querySelector('.bar').style.width = (t * 100) + '%';
+  dots.forEach((d, i) => { if (i !== cur) d.querySelector('.bar').style.width = '0'; });
+  if (playing && stepTime >= st.dur + .6) go(cur + 1);
+
+  if (camT < 1 && !userMoved) {
+    camT = Math.min(1, camT + dt / 1.8); const e = ease(camT);
+    camera.position.lerpVectors(camFrom[0], camTo[0], e);
+    controls.target.lerpVectors(camFrom[1], camTo[1], e);
+  }
+  controls.update();
+
+  Object.values(stations).forEach((s) => {
+    const active = s.key === st.key;
+    s.update(active ? t : 0, time, active);
+    s.edge.material.emissiveIntensity = active ? 2.2 + Math.sin(time * 4) * .5 : 1.0;
+  });
+  const homeOn = (st.key === 'handover' && t > .6) || st.key === 'reward' || st.key === 'end';
+  homeEdge.material.emissiveIntensity = homeOn ? 2.2 + Math.sin(time * 4) * .5 : 1.0;
+
+  if (st.key === 'handover') routeTarget = arcFrac(uOf('handover') + ease(seg(t, .6, .85)) * (1 - uOf('handover')));
+  routeProgress += (routeTarget - routeProgress) * Math.min(1, dt * 3);
+  if (REDUCE) routeProgress = routeTarget;
+  setRouteDraw(routeProgress);
+
+  const target = tokenTarget(st, t);
+  if (target) {
+    tokenT = Math.min(1, tokenT + dt / 1.4);
+    if (!tokenWasVisible || REDUCE) { token.position.copy(target); token.scale.setScalar(ease(Math.min(1, tokenT * 2)) || .001); }
+    else { const e = ease(tokenT); tmpA.lerpVectors(tokenFrom, target, e); tmpA.y += Math.sin(Math.PI * e) * 2.2 * (tokenT < 1 ? 1 : 0); token.position.copy(tmpA); token.scale.setScalar(1); }
+    // during the handover the token walks down to the owner's spot
+    if (st.key === 'handover' && t >= .6 && tokenT >= 1) { const k = ease(seg(t, .6, .85)); token.position.lerpVectors(stations.handover.tokenAt(0), target, k); }
+    token.visible = true;
+    token.lookAt(camera.position);
+    token.position.y += Math.sin(time * 2.2) * .04;
+  } else token.visible = false;
+}
+function frame() {
+  tick(Math.min(clock.getDelta(), .05));
+  composer.render(); labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+// For inspection: open workflow.html#3:5 to jump to step 3 at 5 seconds, paused.
+window.lfDebug = {
+  at(i, seconds) {
+    go(i); playing = true;
+    for (let k = 0; k < seconds * 30; k++) { tick(1 / 30); if (stepTime >= STEPS[cur].dur) stepTime = STEPS[cur].dur - .01; }
+    playing = false; playBtn.textContent = '▶︎'; composer.render(); labelRenderer.render(scene, camera); clock.getDelta();
+  },
+};
+go(0);
+const m = location.hash.match(/^#(\d+):([\d.]+)$/);
+if (m) window.lfDebug.at(+m[1], +m[2]);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

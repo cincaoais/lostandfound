@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 648" width="1000" height="648" role="img" aria-labelledby="t d">
+<title id="t">How Lost and Found works</title>
+<desc id="d">A found item goes back to its owner in six steps across three lanes: the finder, the app and admin team, and the owner. 1 The finder posts the item with a photo, place and date. 2 The app blocks spam and repeat posts and compares the item with lost reports. 3 The owner gets a match alert. 4 The owner claims it with proof. 5 An admin approves and emails the owner a QR code valid for 7 days. 6 At the counter the admin scans the QR code and hands the item back. 7 The finder earns 15 points to swap for rewards.</desc>
+<defs>
+<radialGradient id="bg" cx="40%" cy="40%" r="80%"><stop offset="0" stop-color="#101a33"/><stop offset="1" stop-color="#070b16"/></radialGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#64748b"/></marker>
+</defs>
+<style>
+text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e2e8f0}
+.muted{fill:#94a3b8}.dim{fill:#64748b}
+.name{font-size:13.5px;font-weight:700}.sub{font-size:10.5px;fill:#94a3b8}
+.lane{font-size:10px;font-weight:700;letter-spacing:.12em}
+.cap{font-size:15px}
+.flow{stroke-dasharray:2 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<rect width="1000" height="648" rx="16" fill="url(#bg)"/>
+<rect x=".5" y=".5" width="999" height="647" rx="16" fill="none" stroke="#1e293b"/>
+<text x="28" y="44" style="font-size:22px;font-weight:800">Lost and Found<tspan class="muted" style="font-weight:500"> · how it works</tspan></text>
+<text x="28" y="66" class="muted" style="font-size:12.5px">A found phone goes back to its owner in six steps, and the finder is rewarded for handing it in.</text>
+<text x="972" y="44" text-anchor="end" class="dim" style="font-size:11px">3D walkthrough: <tspan style="font-family:ui-monospace,Consolas,monospace">docs/workflow.html</tspan></text>
+<rect x="20" y="88" width="960" height="120" rx="12" fill="#fbbf24" fill-opacity=".045" stroke="#fbbf24" stroke-opacity=".22"/>
+<text x="36" y="105" class="lane" style="fill:#fbbf24">FINDER<tspan class="dim" style="font-weight:400;letter-spacing:0"> · the person who found it</tspan></text>
+<rect x="20" y="220" width="960" height="120" rx="12" fill="#38bdf8" fill-opacity=".045" stroke="#38bdf8" stroke-opacity=".22"/>
+<text x="36" y="237" class="lane" style="fill:#38bdf8">THE APP &amp; ADMIN TEAM</text>
+<rect x="20" y="352" width="960" height="120" rx="12" fill="#34d399" fill-opacity=".045" stroke="#34d399" stroke-opacity=".22"/>
+<text x="36" y="369" class="lane" style="fill:#34d399">OWNER<tspan class="dim" style="font-weight:400;letter-spacing:0"> · the person who lost it</tspan></text>
+<path d="M130 136 L255 268 L380 400 L505 400 L630 268 L755 268 L755 400" fill="none" stroke="#475569" stroke-width="2" stroke-opacity=".8" class="flow"/>
+<path d="M130 136 L255 268 L380 400 L505 400 L630 268 L755 268 L755 400" fill="none" stroke="#38bdf8" stroke-width="4" stroke-opacity=".45" stroke-linecap="round" stroke-dasharray="927.4 927.4" filter="url(#soft)"><animate attributeName="stroke-dashoffset" dur="18s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.0222;0.1111;0.1611;0.25;0.3;0.3889;0.4389;0.5278;0.5778;0.6667;0.7167;0.8056;0.8444;0.9583;1" values="927.4;927.4;927.4;745.6;745.6;563.8;563.8;438.8;438.8;257;257;132;132;0;0;0"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.9583;0.975;0.9989;1" values="1;1;0;0;1"/></path>
+<line x1="773" y1="249" x2="860" y2="157" stroke="#fbbf24" stroke-width="2" stroke-opacity=".55" class="flow" marker-end="url(#arr)"/>
+<text x="807.5" y="196" text-anchor="end" class="dim" style="font-size:10px;font-style:italic">points go to the finder</text>
+<circle cx="755" cy="400" r="24" fill="#0d1426" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="755" cy="400" r="24" fill="none" stroke="#34d399" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8389;0.85;0.9111;0.9639;0.975;1" values="0;0;0.8;0.25;0.25;0;0"/></circle>
+<text x="755" y="444" text-anchor="middle" class="name">Back home</text>
+<text x="755" y="458" text-anchor="middle" class="sub">with its owner</text>
+<circle cx="130" cy="136" r="27" fill="none" stroke="#fbbf24" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.0139;0.025;0.1111;0.1306;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="130" cy="136" r="27" fill="#0d1426" stroke="#fbbf24" stroke-width="2.5"/>
+<circle cx="130" cy="136" r="25" fill="#fbbf24" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.0222;0.0389;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="130" y="141.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#fbbf24">1</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.1111;0.1222;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="150" cy="155" r="7.5" fill="#22c55e"/><path d="M146.5 155 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="110" y="180" text-anchor="middle" class="name">Post it</text>
+<text x="110" y="194" text-anchor="middle" class="sub">photo · place · date</text>
+<circle cx="255" cy="268" r="27" fill="none" stroke="#38bdf8" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.1528;0.1639;0.25;0.2694;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="255" cy="268" r="27" fill="#0d1426" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="255" cy="268" r="25" fill="#38bdf8" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.1611;0.1778;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="255" y="273.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#38bdf8">2</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.25;0.2611;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="275" cy="287" r="7.5" fill="#22c55e"/><path d="M271.5 287 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="215" y="260" text-anchor="end" class="name">Check &amp; match</text>
+<text x="215" y="274" text-anchor="end" class="sub">automatic</text>
+<text x="215" y="287" text-anchor="end" class="sub">spam check · match score</text>
+<circle cx="380" cy="400" r="27" fill="none" stroke="#34d399" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.2917;0.3028;0.3889;0.4083;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="380" cy="400" r="27" fill="#0d1426" stroke="#34d399" stroke-width="2.5"/>
+<circle cx="380" cy="400" r="25" fill="#34d399" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.3;0.3167;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="380" y="405.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#34d399">3</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.3889;0.4;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="400" cy="419" r="7.5" fill="#22c55e"/><path d="M396.5 419 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="380" y="444" text-anchor="middle" class="name">Owner alerted</text>
+<text x="380" y="458" text-anchor="middle" class="sub">“this may be yours”</text>
+<circle cx="505" cy="400" r="27" fill="none" stroke="#34d399" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.4306;0.4417;0.5278;0.5472;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="505" cy="400" r="27" fill="#0d1426" stroke="#34d399" stroke-width="2.5"/>
+<circle cx="505" cy="400" r="25" fill="#34d399" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.4389;0.4556;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="505" y="405.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#34d399">4</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.5278;0.5389;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="525" cy="419" r="7.5" fill="#22c55e"/><path d="M521.5 419 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="505" y="444" text-anchor="middle" class="name">Claim it</text>
+<text x="505" y="458" text-anchor="middle" class="sub">proof it is theirs</text>
+<circle cx="630" cy="268" r="27" fill="none" stroke="#38bdf8" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.5694;0.5806;0.6667;0.6861;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="630" cy="268" r="27" fill="#0d1426" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="630" cy="268" r="25" fill="#38bdf8" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.5778;0.5944;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="630" y="273.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#38bdf8">5</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.6667;0.6778;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="650" cy="287" r="7.5" fill="#22c55e"/><path d="M646.5 287 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="652" y="312" text-anchor="middle" class="name">Approve</text>
+<text x="652" y="326" text-anchor="middle" class="sub">QR code by email</text>
+<circle cx="755" cy="268" r="27" fill="none" stroke="#38bdf8" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.7083;0.7194;0.8056;0.825;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="755" cy="268" r="27" fill="#0d1426" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="755" cy="268" r="25" fill="#38bdf8" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.7167;0.7333;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="755" y="273.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#38bdf8">6</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8056;0.8167;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="775" cy="287" r="7.5" fill="#22c55e"/><path d="M771.5 287 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="793" y="264" text-anchor="start" class="name">Hand over</text>
+<text x="793" y="278" text-anchor="start" class="sub">scan the QR at the counter</text>
+<circle cx="880" cy="136" r="27" fill="none" stroke="#fbbf24" stroke-width="9" opacity="0" filter="url(#glow)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8472;0.8583;0.95;0.9694;1" values="0;0;0.8;0.8;0;0"/></circle>
+<circle cx="880" cy="136" r="27" fill="#0d1426" stroke="#fbbf24" stroke-width="2.5"/>
+<circle cx="880" cy="136" r="25" fill="#fbbf24" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8556;0.8722;0.9639;0.975;1" values="0;0;0.16;0.16;0;0"/></circle>
+<text x="880" y="141.5" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#fbbf24">7</text>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.95;0.9611;0.9639;0.975;1" values="0;0;1;1;0;0"/><circle cx="900" cy="155" r="7.5" fill="#22c55e"/><path d="M896.5 155 l2.4 2.6 l4.6 -5" fill="none" stroke="#052e16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="895" y="180" text-anchor="middle" class="name">Reward</text>
+<text x="895" y="194" text-anchor="middle" class="sub">+15 points</text>
+<circle cx="255" cy="268" r="36" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="40 186" opacity="0"><animateTransform attributeName="transform" type="rotate" from="0 255 268" to="360 255 268" dur="1s" repeatCount="indefinite"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.1556;0.1667;0.2444;0.2556;1" values="0;0;0.9;0.9;0;0"/></circle>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.2;0.2111;0.3889;0.4056;1" values="0;0;1;1;0;0"/><rect x="293" y="228" width="92" height="20" rx="10" fill="#082f49" stroke="#38bdf8"/><text x="339" y="242" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#bae6fd">High match ✓</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.2889;0.3;0.4;0.4111;1" values="0;0;1;1;0;0"/><g><animateTransform attributeName="transform" type="rotate" dur="18s" repeatCount="indefinite" keyTimes="0;0.3;0.3083;0.3161;0.3239;0.3317;0.3394;0.3472;1" values="0 408 360;0 408 360;-20 408 360;16 408 360;-12 408 360;9 408 360;-5 408 360;0 408 360;0 408 360"/><path d="M400 374 q0 -14 8 -14 q8 0 8 14 l2 3 h-20 z" fill="#34d399"/><circle cx="408" cy="379" r="2.6" fill="#34d399"/></g><circle cx="416" cy="361" r="4" fill="#ef4444"/></g>
+<g opacity="0" transform="rotate(-8 541 366)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.45;0.4611;0.5778;0.5944;1" values="0;0;1;1;0;0"/><rect x="531" y="358" width="20" height="16" rx="2" fill="#0d1426" stroke="#34d399"/><path d="M534 371 l5 -6 l4 4 l3 -3 l3 5 z" fill="#34d399" fill-opacity=".7"/></g>
+<g opacity="0" transform="rotate(8 553 370)"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.4639;0.475;0.5778;0.5944;1" values="0;0;1;1;0;0"/><rect x="543" y="362" width="20" height="16" rx="2" fill="#0d1426" stroke="#34d399"/><path d="M546 375 l5 -6 l4 4 l3 -3 l3 5 z" fill="#34d399" fill-opacity=".7"/></g>
+<g opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.6111;0.6222;0.9639;0.975;1" values="0;0;1;1;0;0"/><rect x="653" y="223" width="29.8" height="29.8" rx="3" fill="#f1f5f9"/><rect x="656" y="226" width="3.4" height="3.4" fill="#0f172a"/><rect x="659.4" y="226" width="3.4" height="3.4" fill="#0f172a"/><rect x="662.8" y="226" width="3.4" height="3.4" fill="#0f172a"/><rect x="669.6" y="226" width="3.4" height="3.4" fill="#0f172a"/><rect x="673" y="226" width="3.4" height="3.4" fill="#0f172a"/><rect x="676.4" y="226" width="3.4" height="3.4" fill="#0f172a"/><rect x="656" y="229.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="662.8" y="229.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="669.6" y="229.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="676.4" y="229.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="656" y="232.8" width="3.4" height="3.4" fill="#0f172a"/><rect x="659.4" y="232.8" width="3.4" height="3.4" fill="#0f172a"/><rect x="662.8" y="232.8" width="3.4" height="3.4" fill="#0f172a"/><rect x="669.6" y="232.8" width="3.4" height="3.4" fill="#0f172a"/><rect x="673" y="232.8" width="3.4" height="3.4" fill="#0f172a"/><rect x="676.4" y="232.8" width="3.4" height="3.4" fill="#0f172a"/><rect x="666.2" y="236.2" width="3.4" height="3.4" fill="#0f172a"/><rect x="656" y="239.6" width="3.4" height="3.4" fill="#0f172a"/><rect x="659.4" y="239.6" width="3.4" height="3.4" fill="#0f172a"/><rect x="666.2" y="239.6" width="3.4" height="3.4" fill="#0f172a"/><rect x="673" y="239.6" width="3.4" height="3.4" fill="#0f172a"/><rect x="676.4" y="239.6" width="3.4" height="3.4" fill="#0f172a"/><rect x="659.4" y="243" width="3.4" height="3.4" fill="#0f172a"/><rect x="662.8" y="243" width="3.4" height="3.4" fill="#0f172a"/><rect x="669.6" y="243" width="3.4" height="3.4" fill="#0f172a"/><rect x="673" y="243" width="3.4" height="3.4" fill="#0f172a"/><rect x="656" y="246.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="662.8" y="246.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="666.2" y="246.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="669.6" y="246.4" width="3.4" height="3.4" fill="#0f172a"/><rect x="676.4" y="246.4" width="3.4" height="3.4" fill="#0f172a"/></g>
+<text x="688" y="242" class="sub" opacity="0" style="fill:#cbd5e1"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.6167;0.6278;0.8056;0.8222;1" values="0;0;1;1;0;0"/>valid 7 days</text>
+<rect x="733" y="266" width="44" height="3" rx="1.5" fill="#ef4444" opacity="0" filter="url(#soft)"><animateTransform attributeName="transform" type="translate" values="0 -18;0 18;0 -18" dur="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.7139;0.725;0.7944;0.8056;1" values="0;0;0.9;0.9;0;0"/></rect>
+<g opacity="0">
+<animateMotion dur="18s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.0222;0.1111;0.1611;0.25;0.3;0.3889;0.4389;0.5278;0.5778;0.6667;0.7167;0.8056;0.8444;0.9583;1" keyPoints="0;0;0;0.196;0.196;0.3921;0.3921;0.5268;0.5268;0.7229;0.7229;0.8577;0.8577;1;1;1" path="M130 136 L255 268 L380 400 L505 400 L630 268 L755 268 L755 400"/>
+<animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.0167;0.0333;0.9583;0.975;1" values="0;0;1;1;0;0"/>
+<g transform="translate(-16 -11)" filter="url(#soft)"><rect width="32" height="22" rx="5" fill="#f1f5f9"/><rect x="11" y="3" width="10" height="16" rx="2" fill="#0f172a"/><rect x="12.5" y="5" width="7" height="10" rx="1" fill="#38bdf8"/></g>
+</g>
+<g opacity="0"><animateMotion dur="18s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.8056;0.8556;1" keyPoints="0;0;1;1" path="M755 268 L880 136"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8028;0.8111;0.8722;0.8889;1" values="0;0;1;1;0;0"/><circle r="9" fill="#fbbf24" filter="url(#soft)"/><text y="4" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#422006">★</text></g>
+<text x="910" y="124" style="font-size:15px;font-weight:800;fill:#fbbf24" opacity="0"><animateTransform attributeName="transform" type="translate" dur="18s" repeatCount="indefinite" keyTimes="0;0.8667;0.9444;1" values="0 8;0 8;0 -8;0 -8"/><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8667;0.8833;0.9639;0.975;1" values="0;0;1;1;0;0"/>+15</text>
+<text x="36" y="503" class="muted" style="font-size:11.5px">The item's status:</text>
+<rect x="140" y="488" width="74.8" height="22" rx="11" fill="#111a2e" stroke="#334155"/>
+<rect x="140" y="488" width="74.8" height="22" rx="11" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.0556;0.0639;0.9639;0.975;1" values="0;0;1;1;0;0"/></rect>
+<text x="177.4" y="503" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">reported</text>
+<text x="222.8" y="503" text-anchor="middle" class="dim" style="font-size:11px">›</text>
+<rect x="230.8" y="488" width="68.2" height="22" rx="11" fill="#111a2e" stroke="#334155"/>
+<rect x="230.8" y="488" width="68.2" height="22" rx="11" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.2111;0.2194;0.9639;0.975;1" values="0;0;1;1;0;0"/></rect>
+<text x="264.9" y="503" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">matched</text>
+<text x="307" y="503" text-anchor="middle" class="dim" style="font-size:11px">›</text>
+<rect x="315" y="488" width="68.2" height="22" rx="11" fill="#111a2e" stroke="#334155"/>
+<rect x="315" y="488" width="68.2" height="22" rx="11" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.4722;0.4806;0.9639;0.975;1" values="0;0;1;1;0;0"/></rect>
+<text x="349.1" y="503" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">claimed</text>
+<text x="391.2" y="503" text-anchor="middle" class="dim" style="font-size:11px">›</text>
+<rect x="399.2" y="488" width="74.8" height="22" rx="11" fill="#111a2e" stroke="#334155"/>
+<rect x="399.2" y="488" width="74.8" height="22" rx="11" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.6111;0.6194;0.9639;0.975;1" values="0;0;1;1;0;0"/></rect>
+<text x="436.6" y="503" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">approved</text>
+<text x="482" y="503" text-anchor="middle" class="dim" style="font-size:11px">›</text>
+<rect x="490" y="488" width="74.8" height="22" rx="11" fill="#111a2e" stroke="#334155"/>
+<rect x="490" y="488" width="74.8" height="22" rx="11" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.85;0.8583;0.9639;0.975;1" values="0;0;1;1;0;0"/></rect>
+<text x="527.4" y="503" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">returned</text>
+<text x="572.8" y="503" text-anchor="middle" class="dim" style="font-size:11px">›</text>
+<rect x="580.8" y="488" width="74.8" height="22" rx="11" fill="#111a2e" stroke="#334155"/>
+<rect x="580.8" y="488" width="74.8" height="22" rx="11" fill="#22c55e" fill-opacity=".22" stroke="#22c55e" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8722;0.8806;0.9639;0.975;1" values="0;0;1;1;0;0"/></rect>
+<text x="618.2" y="503" text-anchor="middle" style="font-size:11px;fill:#cbd5e1">rewarded</text>
+<rect x="20" y="516" width="960" height="40" rx="10" fill="#0d1426" stroke="#1e293b"/>
+<text x="40" y="543" class="cap" opacity="1"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.1389;0.1472;0.9889;1" values="1;1;0;0;1"/><tspan style="font-weight:800;fill:#fbbf24">1</tspan><tspan dx="10">Someone finds a phone and posts it on the site: a photo, where it was found, and when.</tspan></text>
+<text x="40" y="543" class="cap" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.1389;0.1472;0.2778;0.2861;1" values="0;0;1;1;0;0"/><tspan style="font-weight:800;fill:#38bdf8">2</tspan><tspan dx="10">The app blocks spam and repeat posts, then compares the item with lost reports by type, place and date.</tspan></text>
+<text x="40" y="543" class="cap" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.2778;0.2861;0.4167;0.425;1" values="0;0;1;1;0;0"/><tspan style="font-weight:800;fill:#34d399">3</tspan><tspan dx="10">The owner had reported the phone as lost, so they get an alert: “a found item may match yours”.</tspan></text>
+<text x="40" y="543" class="cap" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.4167;0.425;0.5556;0.5639;1" values="0;0;1;1;0;0"/><tspan style="font-weight:800;fill:#34d399">4</tspan><tspan dx="10">The owner claims it and explains why it is theirs, adding photos as proof if they have them.</tspan></text>
+<text x="40" y="543" class="cap" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.5556;0.5639;0.6944;0.7028;1" values="0;0;1;1;0;0"/><tspan style="font-weight:800;fill:#38bdf8">5</tspan><tspan dx="10">An admin checks the proof and approves. The owner is emailed a QR code that works for 7 days.</tspan></text>
+<text x="40" y="543" class="cap" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.6944;0.7028;0.8333;0.8417;1" values="0;0;1;1;0;0"/><tspan style="font-weight:800;fill:#38bdf8">6</tspan><tspan dx="10">At the counter, the admin scans the owner’s QR code, confirms, and hands the phone back.</tspan></text>
+<text x="40" y="543" class="cap" opacity="0"><animate attributeName="opacity" dur="18s" repeatCount="indefinite" keyTimes="0;0.8333;0.8417;0.9667;0.975;1" values="0;0;1;1;0;0"/><tspan style="font-weight:800;fill:#fbbf24">7</tspan><tspan dx="10">The finder earns 15 points for handing it in, and can swap points for rewards.</tspan></text>
+<rect x="20" y="572" width="312" height="60" rx="10" fill="#0d1426" stroke="#38bdf8" stroke-opacity=".45"/>
+<circle cx="36" cy="590" r="4" fill="#38bdf8"/>
+<text x="48" y="594" style="font-size:12.5px;font-weight:700;fill:#38bdf8">Need help?</text>
+<text x="36" y="611" style="font-size:10.8px;fill:#cbd5e1">An AI chat assistant answers questions and hands</text>
+<text x="36" y="625" style="font-size:10.8px;fill:#cbd5e1">you over to a real admin when it cannot help.</text>
+<rect x="344" y="572" width="312" height="60" rx="10" fill="#0d1426" stroke="#34d399" stroke-opacity=".45"/>
+<circle cx="360" cy="590" r="4" fill="#34d399"/>
+<text x="372" y="594" style="font-size:12.5px;font-weight:700;fill:#34d399">Lost something?</text>
+<text x="360" y="611" style="font-size:10.8px;fill:#cbd5e1">Report it the same way. Every new found item is</text>
+<text x="360" y="625" style="font-size:10.8px;fill:#cbd5e1">compared with your report, and you are alerted.</text>
+<rect x="668" y="572" width="312" height="60" rx="10" fill="#0d1426" stroke="#f87171" stroke-opacity=".45"/>
+<circle cx="684" cy="590" r="4" fill="#f87171"/>
+<text x="696" y="594" style="font-size:12.5px;font-weight:700;fill:#f87171">Kept safe</text>
+<text x="684" y="611" style="font-size:10.8px;fill:#cbd5e1">Repeat posts are blocked, abusive accounts can be</text>
+<text x="684" y="625" style="font-size:10.8px;fill:#cbd5e1">blacklisted, and admin actions are logged.</text>
+</svg>

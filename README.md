@@ -1,5 +1,18 @@
 # Lost and Found
 
+<p align="center">
+  <img src="docs/workflow.svg" width="100%"
+       alt="How Lost and Found works: the finder posts a found phone with a photo, place and date; the app blocks spam and repeat posts and matches it with lost reports; the owner gets a match alert and claims it with proof; an admin approves and emails a QR code valid for 7 days; at the counter the admin scans the QR code and hands the phone back; the finder earns 15 points to swap for rewards">
+</p>
+
+The diagram runs on an 18-second loop. A found phone travels through three
+lanes (the finder, the app and admin team, and the owner), and each step
+lights up as it happens. The status row underneath fills in as the item moves
+from reported to rewarded. For a 3D step-by-step walkthrough, open
+[`docs/workflow.html`](docs/workflow.html) in a browser from a clone. GitHub
+shows that file as source, and the page loads three.js from unpkg, so it needs
+an internet connection.
+
 A web app built with Laravel 12 for reporting, searching and claiming lost and found items. It has a user portal, an admin panel, an AI chatbot (Google Gemini) that can hand users over to a live admin chat, and a points-based reward system.
 
 ## Features
@@ -154,4 +167,4 @@ It covers:
 - known defects, ranked, with fixes
 - an interview playbook
 
-The handbook was generated from commit `959994c`, and its line references point at that version.
+The handbook was generated from commit `74fb053`, and its line references point at that version.
